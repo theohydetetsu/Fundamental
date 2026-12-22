@@ -1,5 +1,5 @@
 {
-  "updated_at": "22 Dec 2026 21:03 WIB",
+  "updated_at": "22 Dec 2026 22:37 WIB",
   "total": 24,
   "articles": [
     {
@@ -125,7 +125,7 @@
     {
       "title": "Chip stocks fall after House passes bill tightening AI export controls",
       "summary_source": "ASML warned U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
-      "published": "Tue, 22 Dec 2026 12:26:53 GMT",
+      "published": "Tue, 22 Dec 2026 15:04:08 GMT",
       "source": "CNBC World & Geopolitics",
       "currency": "XAU",
       "category": "GEOPOLITIK",
@@ -143,16 +143,6 @@
       "link": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html"
     },
     {
-      "title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
-      "summary_source": "Following a barrage of cyber scares late in the year, the two leading AI model companies stepped up their pace of model releases.",
-      "published": "Tue, 22 Dec 2026 12:54:40 GMT",
-      "source": "CNBC World & Geopolitics",
-      "currency": "USD",
-      "category": "FISKAL_POLITIK",
-      "catalyst": "Kebijakan Fiskal & Anggaran",
-      "link": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html"
-    },
-    {
       "title": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
       "summary_source": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
       "published": "Tue, 22 Dec 2026 13:12:44 GMT",
@@ -163,9 +153,19 @@
       "link": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html"
     },
     {
+      "title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "summary_source": "Following a barrage of cyber scares late in the year, the two leading AI model companies stepped up their pace of model releases.",
+      "published": "Tue, 22 Dec 2026 12:54:40 GMT",
+      "source": "CNBC World & Geopolitics",
+      "currency": "USD",
+      "category": "FISKAL_POLITIK",
+      "catalyst": "Kebijakan Fiskal & Anggaran",
+      "link": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html"
+    },
+    {
       "title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
       "summary_source": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
-      "published": "Tue, 22 Dec 2026 04:04:18 GMT",
+      "published": "Tue, 22 Dec 2026 14:59:50 GMT",
       "source": "CNBC World & Geopolitics",
       "currency": "XAU",
       "category": "FISKAL_POLITIK",
@@ -173,14 +173,14 @@
       "link": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html"
     },
     {
-      "title": "This e-commerce software stock is emerging as an unlikely AI winner",
-      "summary_source": "Shopify is benefiting from AI-driven shopping and strong revenue growth as its stock approaches a potential technical breakout.",
-      "published": "Mon, 21 Dec 2026 19:12:51 GMT",
+      "title": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
+      "summary_source": "REITs including Curbline Properties and EastGroup Properties may help investors ride out any bumpy economic conditions in 2027, Piper Sandler says.",
+      "published": "Tue, 22 Dec 2026 14:57:13 GMT",
       "source": "CNBC World & Geopolitics",
-      "currency": "XAU",
-      "category": "GEOPOLITIK",
-      "catalyst": "Geopolitik, Konflik & Tarif Dagang",
-      "link": "https://www.cnbc.com/2026/12/21/this-e-commerce-software-stock-is-emerging-as-an-unlikely-ai-winner.html"
+      "currency": "USD",
+      "category": "FISKAL_POLITIK",
+      "catalyst": "Kebijakan Fiskal & Anggaran",
+      "link": "https://www.cnbc.com/2026/12/22/piper-sandler-says-buy-reits-in-2027-to-ride-out-the-bumpy-economy.html"
     },
     {
       "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
