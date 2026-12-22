@@ -1,13 +1,13 @@
 {
-  "updated_at": "Siap Sinkronisasi Live",
-  "source": "Central Bank Reference Rates",
+  "updated_at": "22 Dec 2026 18:10 WIB",
+  "source": "FRED / Central Bank Policy Rates",
   "rates": {
-    "USD": 4.50,
+    "USD": 4.5,
     "EUR": 3.15,
     "GBP": 4.75,
-    "JPY": 0.50,
+    "JPY": 0.5,
     "AUD": 4.35,
     "CAD": 3.25,
-    "CHF": 0.50
+    "CHF": 0.5
   }
 }
