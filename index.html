@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Forex Fundamental & Geopolitical Terminal v7.1</title>
+  <title>Forex Fundamental & Geopolitical Terminal v7.2</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,7 +94,7 @@
   <main class="container">
     <section class="card sop-card">
       <div class="section-head">
-        <h2>Panduan, Flow, Rule & SOP Trading (v7.1)</h2>
+        <h2>Panduan, Flow, Rule & SOP Trading (v7.2)</h2>
         <button id="btn-toggle-sop" type="button" class="btn-secondary">Sembunyikan Panduan</button>
       </div>
       <div id="sop-content" class="sop-body">
@@ -365,17 +365,17 @@
   </main>
 
   <footer class="footer">
-    Forex Fundamental & Geopolitical Terminal • v7.1 Real Fundamental Overpower
+    Forex Fundamental & Geopolitical Terminal • v7.2 Real Fundamental Overpower
   </footer>
 
   <script>
-    let allArticles = [];
-    let activeCategory = "ALL";
-    let activeCurrency = "ALL";
-    let liveRates = { USD: 4.50, EUR: 3.15, GBP: 4.75, JPY: 0.50, AUD: 4.35, CAD: 3.25, CHF: 0.50 };
-    const translationCache = {};
+    var allArticles = [];
+    var activeCategory = "ALL";
+    var activeCurrency = "ALL";
+    var liveRates = { USD: 4.50, EUR: 3.15, GBP: 4.75, JPY: 0.50, AUD: 4.35, CAD: 3.25, CHF: 0.50 };
+    var translationCache = {};
 
-    const STOCK_BLOCKLIST = [
+    var STOCK_BLOCKLIST = [
       "shopify", "nvidia", "apple", "tesla", "netflix", "amazon", "meta", "microsoft",
       "e-commerce", "software stock", "ipo", "earnings per share", "meme stock", "biotech"
     ];
@@ -387,15 +387,21 @@
     }
 
     function hasWholeWord(text, words) {
-      return words.some(function(w) {
-        var escaped = w.replace(/[.*+?^${}()|[\]\]/g, "\$&");
-        return new RegExp("\b" + escaped + "\b", "i").test(text);
-      });
+      var lowerText = " " + String(text || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ") + " ";
+      for (var i = 0; i < words.length; i++) {
+        var cleanWord = " " + String(words[i]).toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim() + " ";
+        if (lowerText.indexOf(cleanWord) !== -1) {
+          return true;
+        }
+      }
+      return false;
     }
 
     function isValidMacroArticle(item) {
       var raw = ((item.title || "") + " " + (item.summary_source || "")).toLowerCase();
-      if (STOCK_BLOCKLIST.some(function(bad) { return raw.indexOf(bad) !== -1; })) return false;
+      for (var i = 0; i < STOCK_BLOCKLIST.length; i++) {
+        if (raw.indexOf(STOCK_BLOCKLIST[i]) !== -1) return false;
+      }
       return true;
     }
 
@@ -404,7 +410,9 @@
       if (translationCache[text]) return translationCache[text];
       var idMarkers = ["suku bunga", "inflasi", "bank sentral", "menguat", "melemah", "kebijakan", "pasar", "memperbarui"];
       var lower = text.toLowerCase();
-      if (idMarkers.some(function(m) { return lower.indexOf(m) !== -1; })) return text;
+      for (var i = 0; i < idMarkers.length; i++) {
+        if (lower.indexOf(idMarkers[i]) !== -1) return text;
+      }
       try {
         var endpoint = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=";
         var res = await fetch(endpoint + encodeURIComponent(text));
