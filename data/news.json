@@ -1,5 +1,5 @@
 {
-  "updated_at": "22 Dec 2026 11:03 WIB",
+  "updated_at": "22 Dec 2026 17:53 WIB",
   "total": 24,
   "articles": [
     {
@@ -123,6 +123,16 @@
       "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html"
     },
     {
+      "title": "Chip stocks fall after House passes bill tightening AI export controls",
+      "summary_source": "ASML warned U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
+      "published": "Tue, 22 Dec 2026 09:50:54 GMT",
+      "source": "CNBC World & Geopolitics",
+      "currency": "XAU",
+      "category": "GEOPOLITIK",
+      "catalyst": "Geopolitik, Konflik & Tarif Dagang",
+      "link": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html"
+    },
+    {
       "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
       "summary_source": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
       "published": "Mon, 21 Dec 2026 22:08:11 GMT",
@@ -133,29 +143,19 @@
       "link": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
     },
     {
-      "title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
-      "summary_source": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
-      "published": "Tue, 22 Dec 2026 02:52:26 GMT",
+      "title": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
+      "summary_source": "Cyberattacks and sabotage push NATO allies to study the Nordic “total defense” model, based on cooperation, resilience, and long-term preparation.",
+      "published": "Tue, 22 Dec 2026 09:23:27 GMT",
       "source": "CNBC World & Geopolitics",
-      "currency": "XAU",
-      "category": "FISKAL_POLITIK",
-      "catalyst": "Stabilitas Pemerintahan & Pemilu",
-      "link": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html"
-    },
-    {
-      "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-      "summary_source": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds.",
-      "published": "Tue, 22 Dec 2026 02:48:32 GMT",
-      "source": "CNBC World & Geopolitics",
-      "currency": "JPY",
+      "currency": "USD",
       "category": "FISKAL_POLITIK",
       "catalyst": "Kebijakan Fiskal & Anggaran",
-      "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html"
+      "link": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html"
     },
     {
-      "title": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
+      "title": "Nasdaq futures fall as investors assess the tech rally's staying power: Live updates",
       "summary_source": "On Monday, the S&P 500 posted its best four-day winning stretch since April 2025.",
-      "published": "Tue, 22 Dec 2026 02:55:09 GMT",
+      "published": "Tue, 22 Dec 2026 10:34:43 GMT",
       "source": "CNBC World & Geopolitics",
       "currency": "USD",
       "category": "FISKAL_POLITIK",
@@ -163,14 +163,14 @@
       "link": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
     },
     {
-      "title": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
-      "summary_source": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
-      "published": "Tue, 22 Dec 2026 01:14:14 GMT",
+      "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+      "summary_source": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
+      "published": "Tue, 22 Dec 2026 08:42:47 GMT",
       "source": "CNBC World & Geopolitics",
-      "currency": "XAU",
-      "category": "GEOPOLITIK",
-      "catalyst": "Geopolitik, Konflik & Tarif Dagang",
-      "link": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html"
+      "currency": "USD",
+      "category": "BANK_SENTRAL",
+      "catalyst": "Kebijakan Moneter & Bank Sentral",
+      "link": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html"
     },
     {
       "title": "This e-commerce software stock is emerging as an unlikely AI winner",
