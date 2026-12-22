@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Forex Fundamental & Geopolitical Terminal v7</title>
+  <title>Forex Fundamental & Geopolitical Terminal v7.1</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,7 +94,7 @@
   <main class="container">
     <section class="card sop-card">
       <div class="section-head">
-        <h2>Panduan, Flow, Rule & SOP Trading (v7)</h2>
+        <h2>Panduan, Flow, Rule & SOP Trading (v7.1)</h2>
         <button id="btn-toggle-sop" type="button" class="btn-secondary">Sembunyikan Panduan</button>
       </div>
       <div id="sop-content" class="sop-body">
@@ -365,7 +365,7 @@
   </main>
 
   <footer class="footer">
-    Forex Fundamental & Geopolitical Terminal • v7 Real Fundamental Overpower
+    Forex Fundamental & Geopolitical Terminal • v7.1 Real Fundamental Overpower
   </footer>
 
   <script>
@@ -381,35 +381,35 @@
     ];
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        for (let reg of regs) { reg.unregister(); }
-      }).catch(() => {});
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+      }).catch(function() {});
     }
 
     function hasWholeWord(text, words) {
-      return words.some(w => {
-        const escaped = w.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+      return words.some(function(w) {
+        var escaped = w.replace(/[.*+?^${}()|[\]\]/g, "\$&");
         return new RegExp("\b" + escaped + "\b", "i").test(text);
       });
     }
 
     function isValidMacroArticle(item) {
-      const raw = ((item.title || "") + " " + (item.summary_source || "")).toLowerCase();
-      if (STOCK_BLOCKLIST.some(bad => raw.includes(bad))) return false;
+      var raw = ((item.title || "") + " " + (item.summary_source || "")).toLowerCase();
+      if (STOCK_BLOCKLIST.some(function(bad) { return raw.indexOf(bad) !== -1; })) return false;
       return true;
     }
 
     async function autoTranslateToID(text) {
       if (!text) return "";
       if (translationCache[text]) return translationCache[text];
-      const idMarkers = ["suku bunga", "inflasi", "bank sentral", "menguat", "melemah", "kebijakan", "pasar", "memperbarui"];
-      const lower = text.toLowerCase();
-      if (idMarkers.some(m => lower.includes(m))) return text;
+      var idMarkers = ["suku bunga", "inflasi", "bank sentral", "menguat", "melemah", "kebijakan", "pasar", "memperbarui"];
+      var lower = text.toLowerCase();
+      if (idMarkers.some(function(m) { return lower.indexOf(m) !== -1; })) return text;
       try {
-        const endpoint = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=";
-        const res = await fetch(endpoint + encodeURIComponent(text));
-        const data = await res.json();
-        const translated = data[0].map(item => item[0]).join("");
+        var endpoint = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=";
+        var res = await fetch(endpoint + encodeURIComponent(text));
+        var data = await res.json();
+        var translated = data[0].map(function(item) { return item[0]; }).join("");
         translationCache[text] = translated;
         return translated;
       } catch (e) {
@@ -421,37 +421,37 @@
       if (!pubDateStr || pubDateStr === "Auto-Sync Ready") {
         return { text: "Rilis Terbaru (Terjadwal)", status: "SUDAH RILIS", isUpcoming: false };
       }
-      const parsed = new Date(pubDateStr);
+      var parsed = new Date(pubDateStr);
       if (isNaN(parsed.getTime())) {
         return { text: pubDateStr, status: "SUDAH RILIS", isUpcoming: false };
       }
-      const formatted = parsed.toLocaleString("id-ID", {
+      var formatted = parsed.toLocaleString("id-ID", {
         timeZone: "Asia/Jakarta",
         day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
       }) + " WIB";
 
-      const diffMs = Date.now() - parsed.getTime();
+      var diffMs = Date.now() - parsed.getTime();
       if (diffMs < 0) {
-        const minsAhead = Math.round(Math.abs(diffMs) / 60000);
+        var minsAhead = Math.round(Math.abs(diffMs) / 60000);
         return { text: formatted, status: "AKAN RILIS (" + minsAhead + " mnt lagi)", isUpcoming: true };
       }
-      const hoursAgo = Math.floor(diffMs / 3600000);
+      var hoursAgo = Math.floor(diffMs / 3600000);
       if (hoursAgo < 1) {
-        const minsAgo = Math.max(1, Math.floor(diffMs / 60000));
+        var minsAgo = Math.max(1, Math.floor(diffMs / 60000));
         return { text: formatted, status: "SUDAH RILIS (" + minsAgo + " mnt lalu)", isUpcoming: false };
       }
       if (hoursAgo < 48) {
         return { text: formatted, status: "SUDAH RILIS (" + hoursAgo + " jam lalu)", isUpcoming: false };
       }
-      const daysAgo = Math.floor(hoursAgo / 24);
+      var daysAgo = Math.floor(hoursAgo / 24);
       return { text: formatted, status: "SUDAH RILIS (" + daysAgo + " hari lalu)", isUpcoming: false };
     }
 
     function updateMarketSession() {
-      const now = new Date();
-      const wibHour = (now.getUTCHours() + 7) % 24;
-      const sessionEl = document.getElementById("market-session");
-      const focusEl = document.getElementById("session-focus");
+      var now = new Date();
+      var wibHour = (now.getUTCHours() + 7) % 24;
+      var sessionEl = document.getElementById("market-session");
+      var focusEl = document.getElementById("session-focus");
       if (wibHour >= 6 && wibHour < 14) {
         sessionEl.textContent = "Sesi Tokyo / Asia";
         focusEl.textContent = "Fokus Pair: JPY, AUD, NZD";
@@ -468,21 +468,21 @@
     }
 
     function analyzeForexContext(title, desc, currency) {
-      const text = (title + " " + desc).toLowerCase();
-      const countryMap = { USD: "Amerika Serikat (AS)", EUR: "Zona Euro (Uni Eropa)", GBP: "Inggris (UK)", JPY: "Jepang", XAU: "Global / Safe Haven", AUD: "Australia", CAD: "Kanada" };
-      const countryName = countryMap[currency] || "Ekonomi Global";
-      let bias = "NETRAL / KONSOLIDASI";
-      let impact = "MEDIUM IMPACT";
-      let countryImpact = "Menjaga stabilitas likuiditas sektor keuangan & ekspektasi pasar di " + countryName + ".";
-      let duration = "Jangka Pendek (1 - 4 Jam / Intraday)";
-      let strategy = "Pantau reaksi penutupan candle H1/H4 sebelum masuk posisi.";
+      var text = (title + " " + desc).toLowerCase();
+      var countryMap = { USD: "Amerika Serikat (AS)", EUR: "Zona Euro (Uni Eropa)", GBP: "Inggris (UK)", JPY: "Jepang", XAU: "Global / Safe Haven", AUD: "Australia", CAD: "Kanada" };
+      var countryName = countryMap[currency] || "Ekonomi Global";
+      var bias = "NETRAL / KONSOLIDASI";
+      var impact = "MEDIUM IMPACT";
+      var countryImpact = "Menjaga stabilitas likuiditas sektor keuangan & ekspektasi pasar di " + countryName + ".";
+      var duration = "Jangka Pendek (1 - 4 Jam / Intraday)";
+      var strategy = "Pantau reaksi penutupan candle H1/H4 sebelum masuk posisi.";
 
-      const rateDecisionWords = ["interest rate", "rate hike", "rate cut", "monetary policy", "suku bunga", "kebijakan moneter", "powell", "lagarde", "boj", "boe", "fomc"];
-      const macroDataWords = ["inflation", "cpi", "pce", "gdp", "nfp", "unemployment", "payroll", "inflasi", "pengangguran", "pertumbuhan ekonomi"];
-      const bankingWords = ["macroprudential", "banking", "capital buffer", "liquidity", "makroprudensial", "perbankan", "penyangga modal", "likuiditas", "reformasi"];
-      const hawkishWords = ["hike", "rate increase", "hawkish", "inflation rises", "strong jobs", "tightening", "naikkan suku bunga", "inflasi naik", "ketat"];
-      const dovishWords = ["cut", "rate cut", "dovish", "slowdown", "recession", "easing", "pangkas suku bunga", "resesi", "perlambatan"];
-      const riskOffWords = ["war", "conflict", "attack", "sanction", "tariff", "crisis", "military", "perang", "konflik", "sanksi", "tarif", "krisis"];
+      var rateDecisionWords = ["interest rate", "rate hike", "rate cut", "monetary policy", "suku bunga", "kebijakan moneter", "powell", "lagarde", "boj", "boe", "fomc"];
+      var macroDataWords = ["inflation", "cpi", "pce", "gdp", "nfp", "unemployment", "payroll", "inflasi", "pengangguran", "pertumbuhan ekonomi"];
+      var bankingWords = ["macroprudential", "banking", "capital buffer", "liquidity", "makroprudensial", "perbankan", "penyangga modal", "likuiditas", "reformasi"];
+      var hawkishWords = ["hike", "rate increase", "hawkish", "inflation rises", "strong jobs", "tightening", "naikkan suku bunga", "inflasi naik", "ketat"];
+      var dovishWords = ["cut", "rate cut", "dovish", "slowdown", "recession", "easing", "pangkas suku bunga", "resesi", "perlambatan"];
+      var riskOffWords = ["war", "conflict", "attack", "sanction", "tariff", "crisis", "military", "perang", "konflik", "sanksi", "tarif", "krisis"];
 
       if (hasWholeWord(text, riskOffWords)) {
         impact = "HIGH IMPACT (RISK-OFF)";
@@ -515,27 +515,27 @@
         strategy = "Gunakan sebagai konfirmasi fundamental latar belakang; tidak cocok untuk scalping berita instan.";
       }
 
-      const pairMap = { USD: "EUR/USD, USD/JPY, XAU/USD", EUR: "EUR/USD, EUR/JPY, EUR/GBP", GBP: "GBP/USD, GBP/JPY, EUR/GBP", JPY: "USD/JPY, EUR/JPY, GBP/JPY", XAU: "XAU/USD (Gold Spot)", AUD: "AUD/USD, AUD/JPY", CAD: "USD/CAD, CAD/JPY" };
-      return { impact, bias, countryName, countryImpact, duration, strategy, pairs: pairMap[currency] || "USD/JPY, EUR/USD, XAU/USD" };
+      var pairMap = { USD: "EUR/USD, USD/JPY, XAU/USD", EUR: "EUR/USD, EUR/JPY, EUR/GBP", GBP: "GBP/USD, GBP/JPY, EUR/GBP", JPY: "USD/JPY, EUR/JPY, GBP/JPY", XAU: "XAU/USD (Gold Spot)", AUD: "AUD/USD, AUD/JPY", CAD: "USD/CAD, CAD/JPY" };
+      return { impact: impact, bias: bias, countryName: countryName, countryImpact: countryImpact, duration: duration, strategy: strategy, pairs: pairMap[currency] || "USD/JPY, EUR/USD, XAU/USD" };
     }
 
     function updateDashboardStats(articles) {
       document.getElementById("news-count").textContent = articles.length + " Berita Makro";
-      const currCounts = {};
-      let riskOffScore = 0;
-      let riskOnScore = 0;
-      articles.forEach(a => {
+      var currCounts = {};
+      var riskOffScore = 0;
+      var riskOnScore = 0;
+      articles.forEach(function(a) {
         currCounts[a.currency] = (currCounts[a.currency] || 0) + 1;
-        const t = (a.title + " " + a.summary_source).toLowerCase();
+        var t = (a.title + " " + a.summary_source).toLowerCase();
         if (hasWholeWord(t, ["war", "conflict", "tariff", "sanction", "crisis", "perang", "konflik", "tarif"])) riskOffScore++;
         if (hasWholeWord(t, ["growth", "recovery", "cut", "stimulus", "pertumbuhan", "pemulihan"])) riskOnScore++;
       });
-      const sortedCurr = Object.entries(currCounts).sort((a, b) => b[1] - a[1]);
+      var sortedCurr = Object.entries(currCounts).sort(function(a, b) { return b[1] - a[1]; });
       if (sortedCurr.length > 0) {
         document.getElementById("top-currency").textContent = sortedCurr[0][0] + " (" + sortedCurr[0][1] + " Berita)";
       }
-      const sentEl = document.getElementById("global-sentiment");
-      const hintEl = document.getElementById("sentiment-hint");
+      var sentEl = document.getElementById("global-sentiment");
+      var hintEl = document.getElementById("sentiment-hint");
       if (riskOffScore > riskOnScore) {
         sentEl.textContent = "RISK-OFF (WASPADA)";
         sentEl.style.color = "#b91c1c";
@@ -552,18 +552,18 @@
     }
 
     function makeEl(tag, className, textContent) {
-      const el = document.createElement(tag);
+      var el = document.createElement(tag);
       if (className) el.className = className;
       if (textContent) el.textContent = textContent;
       return el;
     }
 
     async function renderFeed() {
-      const feedEl = document.getElementById("feed-list");
-      const filtered = allArticles.filter(item => {
+      var feedEl = document.getElementById("feed-list");
+      var filtered = allArticles.filter(function(item) {
         if (!isValidMacroArticle(item)) return false;
-        const matchCat = activeCategory === "ALL" || item.category === activeCategory;
-        const matchCurr = activeCurrency === "ALL" || item.currency === activeCurrency;
+        var matchCat = activeCategory === "ALL" || item.category === activeCategory;
+        var matchCurr = activeCurrency === "ALL" || item.currency === activeCurrency;
         return matchCat && matchCurr;
       });
       if (filtered.length === 0) {
@@ -572,51 +572,58 @@
         return;
       }
       feedEl.textContent = "";
-      for (const item of filtered) {
-        const titleID = item.title_id || await autoTranslateToID(item.title);
-        const descID = item.summary_id || await autoTranslateToID(item.summary_source);
-        item.title_id = titleID;
-        item.summary_id = descID;
+      for (var i = 0; i < filtered.length; i++) {
+        (function(item) {
+          Promise.all([
+            item.title_id ? Promise.resolve(item.title_id) : autoTranslateToID(item.title),
+            item.summary_id ? Promise.resolve(item.summary_id) : autoTranslateToID(item.summary_source)
+          ]).then(function(resArr) {
+            var titleID = resArr[0];
+            var descID = resArr[1];
+            item.title_id = titleID;
+            item.summary_id = descID;
 
-        const relMeta = getReleaseMetaWIB(item.published);
-        const analysis = analyzeForexContext(titleID, descID, item.currency);
-        const isDuplicateDesc = descID.trim().toLowerCase() === titleID.trim().toLowerCase();
+            var relMeta = getReleaseMetaWIB(item.published);
+            var analysis = analyzeForexContext(titleID, descID, item.currency);
+            var isDuplicateDesc = descID.trim().toLowerCase() === titleID.trim().toLowerCase();
 
-        const card = makeEl("div", "feed-item");
-        const meta = makeEl("div", "feed-meta");
-        meta.appendChild(makeEl("span", "pill-curr", item.currency));
-        meta.appendChild(makeEl("span", relMeta.isUpcoming ? "pill-upcoming" : "pill-released", relMeta.status));
-        if (analysis.impact.includes("HIGH")) meta.appendChild(makeEl("span", "pill-impact-high", analysis.impact));
-        meta.appendChild(makeEl("span", "", "• " + item.source));
-        card.appendChild(meta);
+            var card = makeEl("div", "feed-item");
+            var meta = makeEl("div", "feed-meta");
+            meta.appendChild(makeEl("span", "pill-curr", item.currency));
+            meta.appendChild(makeEl("span", relMeta.isUpcoming ? "pill-upcoming" : "pill-released", relMeta.status));
+            if (analysis.impact.indexOf("HIGH") !== -1) meta.appendChild(makeEl("span", "pill-impact-high", analysis.impact));
+            meta.appendChild(makeEl("span", "", "• " + item.source));
+            card.appendChild(meta);
 
-        card.appendChild(makeEl("div", "feed-date", "Waktu Rilis: " + relMeta.text));
-        card.appendChild(makeEl("div", "feed-title", titleID));
-        if (!isDuplicateDesc && descID) {
-          card.appendChild(makeEl("div", "feed-desc", descID.length > 150 ? descID.slice(0, 150) + "..." : descID));
-        }
+            card.appendChild(makeEl("div", "feed-date", "Waktu Rilis: " + relMeta.text));
+            card.appendChild(makeEl("div", "feed-title", titleID));
+            if (!isDuplicateDesc && descID) {
+              card.appendChild(makeEl("div", "feed-desc", descID.length > 150 ? descID.slice(0, 150) + "..." : descID));
+            }
 
-        const intelStrip = makeEl("div", "feed-intel-strip");
-        const rowCountry = makeEl("div", "intel-row");
-        rowCountry.appendChild(makeEl("span", "intel-label", "Dampak ke " + analysis.countryName));
-        rowCountry.appendChild(makeEl("span", "intel-val", analysis.countryImpact));
-        intelStrip.appendChild(rowCountry);
+            var intelStrip = makeEl("div", "feed-intel-strip");
+            var rowCountry = makeEl("div", "intel-row");
+            rowCountry.appendChild(makeEl("span", "intel-label", "Dampak ke " + analysis.countryName));
+            rowCountry.appendChild(makeEl("span", "intel-val", analysis.countryImpact));
+            intelStrip.appendChild(rowCountry);
 
-        const rowDur = makeEl("div", "intel-row");
-        rowDur.appendChild(makeEl("span", "intel-label", "Estimasi Durasi Pengaruh ke " + item.currency));
-        rowDur.appendChild(makeEl("span", "intel-duration", analysis.duration));
-        intelStrip.appendChild(rowDur);
+            var rowDur = makeEl("div", "intel-row");
+            rowDur.appendChild(makeEl("span", "intel-label", "Estimasi Durasi Pengaruh ke " + item.currency));
+            rowDur.appendChild(makeEl("span", "intel-duration", analysis.duration));
+            intelStrip.appendChild(rowDur);
 
-        card.appendChild(intelStrip);
-        card.addEventListener("click", () => showSummary(item, titleID, descID, analysis, relMeta));
-        feedEl.appendChild(card);
+            card.appendChild(intelStrip);
+            card.addEventListener("click", function() { showSummary(item, titleID, descID, analysis, relMeta); });
+            feedEl.appendChild(card);
+          });
+        })(filtered[i]);
       }
     }
 
     function showSummary(item, titleID, descID, analysis, relMeta) {
-      const box = document.getElementById("summary-output");
+      var box = document.getElementById("summary-output");
       box.classList.remove("hidden");
-      const meta = relMeta || getReleaseMetaWIB(item.published);
+      var meta = relMeta || getReleaseMetaWIB(item.published);
       document.getElementById("sum-impact").textContent = analysis.impact + " • " + meta.status;
       document.getElementById("sum-source").textContent = item.source + " • " + meta.text;
       document.getElementById("sum-title").textContent = titleID;
@@ -625,7 +632,7 @@
       document.getElementById("sum-catalyst").textContent = item.catalyst + " | " + analysis.duration;
       document.getElementById("sum-bias").textContent = analysis.bias;
       document.getElementById("sum-core").textContent = descID + " — Dampak Domestik: " + analysis.countryImpact;
-      const origWrap = document.getElementById("sum-original-wrap");
+      var origWrap = document.getElementById("sum-original-wrap");
       if (item.title && item.title !== titleID) {
         origWrap.classList.remove("hidden");
         document.getElementById("sum-original").textContent = item.title;
@@ -633,7 +640,7 @@
         origWrap.classList.add("hidden");
       }
       document.getElementById("sum-strategy").textContent = analysis.strategy;
-      const linkBtn = document.getElementById("btn-read-source");
+      var linkBtn = document.getElementById("btn-read-source");
       if (item.link) {
         linkBtn.href = item.link;
         linkBtn.classList.remove("hidden");
@@ -644,22 +651,22 @@
     }
 
     function renderRatesBoard() {
-      const board = document.getElementById("rates-board");
+      var board = document.getElementById("rates-board");
       if (!board) return;
       board.textContent = "";
-      Object.entries(liveRates).forEach(([curr, val]) => {
-        board.appendChild(makeEl("span", "rate-chip", curr + ": " + Number(val).toFixed(2) + "%"));
+      Object.entries(liveRates).forEach(function(entry) {
+        board.appendChild(makeEl("span", "rate-chip", entry[0] + ": " + Number(entry[1]).toFixed(2) + "%"));
       });
     }
 
     async function loadLiveRates() {
       try {
-        const res = await fetch("data/rates.json?t=" + Date.now());
+        var res = await fetch("data/rates.json?t=" + Date.now());
         if (!res.ok) return;
-        const data = await res.json();
+        var data = await res.json();
         if (data && data.rates) {
-          liveRates = { ...liveRates, ...data.rates };
-          const tag = document.getElementById("rates-updated");
+          liveRates = Object.assign({}, liveRates, data.rates);
+          var tag = document.getElementById("rates-updated");
           if (tag && data.updated_at) tag.textContent = "Live Sync • " + data.updated_at;
           renderRatesBoard();
           applyPairPreset("USD", "JPY");
@@ -679,27 +686,27 @@
 
     async function loadNewsData() {
       try {
-        const res = await fetch("data/news.json?t=" + Date.now());
-        const data = await res.json();
-        const rawList = data.articles || [];
+        var res = await fetch("data/news.json?t=" + Date.now());
+        var data = await res.json();
+        var rawList = data.articles || [];
         allArticles = rawList.filter(isValidMacroArticle);
         document.getElementById("live-status").textContent = "Auto-Sync • " + (data.updated_at || "Aktif");
         updateDashboardStats(allArticles);
         await renderFeed();
       } catch (err) {
-        const feedEl = document.getElementById("feed-list");
+        var feedEl = document.getElementById("feed-list");
         feedEl.textContent = "";
         feedEl.appendChild(makeEl("div", "loading-box", "Gagal memuat data/news.json. Pastikan workflow sudah dijalankan."));
       }
     }
 
     function calculateRateDiff() {
-      const base = document.getElementById("base-curr").value.toUpperCase() || "BASE";
-      const quote = document.getElementById("quote-curr").value.toUpperCase() || "QUOTE";
-      const rb = parseFloat(document.getElementById("base-rate").value) || 0;
-      const rq = parseFloat(document.getElementById("quote-rate").value) || 0;
-      const diff = (rb - rq).toFixed(2);
-      const resBox = document.getElementById("rate-result");
+      var base = document.getElementById("base-curr").value.toUpperCase() || "BASE";
+      var quote = document.getElementById("quote-curr").value.toUpperCase() || "QUOTE";
+      var rb = parseFloat(document.getElementById("base-rate").value) || 0;
+      var rq = parseFloat(document.getElementById("quote-rate").value) || 0;
+      var diff = (rb - rq).toFixed(2);
+      var resBox = document.getElementById("rate-result");
       resBox.textContent = "";
       if (diff > 0) {
         resBox.appendChild(makeEl("strong", "", "Selisih Spread: +" + diff + "%"));
@@ -714,16 +721,16 @@
     }
 
     function calculateLotRisk() {
-      const bal = parseFloat(document.getElementById("acc-balance").value) || 0;
-      const riskPct = parseFloat(document.getElementById("risk-pct").value) || 0;
-      const slPips = parseFloat(document.getElementById("sl-pips").value) || 1;
-      const pipVal = parseFloat(document.getElementById("pair-type").value) || 10;
+      var bal = parseFloat(document.getElementById("acc-balance").value) || 0;
+      var riskPct = parseFloat(document.getElementById("risk-pct").value) || 0;
+      var slPips = parseFloat(document.getElementById("sl-pips").value) || 1;
+      var pipVal = parseFloat(document.getElementById("pair-type").value) || 10;
 
-      const maxRiskUsd = bal * (riskPct / 100);
-      const rawLot = maxRiskUsd / (slPips * pipVal);
-      const safeLot = Math.max(0.01, Math.floor(rawLot * 100) / 100);
+      var maxRiskUsd = bal * (riskPct / 100);
+      var rawLot = maxRiskUsd / (slPips * pipVal);
+      var safeLot = Math.max(0.01, Math.floor(rawLot * 100) / 100);
 
-      const lotBox = document.getElementById("lot-result");
+      var lotBox = document.getElementById("lot-result");
       lotBox.textContent = "";
       lotBox.appendChild(makeEl("strong", "", "Rekomendasi Lot Maksimal: " + safeLot.toFixed(2) + " Lot"));
       lotBox.appendChild(makeEl("p", "", "Batas Kerugian Maksimal: $" + maxRiskUsd.toFixed(2) + " (" + riskPct.toFixed(1) + "% dari $" + bal.toLocaleString("en-US") + ")"));
@@ -735,44 +742,44 @@
       calculateLotRisk();
       loadLiveRates();
       loadNewsData();
-      setInterval(() => { loadNewsData(); loadLiveRates(); }, 180000);
+      setInterval(function() { loadNewsData(); loadLiveRates(); }, 180000);
 
-      document.getElementById("btn-sync-now").addEventListener("click", () => {
+      document.getElementById("btn-sync-now").addEventListener("click", function() {
         document.getElementById("live-status").textContent = "Menyinkronkan...";
         loadNewsData();
         loadLiveRates();
       });
 
-      document.getElementById("btn-toggle-sop").addEventListener("click", (e) => {
-        const body = document.getElementById("sop-content");
+      document.getElementById("btn-toggle-sop").addEventListener("click", function(e) {
+        var body = document.getElementById("sop-content");
         body.classList.toggle("hidden");
         e.target.textContent = body.classList.contains("hidden") ? "Tampilkan Panduan & SOP" : "Sembunyikan Panduan";
       });
 
-      document.querySelectorAll("#category-filters .chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#category-filters .chip").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#category-filters .chip").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll("#category-filters .chip").forEach(function(b) { b.classList.remove("active"); });
           btn.classList.add("active");
           activeCategory = btn.dataset.cat;
           renderFeed();
         });
       });
 
-      document.querySelectorAll("#currency-filters .chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#currency-filters .chip").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#currency-filters .chip").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll("#currency-filters .chip").forEach(function(b) { b.classList.remove("active"); });
           btn.classList.add("active");
           activeCurrency = btn.dataset.curr;
           renderFeed();
         });
       });
 
-      document.getElementById("btn-analyze-custom").addEventListener("click", async () => {
-        const raw = document.getElementById("custom-news-input").value.trim();
+      document.getElementById("btn-analyze-custom").addEventListener("click", async function() {
+        var raw = document.getElementById("custom-news-input").value.trim();
         if (!raw) return;
-        const translated = await autoTranslateToID(raw);
-        const analysis = analyzeForexContext(translated, translated, "USD");
-        const nowIso = new Date().toISOString();
+        var translated = await autoTranslateToID(raw);
+        var analysis = analyzeForexContext(translated, translated, "USD");
+        var nowIso = new Date().toISOString();
         showSummary(
           { source: "Analisis Manual Trader", published: nowIso, currency: "USD", catalyst: "Katalis Kustom", title: raw },
           translated.slice(0, 90) + (translated.length > 90 ? "..." : ""),
@@ -782,37 +789,37 @@
         );
       });
 
-      document.getElementById("btn-clear-custom").addEventListener("click", () => {
+      document.getElementById("btn-clear-custom").addEventListener("click", function() {
         document.getElementById("custom-news-input").value = "";
       });
 
-      document.getElementById("btn-copy-summary").addEventListener("click", () => {
-        const title = document.getElementById("sum-title").textContent;
-        const bias = document.getElementById("sum-bias").textContent;
-        const pairs = document.getElementById("sum-pairs").textContent;
-        const catalyst = document.getElementById("sum-catalyst").textContent;
-        const core = document.getElementById("sum-core").textContent;
-        const text = "[FOREX FUNDAMENTAL SUMMARY]\nJudul: " + title + "\nPair: " + pairs + "\nKatalis & Durasi: " + catalyst + "\nBias: " + bias + "\nInti: " + core;
+      document.getElementById("btn-copy-summary").addEventListener("click", function() {
+        var title = document.getElementById("sum-title").textContent;
+        var bias = document.getElementById("sum-bias").textContent;
+        var pairs = document.getElementById("sum-pairs").textContent;
+        var catalyst = document.getElementById("sum-catalyst").textContent;
+        var core = document.getElementById("sum-core").textContent;
+        var text = "[FOREX FUNDAMENTAL SUMMARY]\nJudul: " + title + "\nPair: " + pairs + "\nKatalis & Durasi: " + catalyst + "\nBias: " + bias + "\nInti: " + core;
         navigator.clipboard.writeText(text);
         alert("Ringkasan fundamental berhasil disalin!");
       });
 
-      document.querySelectorAll(".preset-btn").forEach(btn => {
-        btn.addEventListener("click", () => applyPairPreset(btn.dataset.base, btn.dataset.quote));
+      document.querySelectorAll(".preset-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() { applyPairPreset(btn.dataset.base, btn.dataset.quote); });
       });
 
-      ["base-curr", "quote-curr", "base-rate", "quote-rate"].forEach(id => {
+      ["base-curr", "quote-curr", "base-rate", "quote-rate"].forEach(function(id) {
         document.getElementById(id).addEventListener("input", calculateRateDiff);
       });
 
-      ["acc-balance", "risk-pct", "sl-pips", "pair-type"].forEach(id => {
+      ["acc-balance", "risk-pct", "sl-pips", "pair-type"].forEach(function(id) {
         document.getElementById(id).addEventListener("input", calculateLotRisk);
       });
 
-      const checks = document.querySelectorAll(".risk-check");
-      const statusEl = document.getElementById("checklist-status");
-      const updateChecklist = () => {
-        const checkedCount = Array.from(checks).filter(c => c.checked).length;
+      var checks = document.querySelectorAll(".risk-check");
+      var statusEl = document.getElementById("checklist-status");
+      var updateChecklist = function() {
+        var checkedCount = Array.from(checks).filter(function(c) { return c.checked; }).length;
         if (checkedCount === 4) {
           statusEl.textContent = "Kesiapan Eksekusi: 4 / 4 Terpenuhi (SIAP ENTRY SESUAI RULE)";
           statusEl.className = "status-ready";
@@ -821,9 +828,9 @@
           statusEl.className = "status-warn";
         }
       };
-      checks.forEach(c => c.addEventListener("change", updateChecklist));
-      document.getElementById("btn-reset-check").addEventListener("click", () => {
-        checks.forEach(c => c.checked = false);
+      checks.forEach(function(c) { c.addEventListener("change", updateChecklist); });
+      document.getElementById("btn-reset-check").addEventListener("click", function() {
+        checks.forEach(function(c) { c.checked = false; });
         updateChecklist();
       });
     }
