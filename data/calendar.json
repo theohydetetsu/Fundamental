@@ -1,54 +1,47 @@
 {
-  "updated_at": "23 Dec 2026 02:26 WIB",
+  "updated_at": "23 Dec 2026 03:16 WIB",
+  "month_key": "2026-12",
+  "month_label": "December 2026",
+  "filter_mode": "HIGH IMPACT ONLY (BULANAN)",
   "events": [
     {
-      "datetime_wib": "2026-12-21T16:00:00+07:00",
-      "display_time": "Mon, 21 Dec • 16:00 WIB",
-      "currency": "EUR",
-      "event": "Pidato Kebijakan Moneter ECB",
-      "impact": "MEDIUM",
-      "prev": "-",
-      "forecast": "-",
-      "actual": "Selesai"
-    },
-    {
-      "datetime_wib": "2026-12-22T20:30:00+07:00",
-      "display_time": "Tue, 22 Dec • 20:30 WIB",
-      "currency": "USD",
-      "event": "GDP Growth Rate QoQ Final AS",
+      "datetime_wib": "2026-12-23T20:30:00+07:00",
+      "display_time": "Wed, 23 Dec • 20:30 WIB",
+      "currency": "CAD",
+      "event": "GDP m/m",
       "impact": "HIGH",
-      "prev": "2.8%",
-      "forecast": "2.8%",
-      "actual": "3.1%"
+      "prev": "-0.3%",
+      "forecast": "0.2%",
+      "actual": "Menunggu"
     },
     {
       "datetime_wib": "2026-12-23T20:30:00+07:00",
       "display_time": "Wed, 23 Dec • 20:30 WIB",
       "currency": "USD",
-      "event": "Initial Jobless Claims AS",
+      "event": "Core PCE Price Index m/m",
       "impact": "HIGH",
-      "prev": "220K",
-      "forecast": "223K",
+      "prev": "0.3%",
+      "forecast": "0.2%",
       "actual": "Menunggu"
     },
     {
-      "datetime_wib": "2026-12-24T14:00:00+07:00",
-      "display_time": "Thu, 24 Dec • 14:00 WIB",
-      "currency": "GBP",
-      "event": "Libur Natal / Likuiditas Rendah Bank UK",
-      "impact": "LOW",
+      "datetime_wib": "2026-12-23T20:30:00+07:00",
+      "display_time": "Wed, 23 Dec • 20:30 WIB",
+      "currency": "USD",
+      "event": "Final GDP q/q",
+      "impact": "HIGH",
+      "prev": "4.3%",
+      "forecast": "4.3%",
+      "actual": "Menunggu"
+    },
+    {
+      "datetime_wib": "2026-12-24T08:05:00+07:00",
+      "display_time": "Thu, 24 Dec • 08:05 WIB",
+      "currency": "JPY",
+      "event": "BOJ Gov Ueda Speaks",
+      "impact": "HIGH",
       "prev": "-",
       "forecast": "-",
-      "actual": "Menunggu"
-    },
-    {
-      "datetime_wib": "2026-12-25T06:30:00+07:00",
-      "display_time": "Fri, 25 Dec • 06:30 WIB",
-      "currency": "JPY",
-      "event": "Tokyo Core CPI YoY",
-      "impact": "HIGH",
-      "prev": "2.2%",
-      "forecast": "2.5%",
       "actual": "Menunggu"
     }
   ]

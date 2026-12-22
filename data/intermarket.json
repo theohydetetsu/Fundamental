@@ -1,25 +1,25 @@
 {
-  "updated_at": "23 Dec 2026 02:26 WIB",
+  "updated_at": "23 Dec 2026 03:16 WIB",
   "assets": {
     "DXY": {
       "label": "Indeks Dolar (DXY)",
-      "price": 106.132,
-      "change_pct": -0.03
+      "price": 106.119,
+      "change_pct": -0.04
     },
     "US10Y": {
       "label": "US 10Y Yield (%)",
-      "price": 5.003,
-      "change_pct": -0.14
+      "price": 5.011,
+      "change_pct": 0.02
     },
     "XAU": {
       "label": "Emas Spot (XAU/USD)",
-      "price": 3609.6,
-      "change_pct": -0.72
+      "price": 3609.2,
+      "change_pct": -0.73
     },
     "VIX": {
       "label": "Indeks Volatilitas (VIX)",
-      "price": 17.31,
-      "change_pct": 1.82
+      "price": 17.59,
+      "change_pct": 3.47
     }
   }
 }
