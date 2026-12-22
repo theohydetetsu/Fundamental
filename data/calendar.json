@@ -1,0 +1,55 @@
+{
+  "updated_at": "23 Dec 2026 02:17 WIB",
+  "events": [
+    {
+      "datetime_wib": "2026-12-21T16:00:11.869638+07:00",
+      "display_time": "Mon, 21 Dec • 16:00 WIB",
+      "currency": "EUR",
+      "event": "Pidato Kebijakan Moneter ECB",
+      "impact": "MEDIUM",
+      "prev": "-",
+      "forecast": "-",
+      "actual": "Selesai"
+    },
+    {
+      "datetime_wib": "2026-12-22T20:30:11.869638+07:00",
+      "display_time": "Tue, 22 Dec • 20:30 WIB",
+      "currency": "USD",
+      "event": "GDP Growth Rate QoQ Final AS",
+      "impact": "HIGH",
+      "prev": "2.8%",
+      "forecast": "2.8%",
+      "actual": "3.1%"
+    },
+    {
+      "datetime_wib": "2026-12-23T20:30:11.869638+07:00",
+      "display_time": "Wed, 23 Dec • 20:30 WIB",
+      "currency": "USD",
+      "event": "Initial Jobless Claims AS",
+      "impact": "HIGH",
+      "prev": "220K",
+      "forecast": "223K",
+      "actual": "Menunggu"
+    },
+    {
+      "datetime_wib": "2026-12-24T14:00:11.869638+07:00",
+      "display_time": "Thu, 24 Dec • 14:00 WIB",
+      "currency": "GBP",
+      "event": "Libur Natal / Likuiditas Rendah Bank UK",
+      "impact": "LOW",
+      "prev": "-",
+      "forecast": "-",
+      "actual": "Menunggu"
+    },
+    {
+      "datetime_wib": "2026-12-25T06:30:11.869638+07:00",
+      "display_time": "Fri, 25 Dec • 06:30 WIB",
+      "currency": "JPY",
+      "event": "Tokyo Core CPI YoY",
+      "impact": "HIGH",
+      "prev": "2.2%",
+      "forecast": "2.5%",
+      "actual": "Menunggu"
+    }
+  ]
+}
