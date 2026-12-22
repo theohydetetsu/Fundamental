@@ -1,0 +1,13 @@
+{
+  "updated_at": "Siap Sinkronisasi Live",
+  "source": "Central Bank Reference Rates",
+  "rates": {
+    "USD": 4.50,
+    "EUR": 3.15,
+    "GBP": 4.75,
+    "JPY": 0.50,
+    "AUD": 4.35,
+    "CAD": 3.25,
+    "CHF": 0.50
+  }
+}
