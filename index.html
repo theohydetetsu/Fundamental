@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forex Fundamental & Geopolitical Intelligence Terminal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div>
+                    <h1>Forex Fundamental & Geopolitical Terminal</h1>
+                    <p class="subtitle">Multi-Source Central Bank & Geopolitics RSS, Sentimen Pasar Global, & Kalkulator Suku Bunga</p>
+                </div>
+                <div class="header-actions">
+                    <div class="sync-badge" id="syncStatus">Menyinkronkan data...</div>
+                    <button id="refreshFeedBtn" class="btn btn-primary btn-sm">Sync Real-Time Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </header>
 
+    <main class="container">
+        <!-- Bar Sentimen Pasar Global & Sesi Trading -->
+        <section class="status-strip">
+            <div class="strip-card">
+                <span class="strip-label">Sentimen Pasar Global (Live)</span>
+                <strong id="globalRiskMode" class="strip-val">Menganalisis...</strong>
+            </div>
+            <div class="strip-card">
+                <span class="strip-label">Mata Uang Paling Aktif Diberitakan</span>
+                <strong id="topActiveCurrency" class="strip-val">-</strong>
+            </div>
+            <div class="strip-card">
+                <span class="strip-label">Sesi Pasar Forex (WIB)</span>
+                <strong id="activeSessionWIB" class="strip-val">-</strong>
+            </div>
+            <div class="strip-card">
+                <span class="strip-label">Total Berita Terindeks</span>
+                <strong id="totalNewsCount" class="strip-val">0 Berita</strong>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <!-- Panel Kiri: Multi-Source Feed & AI Rule Analyzer -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>1. Multi-Source Live Feed (Bank Sentral & Geopolitik)</h2>
+                    <span id="feedSourceLabel" class="source-tag">Auto-Feed Ready</span>
+                </div>
+
+                <!-- Tab Kategori Sumber -->
+                <div class="filter-controls">
+                    <div class="form-group mb-0">
+                        <label for="categoryFilter">Kategori Berita</label>
+                        <select id="categoryFilter">
+                            <option value="ALL">Semua Kategori</option>
+                            <option value="BANK_SENTRAL">Bank Sentral & Suku Bunga</option>
+                            <option value="GEOPOLITIK">Geopolitik, Perang & Tarif</option>
+                            <option value="FISKAL_POLITIK">Politik Domestik & Anggaran</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label for="currencyFilter">Filter Mata Uang</label>
+                        <select id="currencyFilter">
+                            <option value="ALL">Semua Mata Uang</option>
+                            <option value="USD">USD (The Fed / AS)</option>
+                            <option value="EUR">EUR (ECB / Zona Euro)</option>
+                            <option value="GBP">GBP (BoE / Inggris)</option>
+                            <option value="JPY">JPY (BoJ / Jepang)</option>
+                            <option value="XAU">XAU (Emas / Safe Haven)</option>
+                            <option value="AUD">AUD / CAD / CHF</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="feed-box">
+                    <div id="newsFeedList" class="feed-list">
+                        <div class="loading-text">Mengambil data berita bank sentral dan geopolitik terbaru...</div>
+                    </div>
+                </div>
+
+                <!-- Form Analisis Mendalam -->
+                <form id="analyzerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="currencySelect">Mata Uang Terdampak</label>
+                            <select id="currencySelect" required>
+                                <option value="USD">USD (Dolar AS)</option>
+                                <option value="EUR">EUR (Euro)</option>
+                                <option value="GBP">GBP (Poundsterling)</option>
+                                <option value="JPY">JPY (Yen Jepang)</option>
+                                <option value="AUD">AUD (Dolar Australia)</option>
+                                <option value="CAD">CAD (Dolar Kanada)</option>
+                                <option value="CHF">CHF (Franc Swiss)</option>
+                                <option value="XAU">XAU (Emas / Safe Haven)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="catalystSelect">Katalis Utama</label>
+                            <select id="catalystSelect" required>
+                                <option value="Kebijakan Moneter & Bank Sentral">Kebijakan Moneter & Bank Sentral</option>
+                                <option value="Geopolitik, Konflik & Tarif Dagang">Geopolitik, Konflik & Tarif Dagang</option>
+                                <option value="Kebijakan Fiskal & Anggaran">Kebijakan Fiskal & Anggaran</option>
+                                <option value="Stabilitas Pemerintahan & Pemilu">Stabilitas Pemerintahan & Pemilu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newsInput">Teks Berita Lengkap (Klik berita di atas atau tempel artikel manual)</label>
+                        <textarea id="newsInput" rows="4" placeholder="Klik salah satu berita di feed atas untuk analisis otomatis 1-klik..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Generate Summary & Skenario Trading</button>
+                </form>
+
+                <!-- Hasil Summary Komplit -->
+                <div id="summaryOutput" class="summary-result hidden">
+                    <div class="summary-top-bar">
+                        <h3>Executive Fundamental Summary</h3>
+                        <span id="outImpactLevel" class="impact-pill">HIGH IMPACT</span>
+                    </div>
+
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="label">Aset & Katalis</span>
+                            <strong id="outCurrencyCatalyst">-</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Bias Arah Fundamental</span>
+                            <span id="outSentiment" class="badge">-</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-detail">
+                        <p><strong>1. Inti Fakta (5W+1H):</strong> <span id="outCoreFact">-</span></p>
+                        <p><strong>2. Dampak Arus Modal & Risiko:</strong> <span id="outRiskContext">-</span></p>
+                        <p><strong>3. Pair Rekomendasi Pantauan:</strong> <span id="outPairsWatch">-</span></p>
+                        <p><strong>4. Kata Kunci Pemicu:</strong> <span id="outKeywords">-</span></p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="copySummaryBtn" class="btn btn-outline">Salin Laporan ke Clipboard</button>
+                        <a id="openSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary hidden">Baca Artikel Asli &nearr;</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Kanan: Suku Bunga, Cheat Sheet Bank Sentral, & Checklist -->
+            <div class="side-column">
+                <!-- Kalkulator Selisih Suku Bunga -->
+                <section class="card">
+                    <h2>2. Interest Rate Differential (Carry Trade)</h2>
+                    <p class="helper-text">Pilih preset bank sentral utama atau masukkan angka suku bunga terbaru.</p>
+                    
+                    <div class="preset-buttons">
+                        <button type="button" class="preset-btn" data-base="USD" data-brate="4.50" data-quote="JPY" data-qrate="0.50">USD/JPY</button>
+                        <button type="button" class="preset-btn" data-base="EUR" data-brate="3.00" data-quote="USD" data-qrate="4.50">EUR/USD</button>
+                        <button type="button" class="preset-btn" data-base="GBP" data-brate="4.75" data-quote="USD" data-qrate="4.50">GBP/USD</button>
+                        <button type="button" class="preset-btn" data-base="AUD" data-brate="4.35" data-quote="JPY" data-qrate="0.50">AUD/JPY</button>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="baseCurrency">Base Currency</label>
+                            <input type="text" id="baseCurrency" value="USD" maxlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="baseRate">Suku Bunga Base (%)</label>
+                            <input type="number" id="baseRate" step="0.05" value="4.50">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quoteCurrency">Quote Currency</label>
+                            <input type="text" id="quoteCurrency" value="JPY" maxlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="quoteRate">Suku Bunga Quote (%)</label>
+                            <input type="number" id="quoteRate" step="0.05" value="0.50">
+                        </div>
+                    </div>
+                    <div class="rate-result-box">
+                        <div>Selisih Spread: <strong id="rateSpread">+4.00%</strong></div>
+                        <div id="rateBias" class="bias-text">Bias Fundamental: Bullish USD / Bearish JPY</div>
+                    </div>
+                </section>
+
+                <!-- Panduan Cepat Korelasi Geopolitik -->
+                <section class="card">
+                    <h2>3. Matriks Korelasi Cepat (Risk-On vs Risk-Off)</h2>
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>Kondisi Berita</th>
+                                <th>Aset Menguat</th>
+                                <th>Aset Melemah</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Konflik / Perang / Sanksi</strong></td>
+                                <td class="text-green">XAU, USD, CHF, JPY</td>
+                                <td class="text-red">EUR, GBP, AUD, NZD</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bank Sentral Hawkish</strong></td>
+                                <td class="text-green">Mata Uang Terkait</td>
+                                <td class="text-red">XAU (Jika USD Naik)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Defisit / Krisis Politik</strong></td>
+                                <td class="text-green">USD, CHF, XAU</td>
+                                <td class="text-red">Mata Uang Negara Tsb</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Checklist Manajemen Risiko -->
+                <section class="card">
+                    <h2>4. Pre-Trade Risk Checklist</h2>
+                    <ul class="checklist" id="riskChecklist">
+                        <li>
+                            <label>
+                                <input type="checkbox" class="risk-check">
+                                <span>Cek jadwal rilis High Impact di Kalender Ekonomi</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="checkbox" class="risk-check">
+                                <span>Arah fundamental searah dengan tren teknikal H4/D1</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="checkbox" class="risk-check">
+                                <span>Risiko per posisi maksimal 1% - 2% dari ekuitas</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="checkbox" class="risk-check">
+                                <span>Stop Loss dipasang di luar area volatilitas berita</span>
+                            </label>
+                        </li>
+                    </ul>
+                    <div class="checklist-status">
+                        Kesiapan Eksekusi: <strong id="checklistProgress">0 / 4 Terpenuhi</strong>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Forex Fundamental & Geopolitical Terminal &bull; Powered by GitHub Actions Cron & Multi-RSS Live Engine</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
