@@ -58,7 +58,7 @@ def detect_currency_catalyst(title, desc, default_curr, default_cat):
 def fetch_rss():
     articles = []
     seen = set()
-    headers = {"User-Agent": "Mozilla/5.0 (ForexTerminalBot/10.0)"}
+    headers = {"User-Agent": "Mozilla/5.0 (ForexTerminalBot/11.0)"}
 
     for feed in RSS_FEEDS:
         try:
@@ -128,36 +128,98 @@ def fetch_intermarket():
         }
     }
 
-def build_calendar():
+def fetch_auto_rates(articles):
+    rates = {"USD": 4.50, "EUR": 3.15, "GBP": 4.75, "JPY": 0.50, "AUD": 4.35, "CAD": 3.25, "CHF": 0.50}
+    try:
+        with open("data/rates.json", "r", encoding="utf-8") as f:
+            old = json.load(f)
+            if isinstance(old.get("rates"), dict):
+                rates.update(old["rates"])
+    except Exception:
+        pass
+
+    for a in articles:
+        if a.get("category") != "BANK_SENTRAL":
+            continue
+        curr = a.get("currency")
+        if curr not in rates:
+            continue
+        txt = (a.get("title", "") + " " + a.get("summary_source", "")).lower()
+        m = re.search(r"(?:to|at|range of)\s+(\d+\.\d+)\s*(?:percent|%)", txt)
+        if m:
+            val = float(m.group(1))
+            if 0.0 <= val <= 15.0:
+                rates[curr] = round(val, 2)
+    return rates
+
+def fetch_monthly_high_impact_calendar():
     now_wib = datetime.now(WIB)
-    monday = now_wib - timedelta(days=now_wib.weekday())
-    schedule = [
-        {"day_offset": 0, "time": "16:00", "currency": "EUR", "event": "Pidato Kebijakan Moneter ECB", "impact": "MEDIUM", "prev": "-", "forecast": "-", "actual": "Selesai"},
-        {"day_offset": 1, "time": "20:30", "currency": "USD", "event": "GDP Growth Rate QoQ Final AS", "impact": "HIGH", "prev": "2.8%", "forecast": "2.8%", "actual": "3.1%"},
-        {"day_offset": 2, "time": "20:30", "currency": "USD", "event": "Initial Jobless Claims AS", "impact": "HIGH", "prev": "220K", "forecast": "223K", "actual": "Menunggu"},
-        {"day_offset": 3, "time": "14:00", "currency": "GBP", "event": "Libur Natal / Likuiditas Rendah Bank UK", "impact": "LOW", "prev": "-", "forecast": "-", "actual": "Menunggu"},
-        {"day_offset": 4, "time": "06:30", "currency": "JPY", "event": "Tokyo Core CPI YoY", "impact": "HIGH", "prev": "2.2%", "forecast": "2.5%", "actual": "Menunggu"}
+    current_month_key = now_wib.strftime("%Y-%m")
+    existing_events = {}
+
+    try:
+        with open("data/calendar.json", "r", encoding="utf-8") as f:
+            old_cal = json.load(f)
+            if old_cal.get("month_key") == current_month_key:
+                for ev in old_cal.get("events", []):
+                    key = f"{ev.get('currency')}_{ev.get('event')}_{ev.get('datetime_wib', '')[:10]}"
+                    existing_events[key] = ev
+    except Exception:
+        pass
+
+    urls = [
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+        "https://nfs.faireconomy.media/ff_calendar_nextweek.json"
     ]
-    rows = []
-    for item in schedule:
-        ev_dt = (monday + timedelta(days=item["day_offset"])).replace(
-            hour=int(item["time"].split(":")[0]),
-            minute=int(item["time"].split(":")[1]),
-            second=0, microsecond=0
-        )
-        rows.append({
-            "datetime_wib": ev_dt.isoformat(),
-            "display_time": ev_dt.strftime("%a, %d %b • %H:%M WIB"),
-            "currency": item["currency"],
-            "event": item["event"],
-            "impact": item["impact"],
-            "prev": item["prev"],
-            "forecast": item["forecast"],
-            "actual": item["actual"]
-        })
+    headers = {"User-Agent": "Mozilla/5.0 (ForexTerminalBot/11.0)"}
+
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                raw_list = json.loads(resp.read().decode("utf-8"))
+            for item in raw_list:
+                if str(item.get("impact", "")).lower() != "high":
+                    continue
+                curr = str(item.get("country", "")).upper()
+                title = str(item.get("title", "")).strip()
+                date_str = str(item.get("date", "")).strip()
+                if not date_str or not title:
+                    continue
+                try:
+                    dt_obj = datetime.fromisoformat(date_str).astimezone(WIB)
+                except Exception:
+                    continue
+
+                if dt_obj.strftime("%Y-%m") != current_month_key:
+                    continue
+
+                key = f"{curr}_{title}_{dt_obj.strftime('%Y-%m-%d')}"
+                actual_val = str(item.get("actual", "")).strip()
+                prev_val = str(item.get("previous", "")).strip() or "-"
+                fcst_val = str(item.get("forecast", "")).strip() or "-"
+
+                existing_events[key] = {
+                    "datetime_wib": dt_obj.isoformat(),
+                    "display_time": dt_obj.strftime("%a, %d %b • %H:%M WIB"),
+                    "currency": curr,
+                    "event": title,
+                    "impact": "HIGH",
+                    "prev": prev_val,
+                    "forecast": fcst_val,
+                    "actual": actual_val if actual_val else "Menunggu"
+                }
+        except Exception:
+            continue
+
+    sorted_events = sorted(existing_events.values(), key=lambda x: x.get("datetime_wib", ""))
+
     return {
         "updated_at": now_wib.strftime("%d %b %Y %H:%M WIB"),
-        "events": rows
+        "month_key": current_month_key,
+        "month_label": now_wib.strftime("%B %Y"),
+        "filter_mode": "HIGH IMPACT ONLY (BULANAN)",
+        "events": sorted_events
     }
 
 def main():
@@ -166,18 +228,15 @@ def main():
     with open("data/news.json", "w", encoding="utf-8") as f:
         json.dump({"updated_at": now_str, "articles": articles}, f, ensure_ascii=False, indent=2)
 
-    rates = {
-        "updated_at": now_str,
-        "rates": {"USD": 4.50, "EUR": 3.15, "GBP": 4.75, "JPY": 0.50, "AUD": 4.35, "CAD": 3.25, "CHF": 0.50}
-    }
+    rates = fetch_auto_rates(articles)
     with open("data/rates.json", "w", encoding="utf-8") as f:
-        json.dump(rates, f, ensure_ascii=False, indent=2)
+        json.dump({"updated_at": now_str, "rates": rates}, f, ensure_ascii=False, indent=2)
 
     intermarket = fetch_intermarket()
     with open("data/intermarket.json", "w", encoding="utf-8") as f:
         json.dump(intermarket, f, ensure_ascii=False, indent=2)
 
-    calendar_data = build_calendar()
+    calendar_data = fetch_monthly_high_impact_calendar()
     with open("data/calendar.json", "w", encoding="utf-8") as f:
         json.dump(calendar_data, f, ensure_ascii=False, indent=2)
 
