@@ -1,6 +1,15 @@
 let allArticles = [];
 let activeCategory = "ALL";
 let activeCurrency = "ALL";
+let liveRates = {
+  USD: 4.50,
+  EUR: 3.15,
+  GBP: 4.75,
+  JPY: 0.50,
+  AUD: 4.35,
+  CAD: 3.25,
+  CHF: 0.50
+};
 const translationCache = {};
 
 if ("serviceWorker" in navigator) {
@@ -287,6 +296,42 @@ function showSummary(item, titleID, descID, analysis, releaseWIB) {
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function renderRatesBoard() {
+  const board = document.getElementById("rates-board");
+  if (!board) return;
+  board.textContent = "";
+  Object.entries(liveRates).forEach(([curr, val]) => {
+    board.appendChild(makeEl("span", "rate-chip", curr + ": " + Number(val).toFixed(2) + "%"));
+  });
+}
+
+async function loadLiveRates() {
+  try {
+    const res = await fetch("data/rates.json?t=" + Date.now());
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.rates) {
+      liveRates = { ...liveRates, ...data.rates };
+      const tag = document.getElementById("rates-updated");
+      if (tag && data.updated_at) {
+        tag.textContent = "Live Sync • " + data.updated_at;
+      }
+      renderRatesBoard();
+      applyPairPreset("USD", "JPY");
+    }
+  } catch (e) {
+    renderRatesBoard();
+  }
+}
+
+function applyPairPreset(base, quote) {
+  document.getElementById("base-curr").value = base;
+  document.getElementById("quote-curr").value = quote;
+  document.getElementById("base-rate").value = (liveRates[base] !== undefined ? liveRates[base] : 4.00).toFixed(2);
+  document.getElementById("quote-rate").value = (liveRates[quote] !== undefined ? liveRates[quote] : 1.00).toFixed(2);
+  calculateRateDiff();
+}
+
 async function loadNewsData() {
   try {
     const res = await fetch("data/news.json?t=" + Date.now());
@@ -325,12 +370,18 @@ function calculateRateDiff() {
 
 document.addEventListener("DOMContentLoaded", () => {
   updateMarketSession();
+  renderRatesBoard();
+  loadLiveRates();
   loadNewsData();
-  setInterval(loadNewsData, 180000);
+  setInterval(() => {
+    loadNewsData();
+    loadLiveRates();
+  }, 180000);
 
   document.getElementById("btn-sync-now").addEventListener("click", () => {
     document.getElementById("live-status").textContent = "Menyinkronkan...";
     loadNewsData();
+    loadLiveRates();
   });
 
   document.getElementById("btn-toggle-sop").addEventListener("click", (e) => {
@@ -394,11 +445,7 @@ Inti: " + core;
 
   document.querySelectorAll(".preset-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.getElementById("base-curr").value = btn.dataset.base;
-      document.getElementById("quote-curr").value = btn.dataset.quote;
-      document.getElementById("base-rate").value = btn.dataset.rb;
-      document.getElementById("quote-rate").value = btn.dataset.rq;
-      calculateRateDiff();
+      applyPairPreset(btn.dataset.base, btn.dataset.quote);
     });
   });
 

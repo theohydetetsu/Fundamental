@@ -4,202 +4,161 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Forex Fundamental & Geopolitical Terminal</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div>
-        <h1>Forex Fundamental & Geopolitical Terminal</h1>
-        <p class="subtitle">Auto-Translate Bahasa Indonesia • Multi-Source Bank Sentral & Geopolitik • PWA Ready</p>
-      </div>
-      <div class="sync-controls">
-        <span id="live-status" class="badge-live">Live Auto-Sync</span>
-        <button id="btn-sync-now" class="btn-sync">Sync Sekarang</button>
+  <header class="top-bar">
+    <div class="container">
+      <h1>Forex Fundamental & Geopolitical Terminal</h1>
+      <p class="subtitle">Multi-Source Bank Sentral RSS, Auto-Translate ID, Live Interest Rates, & SOP</p>
+      <div class="status-row">
+        <span id="live-status" class="badge-live">Memuat sinkronisasi...</span>
+        <button id="btn-sync-now" class="btn-sync">Sync Real-Time Sekarang</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- STATUS BAROMETER -->
-    <section class="status-grid">
+    <section class="card sop-card">
+      <div class="section-head">
+        <h2>Panduan, Flow, Rule & SOP Trading</h2>
+        <button id="btn-toggle-sop" class="btn-secondary">Sembunyikan Panduan</button>
+      </div>
+      <div id="sop-content" class="sop-body">
+        <ol class="sop-list">
+          <li><strong>Cek Sentimen & Sesi WIB:</strong> Pastikan pair sesuai sesi aktif dan arah sentimen global (Risk-On vs Risk-Off).</li>
+          <li><strong>Bedah Katalis Berita:</strong> Ketuk berita di bawah untuk melihat dampak ke ekonomi negara terkait dan durasi pengaruhnya.</li>
+          <li><strong>Verifikasi Suku Bunga Live:</strong> Gunakan kalkulator Carry Trade otomatis di Panel 2 untuk memastikan arah spread menguntungkan.</li>
+          <li><strong>Kunci Disiplin (Rule Mutlak):</strong> Dilarang entry sebelum 4/4 Pre-Trade Risk Checklist di Panel 4 terpenuhi.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats-grid">
       <div class="stat-card">
         <span class="stat-label">SENTIMEN PASAR GLOBAL (LIVE)</span>
-        <strong id="global-sentiment" class="stat-value">MENGANALISIS...</strong>
-        <span id="sentiment-hint" class="stat-sub">Berdasarkan kata kunci katalis terkini</span>
+        <strong id="global-sentiment" class="stat-val">MENGANALISIS...</strong>
+        <small id="sentiment-hint">Menunggu data berita...</small>
       </div>
       <div class="stat-card">
         <span class="stat-label">MATA UANG PALING AKTIF</span>
-        <strong id="top-currency" class="stat-value">-</strong>
-        <span class="stat-sub">Dominasi sorotan fundamental</span>
+        <strong id="top-currency" class="stat-val">-</strong>
+        <small>Berdasarkan frekuensi katalis terbaru</small>
       </div>
       <div class="stat-card">
         <span class="stat-label">SESI PASAR FOREX (WIB)</span>
-        <strong id="market-session" class="stat-value">-</strong>
-        <span id="session-focus" class="stat-sub">Panduan fokus pair sesi aktif</span>
+        <strong id="market-session" class="stat-val">-</strong>
+        <small id="session-focus">-</small>
       </div>
       <div class="stat-card">
-        <span class="stat-label">TOTAL BERITA & STATUS TRANSLATE</span>
-        <strong id="news-count" class="stat-value">0 Berita</strong>
-        <span class="stat-sub">Auto-Translate Bahasa Indonesia Aktif</span>
+        <span class="stat-label">TOTAL BERITA TERINDEKS</span>
+        <strong id="news-count" class="stat-val">0 Berita</strong>
+        <small>Auto-update setiap 30 menit</small>
       </div>
     </section>
 
-    <!-- PANDUAN, FLOW, RULE & SOP INTERAKTIF -->
-    <section class="card sop-card">
-      <div class="card-header">
-        <h2>Panduan, Flow, Rule & SOP Penggunaan Aplikasi</h2>
-        <button id="btn-toggle-sop" class="btn-outline">Sembunyikan Panduan</button>
-      </div>
-      <div id="sop-content" class="sop-body">
-        <div class="sop-grid">
-          <div class="sop-box">
-            <h3>Alur Kerja (Flow) 4 Langkah</h3>
-            <ol class="sop-list">
-              <li><strong>Cek Barometer Atas:</strong> Pastikan arah Sentimen Global (Risk-On / Risk-Off) dan Sesi Pasar WIB yang aktif.</li>
-              <li><strong>Filter & Bedah Berita (Panel 1):</strong> Klik berita berlabel <em>HIGH IMPACT</em> untuk membaca ringkasan otomatis Bahasa Indonesia.</li>
-              <li><strong>Validasi Suku Bunga (Panel 2):</strong> Cocokkan bias berita dengan selisih suku bunga (Carry Trade) pasangan mata uang.</li>
-              <li><strong>Kunci Disiplin (Panel 4):</strong> Wajib penuhi 4/4 checklist sebelum membuka posisi di broker Anda.</li>
-            </ol>
-          </div>
-          <div class="sop-box">
-            <h3>Aturan Utama (Trading Rules)</h3>
-            <ul class="sop-list">
-              <li><strong>Rule 1 (Searah Katalis):</strong> Jangan melawan arah kebijakan Bank Sentral (Hawkish = Cari Buy, Dovish = Cari Sell).</li>
-              <li><strong>Rule 2 (Mode Risk-Off):</strong> Jika geopolitik/perang memanas, fokus aset Safe Haven (<strong>XAU, USD, JPY, CHF</strong>).</li>
-              <li><strong>Rule 3 (Anti Over-Risk):</strong> Batasi risiko maksimal <strong>1% - 2%</strong> per transaksi.</li>
-              <li><strong>Rule 4 (No Checklist = No Trade):</strong> Dilarang entry jika skor kesiapan di Panel 4 kurang dari <strong>4 / 4</strong>.</li>
-            </ul>
-          </div>
-          <div class="sop-box">
-            <h3>Status Otomatis vs Manual</h3>
-            <ul class="sop-list">
-              <li><strong>100% Otomatis (Auto-Sync):</strong> Penarikan berita bank sentral/geopolitik tiap 30 menit, terjemahan Bahasa Indonesia, klasifikasi mata uang, sentimen global, dan sesi WIB.</li>
-              <li><strong>Input Manual Opsional:</strong> Kotak tempel teks berita kustom (jika ingin merangkum berita dari sumber luar), angka suku bunga bank sentral terbaru, dan centang checklist sebelum entry.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL 1: MULTI-SOURCE LIVE FEED & RINGKASAN -->
     <section class="card">
-      <div class="card-header">
+      <div class="section-head">
         <h2>1. Multi-Source Live Feed (Bahasa Indonesia)</h2>
-        <span class="tag-auto">Auto-Translate & Auto-Update</span>
+        <span class="badge-tag">Auto-Translate • Rilis WIB • Durasi</span>
       </div>
 
-      <div class="filter-toolbar">
-        <div class="filter-group" id="category-filters">
-          <button class="chip active" data-cat="ALL">Semua Kategori</button>
-          <button class="chip" data-cat="BANK_SENTRAL">Bank Sentral</button>
-          <button class="chip" data-cat="GEOPOLITIK">Geopolitik</button>
-          <button class="chip" data-cat="FISKAL_POLITIK">Politik & Fiskal</button>
-        </div>
-        <div class="filter-group" id="currency-filters">
-          <button class="chip active" data-curr="ALL">Semua Pair</button>
-          <button class="chip" data-curr="USD">USD</button>
-          <button class="chip" data-curr="EUR">EUR</button>
-          <button class="chip" data-curr="GBP">GBP</button>
-          <button class="chip" data-curr="JPY">JPY</button>
-          <button class="chip" data-curr="XAU">XAU (Gold)</button>
-        </div>
+      <div id="category-filters" class="chip-group">
+        <button class="chip active" data-cat="ALL">Semua Kategori</button>
+        <button class="chip" data-cat="BANK_SENTRAL">Bank Sentral</button>
+        <button class="chip" data-cat="GEOPOLITIK">Geopolitik</button>
+        <button class="chip" data-cat="FISKAL_POLITIK">Politik & Fiskal</button>
+      </div>
+
+      <div id="currency-filters" class="chip-group">
+        <button class="chip active" data-curr="ALL">Semua Pair</button>
+        <button class="chip" data-curr="USD">USD</button>
+        <button class="chip" data-curr="EUR">EUR</button>
+        <button class="chip" data-curr="GBP">GBP</button>
+        <button class="chip" data-curr="JPY">JPY</button>
+        <button class="chip" data-curr="XAU">XAU (Gold)</button>
       </div>
 
       <div id="feed-list" class="feed-list">
-        <div class="loading-box">Memuat & menerjemahkan berita fundamental terkini...</div>
+        <div class="loading-box">Memuat berita bank sentral & geopolitik...</div>
       </div>
 
-      <div class="divider"></div>
-
-      <!-- ANALISIS MANUAL / KUSTOM -->
-      <div class="manual-box">
-        <div class="manual-header">
-          <h3>Analisis Teks Berita Kustom (Opsional / Manual)</h3>
-          <span class="tag-manual">Input Manual</span>
-        </div>
-        <p class="hint">Tempel berita dari sumber lain di bawah ini jika ingin dirangkum otomatis ke format Forex-Ready:</p>
-        <textarea id="custom-news-input" rows="3" placeholder="Tempel teks berita ekonomi atau politik di sini..."></textarea>
+      <div class="custom-box">
+        <h3>Analisis Teks Berita Manual (Opsional)</h3>
+        <textarea id="custom-news-input" rows="3" placeholder="Tempel teks berita politik/ekonomi dari luar untuk dirangkum otomatis..."></textarea>
         <div class="btn-row">
-          <button id="btn-analyze-custom" class="btn-primary">Rangkum & Analisa Teks</button>
-          <button id="btn-clear-custom" class="btn-outline">Bersihkan</button>
-        </div>
-      </div>
-
-      <!-- HASIL RINGKASAN FOREX -->
-      <div id="summary-output" class="summary-card hidden">
-        <div class="summary-top">
-          <span id="sum-impact" class="impact-badge">HIGH IMPACT</span>
-          <span id="sum-source" class="sum-source-text">Sumber</span>
-        </div>
-        <h3 id="sum-title">Judul Berita</h3>
-        <div class="summary-grid">
-          <div class="sum-item"><span>Mata Uang Terdampak</span><strong id="sum-currency">-</strong></div>
-          <div class="sum-item"><span>Rekomendasi Pair Pantauan</span><strong id="sum-pairs">-</strong></div>
-          <div class="sum-item"><span>Katalis Utama</span><strong id="sum-catalyst">-</strong></div>
-          <div class="sum-item"><span>Bias Fundamental</span><strong id="sum-bias">-</strong></div>
-        </div>
-        <div class="sum-detail">
-          <p><strong>Inti Berita (Terjemahan Indonesia):</strong> <span id="sum-core">-</span></p>
-          <p id="sum-original-wrap" class="orig-text"><strong>Teks Asli (EN):</strong> <span id="sum-original">-</span></p>
-          <p><strong>Implikasi Arus Modal & Strategi:</strong> <span id="sum-strategy">-</span></p>
-        </div>
-        <div class="btn-row">
-          <button id="btn-copy-summary" class="btn-primary">Salin Ringkasan Trading</button>
-          <a id="btn-read-source" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">Buka Sumber Asli</a>
+          <button id="btn-analyze-custom" class="btn-primary">Rangkum & Terjemahkan</button>
+          <button id="btn-clear-custom" class="btn-secondary">Bersihkan</button>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 2: KALKULATOR SELISIH SUKU BUNGA -->
-    <section class="card">
-      <div class="card-header">
-        <h2>2. Kalkulator Selisih Suku Bunga (Carry Trade)</h2>
-        <span class="tag-manual">Input Angka Suku Bunga</span>
+    <section id="summary-output" class="card summary-card hidden">
+      <div class="section-head">
+        <span id="sum-impact" class="pill-impact-high">HIGH IMPACT</span>
+        <small id="sum-source">-</small>
       </div>
-      <div class="preset-row">
-        <button class="preset-btn" data-base="USD" data-quote="JPY" data-rb="4.50" data-rq="0.50">USD/JPY</button>
-        <button class="preset-btn" data-base="EUR" data-quote="USD" data-rb="2.90" data-rq="4.50">EUR/USD</button>
-        <button class="preset-btn" data-base="GBP" data-quote="USD" data-rb="4.50" data-rq="4.50">GBP/USD</button>
-        <button class="preset-btn" data-base="AUD" data-quote="JPY" data-rb="4.10" data-rq="0.50">AUD/JPY</button>
-        <button class="preset-btn" data-base="XAU" data-quote="USD" data-rb="0.00" data-rq="4.50">XAU/USD</button>
+      <h3 id="sum-title">-</h3>
+      <div class="sum-grid">
+        <div><span>Mata Uang & Negara:</span> <strong id="sum-currency">-</strong></div>
+        <div><span>Pair Pantauan:</span> <strong id="sum-pairs">-</strong></div>
+        <div><span>Katalis & Durasi:</span> <strong id="sum-catalyst">-</strong></div>
+        <div><span>Bias Fundamental:</span> <strong id="sum-bias">-</strong></div>
+      </div>
+      <p id="sum-core" class="sum-core">-</p>
+      <div id="sum-original-wrap" class="orig-box hidden">
+        <small>Judul Asli: <span id="sum-original"></span></small>
+      </div>
+      <div class="strategy-box">
+        <strong>Rencana Eksekusi:</strong> <span id="sum-strategy">-</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn-copy-summary" class="btn-primary">Salin Ringkasan</button>
+        <a id="btn-read-source" href="#" target="_blank" rel="noopener" class="btn-secondary">Sumber Asli</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>2. Kalkulator Selisih Suku Bunga (Live Auto-Update)</h2>
+        <span id="rates-updated" class="badge-tag">Live Bank Sentral</span>
+      </div>
+      <div class="preset-group">
+        <button class="preset-btn" data-base="USD" data-quote="JPY">USD/JPY</button>
+        <button class="preset-btn" data-base="EUR" data-quote="USD">EUR/USD</button>
+        <button class="preset-btn" data-base="GBP" data-quote="USD">GBP/USD</button>
+        <button class="preset-btn" data-base="AUD" data-quote="JPY">AUD/JPY</button>
+        <button class="preset-btn" data-base="USD" data-quote="CAD">USD/CAD</button>
       </div>
       <div class="rate-grid">
         <div>
-          <label>Base Currency</label>
-          <input type="text" id="base-curr" value="USD" />
+          <label for="base-curr">Base Currency</label>
+          <input id="base-curr" type="text" value="USD" />
         </div>
         <div>
-          <label>Suku Bunga Base (%)</label>
-          <input type="number" step="0.05" id="base-rate" value="4.50" />
+          <label for="base-rate">Suku Bunga Base (%)</label>
+          <input id="base-rate" type="number" step="0.05" value="4.50" />
         </div>
         <div>
-          <label>Quote Currency</label>
-          <input type="text" id="quote-curr" value="JPY" />
+          <label for="quote-curr">Quote Currency</label>
+          <input id="quote-curr" type="text" value="JPY" />
         </div>
         <div>
-          <label>Suku Bunga Quote (%)</label>
-          <input type="number" step="0.05" id="quote-rate" value="0.50" />
+          <label for="quote-rate">Suku Bunga Quote (%)</label>
+          <input id="quote-rate" type="number" step="0.05" value="0.50" />
         </div>
       </div>
-      <div id="rate-result" class="rate-result-box">
+      <div id="rate-result" class="rate-result">
         <strong>Selisih Spread: +4.00%</strong>
         <p>Bias Fundamental: Bullish USD / Bearish JPY (Carry Trade Positif)</p>
       </div>
+      <div id="rates-board" class="rates-board"></div>
     </section>
 
-    <!-- PANEL 3: MATRIKS KORELASI -->
     <section class="card">
-      <div class="card-header">
-        <h2>3. Matriks Korelasi Cepat (Risk-On vs Risk-Off)</h2>
-        <span class="tag-auto">Panduan Referensi</span>
-      </div>
+      <h2>3. Matriks Korelasi Cepat (Risk-On vs Risk-Off)</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -211,51 +170,42 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Konflik / Perang / Sanksi</strong></td>
-              <td class="bull">XAU, USD, CHF, JPY</td>
-              <td class="bear">EUR, GBP, AUD, NZD</td>
+              <td>Konflik / Perang / Sanksi</td>
+              <td>XAU, USD, CHF, JPY</td>
+              <td>EUR, GBP, AUD, NZD</td>
             </tr>
             <tr>
-              <td><strong>Bank Sentral Hawkish</strong></td>
-              <td class="bull">Mata Uang Terkait</td>
-              <td class="bear">XAU (Jika USD Naik)</td>
+              <td>Bank Sentral Hawkish</td>
+              <td>Mata Uang Terkait</td>
+              <td>XAU (Jika USD Naik)</td>
             </tr>
             <tr>
-              <td><strong>Bank Sentral Dovish</strong></td>
-              <td class="bull">XAU, Aset Berisiko</td>
-              <td class="bear">Mata Uang Terkait</td>
-            </tr>
-            <tr>
-              <td><strong>Defisit / Krisis Politik</strong></td>
-              <td class="bull">USD, CHF, XAU</td>
-              <td class="bear">Mata Uang Negara Tsb</td>
+              <td>Defisit / Krisis Politik</td>
+              <td>USD, CHF, XAU</td>
+              <td>Mata Uang Negara Tsb</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- PANEL 4: PRE-TRADE CHECKLIST -->
     <section class="card">
-      <div class="card-header">
-        <h2>4. Pre-Trade Risk Checklist (Wajib Sebelum Entry)</h2>
-        <span class="tag-manual">Konfirmasi Trader</span>
+      <div class="section-head">
+        <h2>4. Pre-Trade Risk Checklist</h2>
+        <button id="btn-reset-check" class="btn-secondary">Reset</button>
       </div>
-      <div class="checklist-group">
-        <label class="check-item"><input type="checkbox" class="risk-check" /> <span>1. Sudah cek jadwal rilis berita High Impact di Kalender Ekonomi</span></label>
-        <label class="check-item"><input type="checkbox" class="risk-check" /> <span>2. Bias fundamental berita selaras dengan tren teknikal H4 / D1</span></label>
-        <label class="check-item"><input type="checkbox" class="risk-check" /> <span>3. Ukuran lot sesuai batas risiko maksimal 1% - 2% dari ekuitas</span></label>
-        <label class="check-item"><input type="checkbox" class="risk-check" /> <span>4. Stop Loss (SL) sudah ditentukan di luar area volatilitas berita</span></label>
+      <div class="checklist">
+        <label><input type="checkbox" class="risk-check" /> Cek jadwal rilis High Impact di Kalender Ekonomi</label>
+        <label><input type="checkbox" class="risk-check" /> Arah fundamental searah dengan tren teknikal H4/D1</label>
+        <label><input type="checkbox" class="risk-check" /> Risiko per posisi maksimal 1% - 2% dari ekuitas</label>
+        <label><input type="checkbox" class="risk-check" /> Stop Loss dipasang di luar area volatilitas berita</label>
       </div>
-      <div class="checklist-footer">
-        <span id="checklist-status" class="status-warn">Kesiapan Eksekusi: 0 / 4 Terpenuhi (DILARANG ENTRY)</span>
-        <button id="btn-reset-check" class="btn-outline">Reset</button>
-      </div>
+      <p id="checklist-status" class="status-warn">Kesiapan Eksekusi: 0 / 4 Terpenuhi (DILARANG ENTRY)</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Forex Fundamental & Geopolitical Intelligence Terminal • Auto-Sync & Auto-Translate ID</p>
+    Forex Fundamental & Geopolitical Terminal • Auto-Sync GitHub Actions & Live Central Bank Rates
   </footer>
 
   <script src="app.js"></script>
