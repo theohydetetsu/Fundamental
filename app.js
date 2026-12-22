@@ -1,412 +1,333 @@
-let loadedNewsItems = [];
-let currentSelectedLink = "";
+let allArticles = [];
+let activeCategory = "ALL";
+let activeCurrency = "ALL";
+const translationCache = {};
 
-const bullishKeywords = [
-    "naik", "kenaikan", "hawkish", "pertumbuhan", "surplus", "stabil", "penguatan",
-    "ekspansi", "meningkat", "ketat", "bertahan", "optimis", "investasi",
-    "hike", "growth", "strong", "surge", "rally", "tightening", "beat", "higher", "gain", "resilient", "ceasefire", "deal"
-];
-
-const bearishKeywords = [
-    "turun", "pemangkasan", "dovish", "defisit", "utang", "krisis", "ketidakpastian",
-    "sanksi", "tarif", "konflik", "melambat", "resesi", "mosi tidak percaya", "intervensi",
-    "cut", "drop", "fall", "weak", "deficit", "debt", "crisis", "uncertainty", "sanction", "tariff", "war", "attack", "missile", "slowdown", "recession"
-];
-
-const pairRecommendations = {
-    "USD": "EUR/USD, GBP/USD, USD/JPY, XAU/USD",
-    "EUR": "EUR/USD, EUR/GBP, EUR/JPY",
-    "GBP": "GBP/USD, EUR/GBP, GBP/JPY",
-    "JPY": "USD/JPY, EUR/JPY, GBP/JPY, AUD/JPY",
-    "XAU": "XAU/USD (Gold), USD/CHF, USD/JPY",
-    "AUD": "AUD/USD, AUD/JPY, AUD/NZD",
-    "CAD": "USD/CAD, CAD/JPY",
-    "CHF": "USD/CHF, EUR/CHF"
-};
-
-function updateSessionWIB() {
-    const now = new Date();
-    const utcHours = now.getUTCHours();
-    const wibHours = (utcHours + 7) % 24;
-    let session = "Sesi Sydney / Pasifik (Volatilitas Rendah)";
-
-    if (wibHours >= 7 && wibHours < 14) {
-        session = "Sesi Tokyo / Asia (Fokus JPY, AUD, NZD)";
-    } else if (wibHours >= 14 && wibHours < 19) {
-        session = "Sesi London / Eropa (Fokus EUR, GBP, CHF)";
-    } else if (wibHours >= 19 && wibHours < 23) {
-        session = "Overlap London - New York (Volatilitas Tertinggi)";
-    } else if (wibHours >= 23 || wibHours < 4) {
-        session = "Sesi New York / Amerika (Fokus USD, CAD, XAU)";
-    }
-
-    document.getElementById("activeSessionWIB").textContent = session;
+// Daftarkan Service Worker agar aplikasi bisa diinstal penuh (PWA) di HP
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
 }
 
-function classifyText(text) {
-    const t = text.toLowerCase();
-    let currency = "USD";
-    let category = "FISKAL_POLITIK";
-    let catalyst = "Kebijakan Fiskal & Anggaran";
+// Terjemahan otomatis via Google Translate endpoint publik jika teks masih berbahasa Inggris
+async function autoTranslateToID(text) {
+  if (!text) return "";
+  if (translationCache[text]) return translationCache[text];
 
-    if (t.includes("ecb") || t.includes("euro") || t.includes("germany") || t.includes("france") || t.includes("eur/")) {
-        currency = "EUR";
-    } else if (t.includes("boe") || t.includes("uk ") || t.includes("britain") || t.includes("sterling") || t.includes("gbp/")) {
-        currency = "GBP";
-    } else if (t.includes("boj") || t.includes("japan") || t.includes("yen") || t.includes("tokyo") || t.includes("jpy")) {
-        currency = "JPY";
-    } else if (t.includes("gold") || t.includes("xau") || t.includes("war") || t.includes("geopolitic") || t.includes("conflict") || t.includes("sanction") || t.includes("middle east") || t.includes("iran") || t.includes("israel") || t.includes("ukraine") || t.includes("russia")) {
-        currency = "XAU";
-    } else if (t.includes("rba") || t.includes("australia") || t.includes("aud/")) {
-        currency = "AUD";
-    } else if (t.includes("boc") || t.includes("canada") || t.includes("cad")) {
-        currency = "CAD";
-    }
+  // Cek jika sudah dominan Bahasa Indonesia
+  const idMarkers = ["suku bunga", "inflasi", "bank sentral", "menguat", "melemah", "kebijakan", "pasar"];
+  const lower = text.toLowerCase();
+  if (idMarkers.some(m => lower.includes(m))) {
+    return text;
+  }
 
-    if (t.includes("fed") || t.includes("ecb") || t.includes("boe") || t.includes("boj") || t.includes("central bank") || t.includes("interest rate") || t.includes("inflation") || t.includes("cpi") || t.includes("powell") || t.includes("lagarde")) {
-        category = "BANK_SENTRAL";
-        catalyst = "Kebijakan Moneter & Bank Sentral";
-    } else if (t.includes("war") || t.includes("tariff") || t.includes("sanction") || t.includes("geopolitic") || t.includes("conflict") || t.includes("military") || t.includes("middle east") || t.includes("trade")) {
-        category = "GEOPOLITIK";
-        catalyst = "Geopolitik, Konflik & Tarif Dagang";
-    } else if (t.includes("election") || t.includes("parliament") || t.includes("minister") || t.includes("coalition") || t.includes("senate") || t.includes("congress")) {
-        category = "FISKAL_POLITIK";
-        catalyst = "Stabilitas Pemerintahan & Pemilu";
-    }
-
-    return { currency, category, catalyst };
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const translated = data[0].map(item => item[0]).join("");
+    translationCache[text] = translated;
+    return translated;
+  } catch (e) {
+    return text;
+  }
 }
 
-function updateDashboardMetrics(items) {
-    document.getElementById("totalNewsCount").textContent = `${items.length} Berita Aktif`;
+function updateMarketSession() {
+  const now = new Date();
+  const utcHour = now.getUTCHours();
+  const wibHour = (utcHour + 7) % 24;
+  const sessionEl = document.getElementById("market-session");
+  const focusEl = document.getElementById("session-focus");
 
-    if (items.length === 0) return;
-
-    const currencyCounts = {};
-    let riskOffSignals = 0;
-    let riskOnSignals = 0;
-
-    items.forEach((item) => {
-        currencyCounts[item.currency] = (currencyCounts[item.currency] || 0) + 1;
-        const combined = `${item.title} ${item.summary_source}`.toLowerCase();
-        if (bearishKeywords.some((k) => combined.includes(k))) riskOffSignals++;
-        if (bullishKeywords.some((k) => combined.includes(k))) riskOnSignals++;
-    });
-
-    const topCurrency = Object.keys(currencyCounts).reduce((a, b) =>
-        currencyCounts[a] > currencyCounts[b] ? a : b
-    );
-    document.getElementById("topActiveCurrency").textContent = `${topCurrency} (${currencyCounts[topCurrency]} Berita)`;
-
-    const modeEl = document.getElementById("globalRiskMode");
-    if (riskOffSignals > riskOnSignals + 1) {
-        modeEl.textContent = "RISK-OFF (Waspada / Safe Haven Kuat)";
-        modeEl.style.color = "#b91c1c";
-    } else if (riskOnSignals > riskOffSignals + 1) {
-        modeEl.textContent = "RISK-ON (Optimis / Mata Uang Komoditas)";
-        modeEl.style.color = "#15803d";
-    } else {
-        modeEl.textContent = "MIXED / MENUNGGU KATALIS";
-        modeEl.style.color = "#b45309";
-    }
+  if (wibHour >= 6 && wibHour < 14) {
+    sessionEl.textContent = "Sesi Tokyo / Asia";
+    focusEl.textContent = "Fokus Pair: JPY, AUD, NZD";
+  } else if (wibHour >= 14 && wibHour < 19) {
+    sessionEl.textContent = "Sesi London / Eropa";
+    focusEl.textContent = "Fokus Pair: EUR, GBP, CHF, XAU";
+  } else if (wibHour >= 19 && wibHour < 23) {
+    sessionEl.textContent = "Overlap London - New York";
+    focusEl.textContent = "Volatilitas Puncak: USD, EUR, GBP, XAU";
+  } else {
+    sessionEl.textContent = "Sesi New York / Amerika";
+    focusEl.textContent = "Fokus Pair: USD, CAD, XAU";
+  }
 }
 
-async function fetchFromGitHubData() {
-    const response = await fetch("data/news.json?t=" + Date.now());
-    if (!response.ok) throw new Error("data/news.json belum tersedia");
-    const data = await response.json();
-    document.getElementById("syncStatus").textContent = `GitHub Auto-Sync • ${data.updated_at || "Terbaru"}`;
-    document.getElementById("feedSourceLabel").textContent = "Multi-Source GitHub Cron (Fed, ECB, Geopolitik, Forex)";
-    return data.articles || [];
+function analyzeForexContext(title, desc, currency, category) {
+  const text = `${title} ${desc}`.toLowerCase();
+  let bias = "NETRAL / MENUNGGU KONFIRMASI";
+  let impact = "MEDIUM IMPACT";
+  let strategy = "Pantau reaksi penutupan candle H1/H4 sebelum masuk posisi.";
+
+  const hawkishWords = ["hike", "rate increase", "hawkish", "inflation rises", "strong jobs", "tightening", "naikkan suku bunga", "inflasi naik", "ketat"];
+  const dovishWords = ["cut", "rate cut", "dovish", "slowdown", "recession", "easing", "pangkas suku bunga", "resesi", "perlambatan"];
+  const riskOffWords = ["war", "conflict", "attack", "sanction", "tariff", "crisis", "military", "perang", "konflik", "sanksi", "tarif", "krisis"];
+
+  if (riskOffWords.some(w => text.includes(w))) {
+    impact = "HIGH IMPACT (RISK-OFF)";
+    bias = "BULLISH SAFE HAVEN (XAU, USD, JPY, CHF)";
+    strategy = "Sentimen Risk-Off mendominasi: Prioritaskan peluang Buy pada Emas (XAU/USD) atau USD/CHF, hindari aset berisiko (AUD/NZD).";
+  } else if (hawkishWords.some(w => text.includes(w))) {
+    impact = "HIGH IMPACT";
+    bias = `BULLISH ${currency} (HAWKISH)`;
+    strategy = `Potensi penguatan ${currency}: Cari peluang Buy ${currency} terhadap mata uang yang bank sentralnya lebih dovish (seperti JPY).`;
+  } else if (dovishWords.some(w => text.includes(w))) {
+    impact = "HIGH IMPACT";
+    bias = `BEARISH ${currency} (DOVISH)`;
+    strategy = `Potensi pelemahan ${currency}: Cari peluang Sell ${currency} atau pertimbangkan posisi Buy XAU/USD jika terkait USD.`;
+  }
+
+  const pairMap = {
+    USD: "EUR/USD, USD/JPY, XAU/USD",
+    EUR: "EUR/USD, EUR/JPY, EUR/GBP",
+    GBP: "GBP/USD, GBP/JPY, EUR/GBP",
+    JPY: "USD/JPY, EUR/JPY, GBP/JPY",
+    XAU: "XAU/USD (Gold Spot)",
+    AUD: "AUD/USD, AUD/JPY",
+    CAD: "USD/CAD, CAD/JPY"
+  };
+
+  return {
+    impact,
+    bias,
+    strategy,
+    pairs: pairMap[currency] || "USD/JPY, EUR/USD, XAU/USD"
+  };
 }
 
-async function fetchLiveMultiRSS() {
-    const feeds = [
-        { name: "FXStreet Central Banks", url: "https://www.fxstreet.com/rss/news" },
-        { name: "Reuters/CNBC World & Geopolitics", url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362" },
-        { name: "Federal Reserve Official", url: "https://www.federalreserve.gov/feeds/press_all.xml" }
-    ];
+function updateDashboardStats(articles) {
+  document.getElementById("news-count").textContent = `${articles.length} Berita Aktif`;
 
-    const allArticles = [];
-    for (const feed of feeds) {
-        try {
-            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-            const res = await fetch(apiUrl);
-            if (!res.ok) continue;
-            const json = await res.json();
-            if (json.items) {
-                json.items.slice(0, 6).forEach((item) => {
-                    const cleanDesc = (item.description || "").replace(/<[^>]*>?/gm, "").trim();
-                    const classified = classifyText(`${item.title} ${cleanDesc}`);
-                    allArticles.push({
-                        title: item.title,
-                        summary_source: cleanDesc || item.title,
-                        published: item.pubDate || "Live",
-                        source: feed.name,
-                        currency: classified.currency,
-                        category: classified.category,
-                        catalyst: classified.catalyst,
-                        link: item.link || ""
-                    });
-                });
-            }
-        } catch (e) {
-            // Lewati jika satu sumber sedang lambat
-        }
-    }
+  const currCounts = {};
+  let riskOffScore = 0;
+  let riskOnScore = 0;
 
-    if (allArticles.length === 0) throw new Error("Semua sumber live RSS gagal");
+  articles.forEach(a => {
+    currCounts[a.currency] = (currCounts[a.currency] || 0) + 1;
+    const t = `${a.title} ${a.summary_source}`.toLowerCase();
+    if (["war", "conflict", "tariff", "sanction", "crisis", "perang", "konflik", "tarif"].some(w => t.includes(w))) riskOffScore++;
+    if (["growth", "recovery", "cut", "stimulus", "pertumbuhan", "pemulihan"].some(w => t.includes(w))) riskOnScore++;
+  });
 
-    const nowTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-    document.getElementById("syncStatus").textContent = `Live Real-Time Sync • ${nowTime} WIB`;
-    document.getElementById("feedSourceLabel").textContent = "Live Multi-RSS (The Fed, FXStreet, Geopolitik Dunia)";
-    return allArticles;
+  const sortedCurr = Object.entries(currCounts).sort((a, b) => b[1] - a[1]);
+  if (sortedCurr.length > 0) {
+    document.getElementById("top-currency").textContent = `${sortedCurr[0][0]} (${sortedCurr[0][1]} Berita)`;
+  }
+
+  const sentEl = document.getElementById("global-sentiment");
+  const hintEl = document.getElementById("sentiment-hint");
+  if (riskOffScore > riskOnScore) {
+    sentEl.textContent = "RISK-OFF (WASPADA)";
+    sentEl.style.color = "#b91c1c";
+    hintEl.textContent = "Dominasi isu geopolitik/ketidakpastian -> Fokus XAU, USD, JPY";
+  } else if (riskOnScore > riskOffScore) {
+    sentEl.textContent = "RISK-ON (OPTIMIS)";
+    sentEl.style.color = "#15803d";
+    hintEl.textContent = "Prospek pertumbuhan positif -> Fokus AUD, EUR, GBP";
+  } else {
+    sentEl.textContent = "MIXED / MENUNGGU KATALIS";
+    sentEl.style.color = "#b45309";
+    hintEl.textContent = "Pasar seimbang -> Fokus rilis data bank sentral spesifik";
+  }
 }
 
-async function loadNewsData(forceLive = false) {
-    const listEl = document.getElementById("newsFeedList");
-    listEl.innerHTML = '<div class="loading-text">Menyinkronkan berita bank sentral dan geopolitik...</div>';
+async function renderFeed() {
+  const feedEl = document.getElementById("feed-list");
+  const filtered = allArticles.filter(item => {
+    const matchCat = activeCategory === "ALL" || item.category === activeCategory;
+    const matchCurr = activeCurrency === "ALL" || item.currency === activeCurrency;
+    return matchCat && matchCurr;
+  });
 
-    try {
-        if (forceLive) {
-            loadedNewsItems = await fetchLiveMultiRSS();
-        } else {
-            try {
-                loadedNewsItems = await fetchFromGitHubData();
-                if (loadedNewsItems.length <= 2) {
-                    loadedNewsItems = await fetchLiveMultiRSS();
-                }
-            } catch (e) {
-                loadedNewsItems = await fetchLiveMultiRSS();
-            }
-        }
-        updateDashboardMetrics(loadedNewsItems);
-        renderFilteredFeed();
-    } catch (err) {
-        listEl.innerHTML = '<div class="loading-text">Koneksi feed terbatas. Anda tetap dapat menempelkan teks berita secara manual di bawah.</div>';
-        document.getElementById("syncStatus").textContent = "Mode Manual";
-    }
+  if (filtered.length === 0) {
+    feedEl.innerHTML = `<div class="loading-box">Tidak ada berita untuk kombinasi filter ini.</div>`;
+    return;
+  }
+
+  feedEl.innerHTML = "";
+  for (const item of filtered) {
+    const titleID = item.title_id || await autoTranslateToID(item.title);
+    const descID = item.summary_id || await autoTranslateToID(item.summary_source);
+    item.title_id = titleID;
+    item.summary_id = descID;
+
+    const analysis = analyzeForexContext(titleID, descID, item.currency, item.category);
+    const div = document.createElement("div");
+    div.className = "feed-item";
+    div.innerHTML = `
+      <div class="feed-meta">
+        <span class="pill-curr">${item.currency}</span>
+        <span class="pill-cat">${item.catalyst}</span>
+        ${analysis.impact.includes("HIGH") ? `<span class="pill-impact-high">${analysis.impact}</span>` : ""}
+        <span>• ${item.source}</span>
+      </div>
+      <div class="feed-title">${titleID}</div>
+      <div class="feed-desc">${descID.slice(0, 160)}${descID.length > 160 ? "..." : ""}</div>
+    `;
+    div.addEventListener("click", () => showSummary(item, titleID, descID, analysis));
+    feedEl.appendChild(div);
+  }
 }
 
-function renderFilteredFeed() {
-    const listEl = document.getElementById("newsFeedList");
-    const curFilter = document.getElementById("currencyFilter").value;
-    const catFilter = document.getElementById("categoryFilter").value;
-    listEl.innerHTML = "";
+function showSummary(item, titleID, descID, analysis) {
+  const box = document.getElementById("summary-output");
+  box.classList.remove("hidden");
+  document.getElementById("sum-impact").textContent = analysis.impact;
+  document.getElementById("sum-source").textContent = `${item.source} • ${item.published || "Terbaru"}`;
+  document.getElementById("sum-title").textContent = titleID;
+  document.getElementById("sum-currency").textContent = item.currency;
+  document.getElementById("sum-pairs").textContent = analysis.pairs;
+  document.getElementById("sum-catalyst").textContent = item.catalyst;
+  document.getElementById("sum-bias").textContent = analysis.bias;
+  document.getElementById("sum-core").textContent = descID;
 
-    const filtered = loadedNewsItems.filter((item) => {
-        const matchCur = curFilter === "ALL" ||
-            (curFilter === "AUD" ? ["AUD", "CAD", "CHF"].includes(item.currency) : item.currency === curFilter);
-        const matchCat = catFilter === "ALL" || item.category === catFilter;
-        return matchCur && matchCat;
-    });
+  const origWrap = document.getElementById("sum-original-wrap");
+  if (item.title && item.title !== titleID) {
+    origWrap.classList.remove("hidden");
+    document.getElementById("sum-original").textContent = item.title;
+  } else {
+    origWrap.classList.add("hidden");
+  }
 
-    if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="loading-text">Tidak ada berita yang cocok dengan kombinasi filter ini.</div>';
-        return;
-    }
+  document.getElementById("sum-strategy").textContent = analysis.strategy;
+  const linkBtn = document.getElementById("btn-read-source");
+  if (item.link) {
+    linkBtn.href = item.link;
+    linkBtn.classList.remove("hidden");
+  } else {
+    linkBtn.classList.add("hidden");
+  }
 
-    const catLabels = {
-        "BANK_SENTRAL": "Bank Sentral",
-        "GEOPOLITIK": "Geopolitik",
-        "FISKAL_POLITIK": "Politik/Fiskal"
-    };
-
-    filtered.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "feed-item";
-        div.innerHTML = `
-            <div class="feed-item-main">
-                <span class="feed-title">${item.title}</span>
-                <span class="feed-meta">${item.source || "Feed"} &bull; ${item.published || ""}</span>
-            </div>
-            <div class="feed-badges">
-                <span class="feed-tag">${item.currency}</span>
-                <span class="cat-tag">${catLabels[item.category] || "Fundamental"}</span>
-            </div>
-        `;
-        div.addEventListener("click", () => {
-            document.getElementById("currencySelect").value = item.currency || "USD";
-            document.getElementById("catalystSelect").value = item.catalyst || "Kebijakan Moneter & Bank Sentral";
-            document.getElementById("newsInput").value = `${item.title}\n\n${item.summary_source}`;
-            currentSelectedLink = item.link || "";
-            document.getElementById("analyzerForm").dispatchEvent(new Event("submit"));
-        });
-        listEl.appendChild(div);
-    });
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function summarizeText(text) {
-    const sentences = text
-        .replace(/\s+/g, " ")
-        .split(/(?<=[.!?])\s+/)
-        .filter((s) => s.trim().length > 12);
-
-    if (sentences.length === 0) return text.trim();
-    if (sentences.length === 1) return sentences[0];
-    return sentences.slice(0, 2).join(" ");
+async function loadNewsData() {
+  try {
+    const res = await fetch(`data/news.json?t=${Date.now()}`);
+    const data = await res.json();
+    allArticles = data.articles || [];
+    document.getElementById("live-status").textContent = `Auto-Sync • ${data.updated_at || "Aktif"}`;
+    updateDashboardStats(allArticles);
+    await renderFeed();
+  } catch (err) {
+    document.getElementById("feed-list").innerHTML = `<div class="loading-box">Gagal memuat data/news.json. Pastikan repository sudah ter-update.</div>`;
+  }
 }
 
-function analyzeSentiment(text, currency) {
-    const lowerText = text.toLowerCase();
-    let bullScore = 0;
-    let bearScore = 0;
-    const foundWords = [];
+function calculateRateDiff() {
+  const base = document.getElementById("base-curr").value.toUpperCase() || "BASE";
+  const quote = document.getElementById("quote-curr").value.toUpperCase() || "QUOTE";
+  const rb = parseFloat(document.getElementById("base-rate").value) || 0;
+  const rq = parseFloat(document.getElementById("quote-rate").value) || 0;
+  const diff = (rb - rq).toFixed(2);
+  const resBox = document.getElementById("rate-result");
 
-    bullishKeywords.forEach((word) => {
-        if (lowerText.includes(word)) {
-            bullScore++;
-            foundWords.push(word);
-        }
-    });
-
-    bearishKeywords.forEach((word) => {
-        if (lowerText.includes(word)) {
-            bearScore++;
-            foundWords.push(word);
-        }
-    });
-
-    let label = "Netral / Konsolidasi";
-    let badgeClass = "badge-neutral";
-    let riskContext = "Belum ada perubahan kebijakan ekstrem; harga cenderung menunggu katalis lanjutan.";
-    let impactLevel = "MEDIUM IMPACT";
-
-    if (bullScore + bearScore >= 2) {
-        impactLevel = "HIGH IMPACT";
-    }
-
-    if (currency === "XAU") {
-        if (bearScore > bullScore) {
-            label = "Bullish XAU (Safe Haven Demand)";
-            badgeClass = "badge-bullish";
-            riskContext = "Ketegangan geopolitik/risiko pasar memicu arus modal masuk ke Emas (XAU) dan mata uang safe haven (USD/CHF).";
-            impactLevel = "HIGH IMPACT";
-        } else if (bullScore > bearScore) {
-            label = "Bearish XAU (Risk-On / Yields Naik)";
-            badgeClass = "badge-bearish";
-            riskContext = "Meredanya risiko atau penguatan imbal hasil obligasi menekan daya tarik aset lindung nilai.";
-        }
-    } else {
-        if (bullScore > bearScore) {
-            label = `Bullish ${currency}`;
-            badgeClass = "badge-bullish";
-            riskContext = `Sinyal kebijakan ketat/stabilitas ekonomi mendukung penguatan ${currency} terhadap mata uang berimbal hasil rendah.`;
-        } else if (bearScore > bullScore) {
-            label = `Bearish ${currency}`;
-            badgeClass = "badge-bearish";
-            riskContext = `Tekanan dovish/risiko politik berpotensi memicu aksi jual pada ${currency} dan pelarian modal ke USD/CHF/XAU.`;
-        }
-    }
-
-    return {
-        label,
-        badgeClass,
-        riskContext,
-        impactLevel,
-        keywords: foundWords.length > 0 ? [...new Set(foundWords)].join(", ") : "Konteks umum"
-    };
+  if (diff > 0) {
+    resBox.innerHTML = `<strong>Selisih Spread: +${diff}%</strong><p>Bias Fundamental: Bullish ${base} / Bearish ${quote} (Carry Trade Positif)</p>`;
+  } else if (diff < 0) {
+    resBox.innerHTML = `<strong>Selisih Spread: ${diff}%</strong><p>Bias Fundamental: Bearish ${base} / Bullish ${quote} (Carry Trade Negatif)</p>`;
+  } else {
+    resBox.innerHTML = `<strong>Selisih Spread: 0.00%</strong><p>Bias Fundamental: Netral (Suku Bunga Seimbang)</p>`;
+  }
 }
 
-document.getElementById("analyzerForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const currency = document.getElementById("currencySelect").value;
-    const catalyst = document.getElementById("catalystSelect").value;
-    const rawText = document.getElementById("newsInput").value;
+document.addEventListener("DOMContentLoaded", () => {
+  updateMarketSession();
+  loadNewsData();
+  setInterval(loadNewsData, 180000);
 
-    const coreFact = summarizeText(rawText);
-    const sentiment = analyzeSentiment(rawText, currency);
+  document.getElementById("btn-sync-now").addEventListener("click", () => {
+    document.getElementById("live-status").textContent = "Menyinkronkan...";
+    loadNewsData();
+  });
 
-    document.getElementById("outCurrencyCatalyst").textContent = `${currency} — ${catalyst}`;
-    document.getElementById("outImpactLevel").textContent = sentiment.impactLevel;
+  document.getElementById("btn-toggle-sop").addEventListener("click", (e) => {
+    const body = document.getElementById("sop-content");
+    body.classList.toggle("hidden");
+    e.target.textContent = body.classList.contains("hidden") ? "Tampilkan Panduan & SOP" : "Sembunyikan Panduan";
+  });
 
-    const sentimentEl = document.getElementById("outSentiment");
-    sentimentEl.textContent = sentiment.label;
-    sentimentEl.className = `badge ${sentiment.badgeClass}`;
-
-    document.getElementById("outCoreFact").textContent = coreFact;
-    document.getElementById("outRiskContext").textContent = sentiment.riskContext;
-    document.getElementById("outPairsWatch").textContent = pairRecommendations[currency] || `${currency}/USD`;
-    document.getElementById("outKeywords").textContent = sentiment.keywords;
-
-    const linkBtn = document.getElementById("openSourceLink");
-    if (currentSelectedLink && currentSelectedLink.startsWith("http")) {
-        linkBtn.href = currentSelectedLink;
-        linkBtn.classList.remove("hidden");
-    } else {
-        linkBtn.classList.add("hidden");
-    }
-
-    document.getElementById("summaryOutput").classList.remove("hidden");
-});
-
-document.getElementById("copySummaryBtn").addEventListener("click", function () {
-    const currencyCatalyst = document.getElementById("outCurrencyCatalyst").textContent;
-    const sentiment = document.getElementById("outSentiment").textContent;
-    const fact = document.getElementById("outCoreFact").textContent;
-    const context = document.getElementById("outRiskContext").textContent;
-    const pairs = document.getElementById("outPairsWatch").textContent;
-
-    const formatted = `[FUNDAMENTAL BRIEFING]\nAset & Katalis: ${currencyCatalyst}\nBias: ${sentiment}\nInti Fakta: ${fact}\nDampak: ${context}\nPair Pantauan: ${pairs}`;
-    navigator.clipboard.writeText(formatted).then(() => {
-        const btn = document.getElementById("copySummaryBtn");
-        btn.textContent = "Laporan Tersalin!";
-        setTimeout(() => {
-            btn.textContent = "Salin Laporan ke Clipboard";
-        }, 2000);
-    });
-});
-
-function updateInterestRateCalc() {
-    const base = document.getElementById("baseCurrency").value.toUpperCase() || "BASE";
-    const quote = document.getElementById("quoteCurrency").value.toUpperCase() || "QUOTE";
-    const baseRate = parseFloat(document.getElementById("baseRate").value) || 0;
-    const quoteRate = parseFloat(document.getElementById("quoteRate").value) || 0;
-
-    const spread = baseRate - quoteRate;
-    const spreadFormatted = (spread >= 0 ? "+" : "") + spread.toFixed(2) + "%";
-    document.getElementById("rateSpread").textContent = spreadFormatted;
-
-    let biasText = `Bias Fundamental: Netral antara ${base} dan ${quote}`;
-    if (spread > 0.25) {
-        biasText = `Bias Fundamental: Bullish ${base} / Bearish ${quote} (Carry Trade Positif)`;
-    } else if (spread < -0.25) {
-        biasText = `Bias Fundamental: Bearish ${base} / Bullish ${quote} (Tekanan Jual pada ${base}/${quote})`;
-    }
-    document.getElementById("rateBias").textContent = biasText;
-}
-
-document.querySelectorAll(".preset-btn").forEach((btn) => {
+  document.querySelectorAll("#category-filters .chip").forEach(btn => {
     btn.addEventListener("click", () => {
-        document.getElementById("baseCurrency").value = btn.dataset.base;
-        document.getElementById("baseRate").value = btn.dataset.brate;
-        document.getElementById("quoteCurrency").value = btn.dataset.quote;
-        document.getElementById("quoteRate").value = btn.dataset.qrate;
-        updateInterestRateCalc();
+      document.querySelectorAll("#category-filters .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderFeed();
     });
-});
+  });
 
-["baseCurrency", "quoteCurrency", "baseRate", "quoteRate"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", updateInterestRateCalc);
-});
-
-const checkboxes = document.querySelectorAll(".risk-check");
-checkboxes.forEach((cb) => {
-    cb.addEventListener("change", () => {
-        const checkedCount = document.querySelectorAll(".risk-check:checked").length;
-        const statusEl = document.getElementById("checklistProgress");
-        statusEl.textContent = `${checkedCount} / ${checkboxes.length} Terpenuhi`;
-        statusEl.style.color = checkedCount === checkboxes.length ? "#166534" : "#1e293b";
+  document.querySelectorAll("#currency-filters .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#currency-filters .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCurrency = btn.dataset.curr;
+      renderFeed();
     });
+  });
+
+  document.getElementById("btn-analyze-custom").addEventListener("click", async () => {
+    const raw = document.getElementById("custom-news-input").value.trim();
+    if (!raw) return;
+    const translated = await autoTranslateToID(raw);
+    const analysis = analyzeForexContext(translated, translated, "USD", "CUSTOM");
+    showSummary(
+      { source: "Analisis Manual Trader", published: "Baru Saja", currency: "USD/GLOBAL", catalyst: "Katalis Kustom", title: raw },
+      translated.slice(0, 90) + (translated.length > 90 ? "..." : ""),
+      translated,
+      analysis
+    );
+  });
+
+  document.getElementById("btn-clear-custom").addEventListener("click", () => {
+    document.getElementById("custom-news-input").value = "";
+  });
+
+  document.getElementById("btn-copy-summary").addEventListener("click", () => {
+    const title = document.getElementById("sum-title").textContent;
+    const bias = document.getElementById("sum-bias").textContent;
+    const pairs = document.getElementById("sum-pairs").textContent;
+    const core = document.getElementById("sum-core").textContent;
+    const text = `[FOREX FUNDAMENTAL SUMMARY]
+Judul: ${title}
+Pair: ${pairs}
+Bias: ${bias}
+Inti: ${core}`;
+    navigator.clipboard.writeText(text);
+    alert("Ringkasan fundamental berhasil disalin!");
+  });
+
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("base-curr").value = btn.dataset.base;
+      document.getElementById("quote-curr").value = btn.dataset.quote;
+      document.getElementById("base-rate").value = btn.dataset.rb;
+      document.getElementById("quote-rate").value = btn.dataset.rq;
+      calculateRateDiff();
+    });
+  });
+
+  ["base-curr", "quote-curr", "base-rate", "quote-rate"].forEach(id => {
+    document.getElementById(id).addEventListener("input", calculateRateDiff);
+  });
+
+  const checks = document.querySelectorAll(".risk-check");
+  const statusEl = document.getElementById("checklist-status");
+  const updateChecklist = () => {
+    const checkedCount = Array.from(checks).filter(c => c.checked).length;
+    if (checkedCount === 4) {
+      statusEl.textContent = "Kesiapan Eksekusi: 4 / 4 Terpenuhi (SIAP ENTRY SESUAI RULE)";
+      statusEl.className = "status-ready";
+    } else {
+      statusEl.textContent = `Kesiapan Eksekusi: ${checkedCount} / 4 Terpenuhi (DILARANG ENTRY)`;
+      statusEl.className = "status-warn";
+    }
+  };
+  checks.forEach(c => c.addEventListener("change", updateChecklist));
+  document.getElementById("btn-reset-check").addEventListener("click", () => {
+    checks.forEach(c => c.checked = false);
+    updateChecklist();
+  });
 });
-
-document.getElementById("currencyFilter").addEventListener("change", renderFilteredFeed);
-document.getElementById("categoryFilter").addEventListener("change", renderFilteredFeed);
-document.getElementById("refreshFeedBtn").addEventListener("click", () => loadNewsData(true));
-
-// Inisialisasi real-time
-updateSessionWIB();
-setInterval(updateSessionWIB, 60 * 1000);
-loadNewsData(false);
-updateInterestRateCalc();
-setInterval(() => loadNewsData(true), 3 * 60 * 1000);
