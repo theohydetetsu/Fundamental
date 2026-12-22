@@ -1,0 +1,26 @@
+{
+  "updated_at": "Siap Sinkronisasi Real-Time",
+  "total": 2,
+  "articles": [
+    {
+      "title": "Federal Reserve reiterates data-dependent approach on interest rate path",
+      "summary_source": "Federal Reserve officials noted that upcoming inflation and labor market reports will guide future monetary policy adjustments.",
+      "published": "Auto-Sync Ready",
+      "source": "Federal Reserve Official",
+      "currency": "USD",
+      "category": "BANK_SENTRAL",
+      "catalyst": "Kebijakan Moneter & Bank Sentral",
+      "link": "https://www.federalreserve.gov/"
+    },
+    {
+      "title": "Geopolitical tensions and trade tariff risks keep safe-haven Gold in focus",
+      "summary_source": "Ongoing geopolitical friction and tariff negotiations continue to drive institutional hedging demand into Gold and Swiss Franc.",
+      "published": "Auto-Sync Ready",
+      "source": "Geopolitics Monitor",
+      "currency": "XAU",
+      "category": "GEOPOLITIK",
+      "catalyst": "Geopolitik, Konflik & Tarif Dagang",
+      "link": ""
+    }
+  ]
+}
