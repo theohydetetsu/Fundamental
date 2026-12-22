@@ -20,13 +20,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch latest Central Bank & Geopolitical RSS news
+      - name: Fetch latest Central Bank RSS & Live Interest Rates
         run: python scripts/fetch_news.py
 
       - name: Commit and push updated data
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/news.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: auto-update berita bank sentral & geopolitik"
+          git add data/news.json data/rates.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: auto-update berita & suku bunga live"
           git push
