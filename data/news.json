@@ -1,5 +1,5 @@
 {
-  "updated_at": "22 Dec 2026 19:03 WIB",
+  "updated_at": "22 Dec 2026 21:03 WIB",
   "total": 24,
   "articles": [
     {
@@ -125,7 +125,7 @@
     {
       "title": "Chip stocks fall after House passes bill tightening AI export controls",
       "summary_source": "ASML warned U.S. legislation could limit its ability to service chipmaking tools in China, worsen chip shortages and spur Chinese alternatives.",
-      "published": "Tue, 22 Dec 2026 11:09:38 GMT",
+      "published": "Tue, 22 Dec 2026 12:26:53 GMT",
       "source": "CNBC World & Geopolitics",
       "currency": "XAU",
       "category": "GEOPOLITIK",
@@ -143,6 +143,26 @@
       "link": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html"
     },
     {
+      "title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "summary_source": "Following a barrage of cyber scares late in the year, the two leading AI model companies stepped up their pace of model releases.",
+      "published": "Tue, 22 Dec 2026 12:54:40 GMT",
+      "source": "CNBC World & Geopolitics",
+      "currency": "USD",
+      "category": "FISKAL_POLITIK",
+      "catalyst": "Kebijakan Fiskal & Anggaran",
+      "link": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html"
+    },
+    {
+      "title": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+      "summary_source": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
+      "published": "Tue, 22 Dec 2026 13:12:44 GMT",
+      "source": "CNBC World & Geopolitics",
+      "currency": "CAD",
+      "category": "FISKAL_POLITIK",
+      "catalyst": "Kebijakan Fiskal & Anggaran",
+      "link": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html"
+    },
+    {
       "title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
       "summary_source": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
       "published": "Tue, 22 Dec 2026 04:04:18 GMT",
@@ -151,26 +171,6 @@
       "category": "FISKAL_POLITIK",
       "catalyst": "Stabilitas Pemerintahan & Pemilu",
       "link": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html"
-    },
-    {
-      "title": "AI export curbs hit global chip stocks, spark diplomatic pushback",
-      "summary_source": "Wall Street looks set for a mixed open on Tuesday, with Nasdaq-100 futures unwinding gains as chip stocks come under pressure.",
-      "published": "Tue, 22 Dec 2026 11:13:21 GMT",
-      "source": "CNBC World & Geopolitics",
-      "currency": "USD",
-      "category": "FISKAL_POLITIK",
-      "catalyst": "Kebijakan Fiskal & Anggaran",
-      "link": "https://www.cnbc.com/2026/12/22/briefing-room-chip-stocks-export-curbs.html"
-    },
-    {
-      "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-      "summary_source": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
-      "published": "Tue, 22 Dec 2026 08:42:47 GMT",
-      "source": "CNBC World & Geopolitics",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan Moneter & Bank Sentral",
-      "link": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html"
     },
     {
       "title": "This e-commerce software stock is emerging as an unlikely AI winner",
