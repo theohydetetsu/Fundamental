@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Forex Fundamental Terminal v11.0</title>
+  <title>Forex Fundamental Terminal v11.1</title>
   <link rel="manifest" href="manifest.json" />
   <style>
-    :root { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --border: #e2e8f0; --green: #15803d; --red: #b91c1c; --amber: #b45309; }
+    :root { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --border: #e2e8f0; --green: #15803d; --red: #b91c1c; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
     .container { max-width: 980px; margin: 0 auto; padding: 0 14px; }
@@ -23,6 +23,8 @@
     h2 { font-size: 1.02rem; font-weight: 800; color: #0f172a; }
     .badge-tag { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
     .badge-high-tag { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; }
+    .live-dot { display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 5px; animation: pulseDot 1.2s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
     .rule-banner { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; color: #7f1d1d; margin-top: 10px; }
     .sop-list { padding-left: 18px; font-size: 0.83rem; color: #334155; display: grid; gap: 6px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
@@ -33,9 +35,11 @@
     .stat-card small { font-size: 0.72rem; color: var(--muted); }
     .intermarket-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 640px) { .intermarket-grid { grid-template-columns: repeat(4, 1fr); } }
-    .im-box { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 10px 12px; }
+    .im-box { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 10px 12px; transition: background-color 0.4s ease; border: 1px solid #1e293b; }
+    .im-box.tick-up { background: #064e3b; border-color: #10b981; }
+    .im-box.tick-dn { background: #7f1d1d; border-color: #ef4444; }
     .im-lbl { font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; }
-    .im-price { font-size: 1.05rem; font-weight: 800; display: block; margin: 2px 0; }
+    .im-price { font-size: 1.08rem; font-weight: 800; display: block; margin: 2px 0; font-variant-numeric: tabular-nums; }
     .im-chg { font-size: 0.74rem; font-weight: 700; }
     .chg-up { color: #4ade80; }
     .chg-dn { color: #f87171; }
@@ -90,12 +94,12 @@
 <body>
   <header class="top-bar">
     <div class="container">
-      <h1>Forex Fundamental Terminal v11.0</h1>
-      <p class="subtitle">Monthly High-Impact Calendar • Intermarket Pulse • Auto-Rates &amp; XAU Weighted</p>
+      <h1>Forex Fundamental Terminal v11.1</h1>
+      <p class="subtitle">Real-Time Intermarket Ticker (15s) • Monthly High-Impact • Auto-Rates &amp; XAU</p>
       <div class="status-row">
         <span id="live-status" class="badge-live">Memuat sinkronisasi...</span>
-        <span class="badge-auto">100% FULL AUTO-SYNC</span>
-        <button id="btn-sync" class="btn-sync">Sync Real-Time</button>
+        <span id="wib-clock" class="badge-auto"><span class="live-dot"></span>--:--:-- WIB</span>
+        <button id="btn-sync" class="btn-sync">Sync Sekarang</button>
       </div>
     </div>
   </header>
@@ -108,7 +112,7 @@
       </div>
       <div id="sop-body">
         <ol class="sop-list">
-          <li><strong>Step 1 (Kalender Bulanan High Impact &amp; Intermarket):</strong> Pantau jadwal High Impact bulan berjalan (BEAT vs MISS) dan arah DXY/US10Y.</li>
+          <li><strong>Step 1 (Kalender Bulanan High Impact &amp; Live Ticker):</strong> Pantau rilis High Impact (BEAT vs MISS) dan detak real-time DXY/US10Y/XAU.</li>
           <li><strong>Step 2 (Currency Strength + Bobot XAU &amp; Berita Segar):</strong> Pasangkan aset terkuat vs terlemah dari berita &lt;24 Jam.</li>
           <li><strong>Step 3 (Suku Bunga Carry Trade):</strong> Pastikan arah posisi searah selisih suku bunga bank sentral.</li>
           <li><strong>Step 4 (Kunci Lot &amp; Jurnal):</strong> Wajib 4/4 Checklist hijau sebelum simpan ke Jurnal Eksekusi.</li>
@@ -142,8 +146,8 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>Live Intermarket Pulse (Penggerak Utama Real Market)</h2>
-        <span id="im-updated" class="badge-tag">DXY • US10Y • XAU • VIX</span>
+        <h2>Live Intermarket Pulse (Auto-Tick 15 Detik)</h2>
+        <span id="im-updated" class="badge-tag"><span class="live-dot"></span>LIVE TICK</span>
       </div>
       <div id="intermarket-grid" class="intermarket-grid"></div>
       <div id="intermarket-note" class="im-note">Memuat korelasi obligasi dan indeks dolar...</div>
@@ -291,26 +295,33 @@
     </section>
   </main>
 
-  <footer class="footer">Forex Fundamental Terminal v11.0 • Monthly High-Impact &amp; 100% Auto-Sync</footer>
+  <footer class="footer">Forex Fundamental Terminal v11.1 • Live 15s Intermarket Ticker &amp; Monthly High-Impact</footer>
 
   <script>
     let allArticles = [];
     let liveRates = { USD: 4.50, EUR: 3.15, GBP: 4.75, JPY: 0.50, AUD: 4.35, CAD: 3.25, CHF: 0.50 };
     let intermarketData = {
-      updated_at: "Live Sync",
+      updated_at: "Memuat...",
       assets: {
-        DXY: { label: "Indeks Dolar (DXY)", price: 104.25, change_pct: 0.18 },
-        US10Y: { label: "US 10Y Yield (%)", price: 4.28, change_pct: 0.45 },
-        XAU: { label: "Emas Spot (XAU/USD)", price: 2645.50, change_pct: -0.22 },
-        VIX: { label: "Indeks Volatilitas (VIX)", price: 15.80, change_pct: -1.10 }
+        DXY: { label: "Indeks Dolar (DXY)", price: 106.132, change_pct: -0.03 },
+        US10Y: { label: "US 10Y Yield (%)", price: 5.003, change_pct: -0.14 },
+        XAU: { label: "Emas Spot (XAU/USD)", price: 3609.60, change_pct: -0.72 },
+        VIX: { label: "Indeks Volatilitas (VIX)", price: 17.31, change_pct: 1.82 }
       }
     };
+    let prevPrices = {};
     let calendarEvents = [];
     let filterCal = "ALL";
     let filterFresh = "FRESH";
     let filterCurr = "ALL";
     const transCache = {};
     const STOCK_NOISE = ["shopify", "apple", "tesla", "nvidia", "amazon", "google", "meta", "microsoft", "netflix", "earnings", "ipo", "nasdaq"];
+
+    function updateWibClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("wib-clock").innerHTML = '<span class="live-dot"></span>' + timeStr + ' WIB';
+    }
 
     function isNoise(text) {
       const low = (text || "").toLowerCase();
@@ -353,7 +364,7 @@
       let bias = "NETRAL / KONSOLIDASI";
       let duration = "1 - 4 Jam (Intraday)";
       let countryImpact = "Menjaga stabilitas likuiditas dan ekspektasi pasar di " + (countries[curr] || "Global") + ".";
-      let strategy = "Tunggu konfirmasi penutupan candle H1/H4.";
+      let strategy = "Tunggu konfirmasi penutupan candle H1/D1.";
 
       if (["perang", "konflik", "sanksi", "tarif", "krisis", "war", "conflict", "tariff", "sanction"].some(k => t.indexOf(k) !== -1)) {
         impact = "HIGH IMPACT (RISK-OFF)";
@@ -395,21 +406,32 @@
     function renderIntermarket() {
       const grid = document.getElementById("intermarket-grid");
       grid.textContent = "";
-      document.getElementById("im-updated").textContent = intermarketData.updated_at || "Live Sync";
+      document.getElementById("im-updated").innerHTML = '<span class="live-dot"></span>' + (intermarketData.updated_at || "LIVE TICK");
       const assets = intermarketData.assets || {};
       ["DXY", "US10Y", "XAU", "VIX"].forEach(k => {
         const item = assets[k];
         if (!item) return;
+        const priceNum = Number(item.price || 0);
         const chg = Number(item.change_pct || 0);
         const cls = chg >= 0 ? "chg-up" : "chg-dn";
         const sign = chg >= 0 ? "+" : "";
+
+        let flashClass = "";
+        if (prevPrices[k] !== undefined && prevPrices[k] !== priceNum) {
+          flashClass = priceNum > prevPrices[k] ? " tick-up" : " tick-dn";
+        }
+        prevPrices[k] = priceNum;
+
         const box = document.createElement("div");
-        box.className = "im-box";
+        box.className = "im-box" + flashClass;
         box.innerHTML =
           '<span class="im-lbl">' + item.label + '</span>' +
-          '<span class="im-price">' + item.price + '</span>' +
+          '<span class="im-price">' + priceNum + '</span>' +
           '<span class="im-chg ' + cls + '">' + sign + chg.toFixed(2) + '%</span>';
         grid.appendChild(box);
+        if (flashClass) {
+          setTimeout(() => { box.classList.remove("tick-up", "tick-dn"); }, 900);
+        }
       });
 
       const dxyChg = Number((assets.DXY || {}).change_pct || 0);
@@ -421,6 +443,43 @@
         noteEl.innerHTML = "<strong>Sinyal Intermarket:</strong> DXY &amp; US10Y Yield melemah &rarr; <strong>XAU/USD, EUR/USD, &amp; GBP/USD mendapat dorongan naik</strong>.";
       } else {
         noteEl.innerHTML = "<strong>Sinyal Intermarket:</strong> DXY dan US10Y bergerak berlawanan (Divergensi) &rarr; Waspada konsolidasi, prioritaskan konfirmasi berita segar.";
+      }
+    }
+
+    async function pollLiveYahooSymbol(symbol) {
+      const target = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?interval=1m&range=1d&_=" + Date.now();
+      const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(target);
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error("Proxy fail");
+      const data = await res.json();
+      const meta = data.chart.result[0].meta;
+      const price = Number(meta.regularMarketPrice || 0);
+      const prev = Number(meta.chartPreviousClose || price);
+      const chg = prev ? ((price - prev) / prev) * 100 : 0;
+      return { price: Number(price.toFixed(3)), change_pct: Number(chg.toFixed(2)) };
+    }
+
+    async function pollRealtimeIntermarket() {
+      try {
+        const [dxy, us10y, xau, vix] = await Promise.all([
+          pollLiveYahooSymbol("DX-Y.NYB"),
+          pollLiveYahooSymbol("%5ETNX"),
+          pollLiveYahooSymbol("GC%3DF"),
+          pollLiveYahooSymbol("%5EVIX")
+        ]);
+        const timeStr = new Date().toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        intermarketData = {
+          updated_at: "LIVE • " + timeStr + " WIB",
+          assets: {
+            DXY: { label: "Indeks Dolar (DXY)", price: dxy.price, change_pct: dxy.change_pct },
+            US10Y: { label: "US 10Y Yield (%)", price: us10y.price, change_pct: us10y.change_pct },
+            XAU: { label: "Emas Spot (XAU/USD)", price: xau.price, change_pct: xau.change_pct },
+            VIX: { label: "Indeks Volatilitas (VIX)", price: vix.price, change_pct: vix.change_pct }
+          }
+        };
+        renderIntermarket();
+      } catch (e) {
+        // Tetap memakai nilai terakhir jika proxy sibuk
       }
     }
 
@@ -445,7 +504,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:#64748b;padding:12px;">Belum ada jadwal High Impact pada filter ini. Jalankan Sync / GitHub Actions untuk menarik jadwal terbaru.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#64748b;padding:12px;">Belum ada jadwal High Impact pada filter ini.</td></tr>';
         return;
       }
 
@@ -661,7 +720,7 @@
         ]);
         const newsData = await resNews.json();
         allArticles = newsData.articles || [];
-        document.getElementById("live-status").textContent = "Auto-Sync • " + (newsData.updated_at || "Aktif");
+        document.getElementById("live-status").textContent = "Data Repo • " + (newsData.updated_at || "Aktif");
 
         if (resRates && resRates.ok) {
           const rData = await resRates.json();
@@ -683,6 +742,7 @@
         document.getElementById("live-status").textContent = "Mode Offline / Cek Koneksi";
       }
       renderIntermarket();
+      pollRealtimeIntermarket();
       renderCalendar();
       renderRatesBoard();
       calcRate();
@@ -706,11 +766,14 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      updateWibClock();
+      setInterval(updateWibClock, 1000);
       updateSession();
       renderIntermarket();
       calcLot();
       renderJournal();
       syncAll();
+      setInterval(pollRealtimeIntermarket, 15000);
       setInterval(renderCalendar, 60000);
 
       document.getElementById("btn-sync").addEventListener("click", syncAll);
@@ -816,7 +879,7 @@
         const blob = new Blob([csv], { type: "text/csv" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "jurnal-forex-v11.csv";
+        a.download = "jurnal-forex-v11-1.csv";
         a.click();
       });
 
@@ -826,7 +889,7 @@
       });
 
       document.getElementById("btn-copy-sum").addEventListener("click", () => {
-        const txt = "[ANALISA FUNDAMENTAL v11.0]\n" +
+        const txt = "[ANALISA FUNDAMENTAL v11.1]\n" +
           "Judul: " + document.getElementById("sum-title").textContent + "\n" +
           "Pair: " + document.getElementById("sum-pairs").textContent + "\n" +
           "Bias: " + document.getElementById("sum-bias").textContent + "\n" +
