@@ -20,8 +20,8 @@ async function autoTranslateToID(text) {
   }
 
   try {
-    const url = `https://googleapis.com{encodeURIComponent(text)}`;
-    const res = await fetch(url);
+    const endpoint = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=";
+    const res = await fetch(endpoint + encodeURIComponent(text));
     const data = await res.json();
     const translated = data[0].map(item => item[0]).join("");
     translationCache[text] = translated;
@@ -71,8 +71,8 @@ function updateMarketSession() {
   }
 }
 
-function analyzeForexContext(title, desc, currency, category) {
-  const text = `${title} ${desc}`.toLowerCase();
+function analyzeForexContext(title, desc, currency) {
+  const text = (title + " " + desc).toLowerCase();
 
   const countryMap = {
     USD: "Amerika Serikat (AS)",
@@ -87,8 +87,8 @@ function analyzeForexContext(title, desc, currency, category) {
 
   let bias = "NETRAL / KONSOLIDASI";
   let impact = "MEDIUM IMPACT";
-  let countryImpact = `Menjaga stabilitas likuiditas sektor keuangan & ekspektasi pasar di ${countryName}.`;
-  let duration = "Jangka Pendek (1 – 4 Jam / Intraday)";
+  let countryImpact = "Menjaga stabilitas likuiditas sektor keuangan & ekspektasi pasar di " + countryName + ".";
+  let duration = "Jangka Pendek (1 - 4 Jam / Intraday)";
   let strategy = "Pantau reaksi penutupan candle H1/H4 sebelum masuk posisi.";
 
   const rateDecisionWords = ["interest rate", "rate hike", "rate cut", "monetary policy", "suku bunga", "kebijakan moneter", "powell", "lagarde", "boj", "boe", "fomc"];
@@ -98,35 +98,34 @@ function analyzeForexContext(title, desc, currency, category) {
   const dovishWords = ["cut", "rate cut", "dovish", "slowdown", "recession", "easing", "pangkas suku bunga", "resesi", "perlambatan"];
   const riskOffWords = ["war", "conflict", "attack", "sanction", "tariff", "crisis", "military", "perang", "konflik", "sanksi", "tarif", "krisis"];
 
-  // Tentukan Durasi & Dampak Spesifik ke Negara
   if (riskOffWords.some(w => text.includes(w))) {
     impact = "HIGH IMPACT (RISK-OFF)";
     bias = "BULLISH SAFE HAVEN (XAU, USD, JPY, CHF)";
-    countryImpact = `Memicu arus keluar modal (capital outflow) dari aset berisiko dan menekan stabilitas perdagangan ${countryName}.`;
-    duration = "Menengah – Panjang (2 – 7 Hari / Hingga Mereda)";
+    countryImpact = "Memicu arus keluar modal (capital outflow) dari aset berisiko dan menekan stabilitas perdagangan " + countryName + ".";
+    duration = "Menengah - Panjang (2 - 7 Hari / Hingga Mereda)";
     strategy = "Prioritaskan peluang Buy pada Emas (XAU/USD) atau USD/CHF, hindari mata uang komoditas (AUD/NZD).";
   } else if (rateDecisionWords.some(w => text.includes(w))) {
     impact = "HIGH IMPACT";
-    duration = "Jangka Panjang (1 – 4 Minggu / Tren H4–D1)";
+    duration = "Jangka Panjang (1 - 4 Minggu / Tren H4-D1)";
     if (hawkishWords.some(w => text.includes(w))) {
-      bias = `BULLISH ${currency} (HAWKISH)`;
-      countryImpact = `Biaya pinjaman di ${countryName} tetap tinggi/naik untuk meredam inflasi; imbal hasil obligasi naik & menarik modal asing.`;
-      strategy = `Cari peluang Buy ${currency} terhadap mata uang yang bank sentralnya lebih dovish (seperti JPY).`;
+      bias = "BULLISH " + currency + " (HAWKISH)";
+      countryImpact = "Biaya pinjaman di " + countryName + " tetap tinggi/naik untuk meredam inflasi; imbal hasil obligasi naik & menarik modal asing.";
+      strategy = "Cari peluang Buy " + currency + " terhadap mata uang yang bank sentralnya lebih dovish (seperti JPY).";
     } else if (dovishWords.some(w => text.includes(w))) {
-      bias = `BEARISH ${currency} (DOVISH)`;
-      countryImpact = `Pelonggaran kredit mendorong pertumbuhan bisnis di ${countryName}, namun menurunkan daya tarik imbal hasil ${currency}.`;
-      strategy = `Cari peluang Sell ${currency} atau pertimbangkan Buy XAU/USD jika terkait USD.`;
+      bias = "BEARISH " + currency + " (DOVISH)";
+      countryImpact = "Pelonggaran kredit mendorong pertumbuhan bisnis di " + countryName + ", namun menurunkan daya tarik imbal hasil " + currency + ".";
+      strategy = "Cari peluang Sell " + currency + " atau pertimbangkan Buy XAU/USD jika terkait USD.";
     } else {
-      countryImpact = `Pasar menilai ulang proyeksi arah suku bunga acuan dan biaya pendanaan domestik di ${countryName}.`;
+      countryImpact = "Pasar menilai ulang proyeksi arah suku bunga acuan dan biaya pendanaan domestik di " + countryName + ".";
     }
   } else if (macroDataWords.some(w => text.includes(w))) {
     impact = "HIGH IMPACT";
-    duration = "Jangka Menengah (1 – 3 Hari / Swing Pendek)";
-    countryImpact = `Mengubah ekspektasi pasar terhadap kesehatan daya beli, inflasi, dan langkah bank sentral ${countryName} berikutnya.`;
+    duration = "Jangka Menengah (1 - 3 Hari / Swing Pendek)";
+    countryImpact = "Mengubah ekspektasi pasar terhadap kesehatan daya beli, inflasi, dan langkah bank sentral " + countryName + " berikutnya.";
   } else if (bankingWords.some(w => text.includes(w))) {
-    impact = "LOW – MEDIUM IMPACT";
-    duration = "Jangka Menengah – Panjang (Struktural / Non-Volatil)";
-    countryImpact = `Memperkuat ketahanan sistem perbankan & kredit di ${countryName}, namun jarang memicu lonjakan harga seketika.`;
+    impact = "LOW - MEDIUM IMPACT";
+    duration = "Jangka Menengah - Panjang (Struktural / Non-Volatil)";
+    countryImpact = "Memperkuat ketahanan sistem perbankan & kredit di " + countryName + ", namun jarang memicu lonjakan harga seketika.";
     strategy = "Gunakan sebagai konfirmasi fundamental latar belakang; tidak cocok untuk scalping berita instan.";
   }
 
@@ -152,7 +151,7 @@ function analyzeForexContext(title, desc, currency, category) {
 }
 
 function updateDashboardStats(articles) {
-  document.getElementById("news-count").textContent = `${articles.length} Berita Aktif`;
+  document.getElementById("news-count").textContent = articles.length + " Berita Aktif";
 
   const currCounts = {};
   let riskOffScore = 0;
@@ -160,14 +159,14 @@ function updateDashboardStats(articles) {
 
   articles.forEach(a => {
     currCounts[a.currency] = (currCounts[a.currency] || 0) + 1;
-    const t = `${a.title} ${a.summary_source}`.toLowerCase();
+    const t = (a.title + " " + a.summary_source).toLowerCase();
     if (["war", "conflict", "tariff", "sanction", "crisis", "perang", "konflik", "tarif"].some(w => t.includes(w))) riskOffScore++;
     if (["growth", "recovery", "cut", "stimulus", "pertumbuhan", "pemulihan"].some(w => t.includes(w))) riskOnScore++;
   });
 
   const sortedCurr = Object.entries(currCounts).sort((a, b) => b[1] - a[1]);
   if (sortedCurr.length > 0) {
-    document.getElementById("top-currency").textContent = `${sortedCurr[0][0]} (${sortedCurr[0][1]} Berita)`;
+    document.getElementById("top-currency").textContent = sortedCurr[0][0] + " (" + sortedCurr[0][1] + " Berita)";
   }
 
   const sentEl = document.getElementById("global-sentiment");
@@ -187,6 +186,13 @@ function updateDashboardStats(articles) {
   }
 }
 
+function makeEl(tag, className, textContent) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (textContent) el.textContent = textContent;
+  return el;
+}
+
 async function renderFeed() {
   const feedEl = document.getElementById("feed-list");
   const filtered = allArticles.filter(item => {
@@ -196,11 +202,12 @@ async function renderFeed() {
   });
 
   if (filtered.length === 0) {
-    feedEl.innerHTML = `<div class="loading-box">Tidak ada berita untuk kombinasi filter ini.</div>`;
+    feedEl.textContent = "";
+    feedEl.appendChild(makeEl("div", "loading-box", "Tidak ada berita untuk kombinasi filter ini."));
     return;
   }
 
-  feedEl.innerHTML = "";
+  feedEl.textContent = "";
   for (const item of filtered) {
     const titleID = item.title_id || await autoTranslateToID(item.title);
     const descID = item.summary_id || await autoTranslateToID(item.summary_source);
@@ -208,23 +215,212 @@ async function renderFeed() {
     item.summary_id = descID;
 
     const releaseWIB = formatReleaseDateWIB(item.published);
-    const analysis = analyzeForexContext(titleID, descID, item.currency, item.category);
+    const analysis = analyzeForexContext(titleID, descID, item.currency);
     const isDuplicateDesc = descID.trim().toLowerCase() === titleID.trim().toLowerCase();
 
-    const div = document.createElement("div");
-    div.className = "feed-item";
-    div.innerHTML = `
-      <div class="feed-meta">
-        <span class="pill-curr">${item.currency}</span>
-        <span class="pill-cat">${item.catalyst}</span>
-        ${analysis.impact.includes("HIGH") ? `<span class="pill-impact-high">${analysis.impact}</span>` : ""}
-        <span>• ${item.source}</span>
-      </div>
-      <div class="feed-date">🕒 Rilis: ${releaseWIB}</div>
-      <div class="feed-title">${titleID}</div>
-      ${!isDuplicateDesc ? `<div class="feed-desc">${descID.slice(0, 150)}${descID.length > 150 ? "..." : ""}</div>` : ""}
-      <div class="feed-intel-strip">
-        <div class="intel-row">
-          <span class="intel-label">Dampak ke ${analysis.countryName}</span>
-          <span class="intel-val">${analysis.countryImpact}</span>
-        </div>
+    const card = makeEl("div", "feed-item");
+
+    const meta = makeEl("div", "feed-meta");
+    meta.appendChild(makeEl("span", "pill-curr", item.currency));
+    meta.appendChild(makeEl("span", "pill-cat", item.catalyst));
+    if (analysis.impact.includes("HIGH")) {
+      meta.appendChild(makeEl("span", "pill-impact-high", analysis.impact));
+    }
+    meta.appendChild(makeEl("span", "", "• " + item.source));
+    card.appendChild(meta);
+
+    card.appendChild(makeEl("div", "feed-date", "Rilis: " + releaseWIB));
+    card.appendChild(makeEl("div", "feed-title", titleID));
+
+    if (!isDuplicateDesc && descID) {
+      const shortDesc = descID.length > 150 ? descID.slice(0, 150) + "..." : descID;
+      card.appendChild(makeEl("div", "feed-desc", shortDesc));
+    }
+
+    const intelStrip = makeEl("div", "feed-intel-strip");
+
+    const rowCountry = makeEl("div", "intel-row");
+    rowCountry.appendChild(makeEl("span", "intel-label", "Dampak ke " + analysis.countryName));
+    rowCountry.appendChild(makeEl("span", "intel-val", analysis.countryImpact));
+    intelStrip.appendChild(rowCountry);
+
+    const rowDur = makeEl("div", "intel-row");
+    rowDur.appendChild(makeEl("span", "intel-label", "Estimasi Durasi Pengaruh ke " + item.currency));
+    rowDur.appendChild(makeEl("span", "intel-duration", analysis.duration));
+    intelStrip.appendChild(rowDur);
+
+    card.appendChild(intelStrip);
+    card.addEventListener("click", () => showSummary(item, titleID, descID, analysis, releaseWIB));
+    feedEl.appendChild(card);
+  }
+}
+
+function showSummary(item, titleID, descID, analysis, releaseWIB) {
+  const box = document.getElementById("summary-output");
+  box.classList.remove("hidden");
+  document.getElementById("sum-impact").textContent = analysis.impact;
+  document.getElementById("sum-source").textContent = item.source + " • Rilis: " + (releaseWIB || formatReleaseDateWIB(item.published));
+  document.getElementById("sum-title").textContent = titleID;
+  document.getElementById("sum-currency").textContent = item.currency + " (" + analysis.countryName + ")";
+  document.getElementById("sum-pairs").textContent = analysis.pairs;
+  document.getElementById("sum-catalyst").textContent = item.catalyst + " | " + analysis.duration;
+  document.getElementById("sum-bias").textContent = analysis.bias;
+  document.getElementById("sum-core").textContent = descID + " — Dampak Domestik: " + analysis.countryImpact;
+
+  const origWrap = document.getElementById("sum-original-wrap");
+  if (item.title && item.title !== titleID) {
+    origWrap.classList.remove("hidden");
+    document.getElementById("sum-original").textContent = item.title;
+  } else {
+    origWrap.classList.add("hidden");
+  }
+
+  document.getElementById("sum-strategy").textContent = analysis.strategy;
+  const linkBtn = document.getElementById("btn-read-source");
+  if (item.link) {
+    linkBtn.href = item.link;
+    linkBtn.classList.remove("hidden");
+  } else {
+    linkBtn.classList.add("hidden");
+  }
+
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function loadNewsData() {
+  try {
+    const res = await fetch("data/news.json?t=" + Date.now());
+    const data = await res.json();
+    allArticles = data.articles || [];
+    document.getElementById("live-status").textContent = "Auto-Sync • " + (data.updated_at || "Aktif");
+    updateDashboardStats(allArticles);
+    await renderFeed();
+  } catch (err) {
+    const feedEl = document.getElementById("feed-list");
+    feedEl.textContent = "";
+    feedEl.appendChild(makeEl("div", "loading-box", "Gagal memuat data/news.json. Pastikan repository sudah ter-update."));
+  }
+}
+
+function calculateRateDiff() {
+  const base = document.getElementById("base-curr").value.toUpperCase() || "BASE";
+  const quote = document.getElementById("quote-curr").value.toUpperCase() || "QUOTE";
+  const rb = parseFloat(document.getElementById("base-rate").value) || 0;
+  const rq = parseFloat(document.getElementById("quote-rate").value) || 0;
+  const diff = (rb - rq).toFixed(2);
+  const resBox = document.getElementById("rate-result");
+
+  resBox.textContent = "";
+  if (diff > 0) {
+    resBox.appendChild(makeEl("strong", "", "Selisih Spread: +" + diff + "%"));
+    resBox.appendChild(makeEl("p", "", "Bias Fundamental: Bullish " + base + " / Bearish " + quote + " (Carry Trade Positif)"));
+  } else if (diff < 0) {
+    resBox.appendChild(makeEl("strong", "", "Selisih Spread: " + diff + "%"));
+    resBox.appendChild(makeEl("p", "", "Bias Fundamental: Bearish " + base + " / Bullish " + quote + " (Carry Trade Negatif)"));
+  } else {
+    resBox.appendChild(makeEl("strong", "", "Selisih Spread: 0.00%"));
+    resBox.appendChild(makeEl("p", "", "Bias Fundamental: Netral (Suku Bunga Seimbang)"));
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateMarketSession();
+  loadNewsData();
+  setInterval(loadNewsData, 180000);
+
+  document.getElementById("btn-sync-now").addEventListener("click", () => {
+    document.getElementById("live-status").textContent = "Menyinkronkan...";
+    loadNewsData();
+  });
+
+  document.getElementById("btn-toggle-sop").addEventListener("click", (e) => {
+    const body = document.getElementById("sop-content");
+    body.classList.toggle("hidden");
+    e.target.textContent = body.classList.contains("hidden") ? "Tampilkan Panduan & SOP" : "Sembunyikan Panduan";
+  });
+
+  document.querySelectorAll("#category-filters .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#category-filters .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderFeed();
+    });
+  });
+
+  document.querySelectorAll("#currency-filters .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#currency-filters .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCurrency = btn.dataset.curr;
+      renderFeed();
+    });
+  });
+
+  document.getElementById("btn-analyze-custom").addEventListener("click", async () => {
+    const raw = document.getElementById("custom-news-input").value.trim();
+    if (!raw) return;
+    const translated = await autoTranslateToID(raw);
+    const analysis = analyzeForexContext(translated, translated, "USD");
+    const nowIso = new Date().toISOString();
+    showSummary(
+      { source: "Analisis Manual Trader", published: nowIso, currency: "USD", catalyst: "Katalis Kustom", title: raw },
+      translated.slice(0, 90) + (translated.length > 90 ? "..." : ""),
+      translated,
+      analysis,
+      formatReleaseDateWIB(nowIso)
+    );
+  });
+
+  document.getElementById("btn-clear-custom").addEventListener("click", () => {
+    document.getElementById("custom-news-input").value = "";
+  });
+
+  document.getElementById("btn-copy-summary").addEventListener("click", () => {
+    const title = document.getElementById("sum-title").textContent;
+    const bias = document.getElementById("sum-bias").textContent;
+    const pairs = document.getElementById("sum-pairs").textContent;
+    const catalyst = document.getElementById("sum-catalyst").textContent;
+    const core = document.getElementById("sum-core").textContent;
+    const text = "[FOREX FUNDAMENTAL SUMMARY]
+Judul: " + title + "
+Pair: " + pairs + "
+Katalis & Durasi: " + catalyst + "
+Bias: " + bias + "
+Inti: " + core;
+    navigator.clipboard.writeText(text);
+    alert("Ringkasan fundamental berhasil disalin!");
+  });
+
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("base-curr").value = btn.dataset.base;
+      document.getElementById("quote-curr").value = btn.dataset.quote;
+      document.getElementById("base-rate").value = btn.dataset.rb;
+      document.getElementById("quote-rate").value = btn.dataset.rq;
+      calculateRateDiff();
+    });
+  });
+
+  ["base-curr", "quote-curr", "base-rate", "quote-rate"].forEach(id => {
+    document.getElementById(id).addEventListener("input", calculateRateDiff);
+  });
+
+  const checks = document.querySelectorAll(".risk-check");
+  const statusEl = document.getElementById("checklist-status");
+  const updateChecklist = () => {
+    const checkedCount = Array.from(checks).filter(c => c.checked).length;
+    if (checkedCount === 4) {
+      statusEl.textContent = "Kesiapan Eksekusi: 4 / 4 Terpenuhi (SIAP ENTRY SESUAI RULE)";
+      statusEl.className = "status-ready";
+    } else {
+      statusEl.textContent = "Kesiapan Eksekusi: " + checkedCount + " / 4 Terpenuhi (DILARANG ENTRY)";
+      statusEl.className = "status-warn";
+    }
+  };
+  checks.forEach(c => c.addEventListener("change", updateChecklist));
+  document.getElementById("btn-reset-check").addEventListener("click", () => {
+    checks.forEach(c => c.checked = false);
+    updateChecklist();
+  });
+});
