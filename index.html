@@ -4,45 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Forex Fundamental & Geopolitical Terminal v7.2</title>
+  <title>Forex Fundamental & Geopolitical Terminal v8.0</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.5; padding-bottom: 36px; }
-    .container { max-width: 840px; margin: 0 auto; padding: 0 14px; }
-    .top-bar { background: #0f172a; color: #f8fafc; padding: 20px 0; margin-bottom: 16px; border-bottom: 3px solid #2563eb; }
-    .top-bar h1 { font-size: 1.32rem; margin-bottom: 4px; }
-    .subtitle { font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.5; padding-bottom: 40px; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 14px; }
+    .top-bar { background: #0f172a; color: #f8fafc; padding: 18px 0; margin-bottom: 16px; border-bottom: 3px solid #2563eb; }
+    .top-bar h1 { font-size: 1.28rem; margin-bottom: 4px; }
+    .subtitle { font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px; }
     .status-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .badge-live { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+    .badge-live { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; }
     .btn-sync, .btn-primary { background: #2563eb; color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
     .btn-secondary { background: #e2e8f0; color: #1e293b; border: none; padding: 6px 12px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; text-decoration: none; cursor: pointer; }
     .card { background: #ffffff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .section-head h2 { font-size: 1.04rem; }
-    .badge-tag { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
-    .badge-blue { background: #dbeafe; color: #1d4ed8; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
-    .sop-list { padding-left: 18px; font-size: 0.83rem; color: #334155; display: grid; gap: 6px; }
+    .section-head h2 { font-size: 1.02rem; }
+    .step-badge { background: #0f172a; color: #38bdf8; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+    .badge-tag { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .flow-box { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #2563eb; border-radius: 8px; padding: 9px 10px; font-size: 0.79rem; }
+    .flow-box strong { display: block; color: #0f172a; margin-bottom: 2px; font-size: 0.82rem; }
+    .flow-box span { color: #475569; }
+    .rule-banner { margin-top: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 8px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .stat-card { background: #ffffff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); display: flex; flex-direction: column; gap: 4px; }
     .stat-label { font-size: 0.68rem; font-weight: 700; color: #64748b; }
-    .stat-val { font-size: 0.95rem; color: #0f172a; }
+    .stat-val { font-size: 0.94rem; color: #0f172a; }
     .stat-card small { font-size: 0.72rem; color: #64748b; }
     .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .chip.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-    .feed-list { display: grid; gap: 10px; max-height: 540px; overflow-y: auto; padding-right: 2px; }
+    .feed-list { display: grid; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 2px; }
     .feed-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; cursor: pointer; }
     .feed-item:hover { border-color: #2563eb; }
-    .feed-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.74rem; color: #475569; margin-bottom: 6px; }
+    .feed-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.73rem; color: #475569; margin-bottom: 6px; }
     .pill-curr { background: #dbeafe; color: #1d4ed8; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
-    .pill-cat { background: #f1f5f9; color: #334155; font-weight: 600; padding: 2px 7px; border-radius: 5px; }
     .pill-impact-high { background: #fee2e2; color: #b91c1c; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
     .pill-released { background: #e2e8f0; color: #334155; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
     .pill-upcoming { background: #fef3c7; color: #b45309; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
     .feed-date { font-size: 0.74rem; color: #475569; font-weight: 600; margin-bottom: 5px; }
-    .feed-title { font-size: 0.94rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
-    .feed-desc { font-size: 0.82rem; color: #475569; }
+    .feed-title { font-size: 0.93rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .feed-desc { font-size: 0.81rem; color: #475569; }
     .feed-intel-strip { display: grid; gap: 6px; margin-top: 9px; padding: 9px 11px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #2563eb; border-radius: 8px; font-size: 0.78rem; }
     .intel-row { display: flex; flex-direction: column; gap: 2px; }
     .intel-label { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; color: #64748b; }
@@ -55,7 +59,7 @@
     .summary-card { border: 2px solid #2563eb; }
     .sum-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: #f8fafc; padding: 10px; border-radius: 8px; margin: 10px 0; font-size: 0.8rem; }
     .sum-grid span { display: block; color: #64748b; font-size: 0.72rem; }
-    .sum-core { font-size: 0.86rem; margin-bottom: 8px; }
+    .sum-core { font-size: 0.85rem; margin-bottom: 8px; }
     .orig-box { background: #f1f5f9; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; color: #475569; }
     .strategy-box { background: #eff6ff; color: #1e3a8a; padding: 9px 11px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
     .preset-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -67,9 +71,11 @@
     .rates-board { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .rate-chip { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
-    th { color: #64748b; font-size: 0.74rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { color: #64748b; font-size: 0.73rem; }
+    .action-buy { color: #15803d; font-weight: 700; }
+    .action-sell { color: #b91c1c; font-weight: 700; }
     .checklist { display: grid; gap: 8px; font-size: 0.84rem; margin-bottom: 10px; }
     .checklist label { display: flex; gap: 8px; align-items: flex-start; }
     .status-warn { color: #b91c1c; font-weight: 700; font-size: 0.82rem; }
@@ -83,7 +89,7 @@
   <header class="top-bar">
     <div class="container">
       <h1>Forex Fundamental & Geopolitical Terminal</h1>
-      <p class="subtitle">Real Macro Filter • Auto-Translate ID • Kalender Ekonomi • Live Interest Rates & Lot Risk</p>
+      <p class="subtitle">Alur Analisis Terukur (Step 1–4) • Kalender Tanggal Otomatis • Live Rates & Lot Risk</p>
       <div class="status-row">
         <span id="live-status" class="badge-live">Memuat sinkronisasi...</span>
         <button id="btn-sync-now" type="button" class="btn-sync">Sync Real-Time Sekarang</button>
@@ -92,18 +98,33 @@
   </header>
 
   <main class="container">
-    <section class="card sop-card">
+    <section class="card">
       <div class="section-head">
-        <h2>Panduan, Flow, Rule & SOP Trading (v7.2)</h2>
-        <button id="btn-toggle-sop" type="button" class="btn-secondary">Sembunyikan Panduan</button>
+        <h2>Alur Kerja Analisis Terukur (Ikuti Urutan Step 1 -> 4)</h2>
+        <button id="btn-toggle-sop" type="button" class="btn-secondary">Sembunyikan Alur</button>
       </div>
-      <div id="sop-content" class="sop-body">
-        <ol class="sop-list">
-          <li><strong>Cek Status Rilis & Sesi WIB:</strong> Perhatikan label <em>SUDAH RILIS (Berlalu X jam)</em> vs <em>AKAN RILIS</em> pada kalender ekonomi agar tidak terjebak berita basi atau lonjakan spread.</li>
-          <li><strong>Bedah Katalis Makro:</strong> Filter berita saham individual sudah dibersihkan; fokus pada kebijakan Bank Sentral, Inflasi/NFP, dan Geopolitik serta estimasi durasinya.</li>
-          <li><strong>Konfirmasi Selisih Suku Bunga:</strong> Pastikan arah posisi searah dengan Carry Trade di Panel 3 (atau selaras sentimen Risk-Off untuk Emas/XAU).</li>
-          <li><strong>Hitung Lot Aman (1%–2% Risk):</strong> Gunakan Kalkulator Lot di Panel 4 sebelum masuk pasar, dan wajib penuhi 4/4 Pre-Trade Checklist di Panel 6.</li>
-        </ol>
+      <div id="sop-content">
+        <div class="flow-grid">
+          <div class="flow-box">
+            <strong>STEP 1: Cek Kalender & Jam WIB</strong>
+            <span>Hindari open posisi 15 menit sebelum rilis High Impact pada Kalender di bawah.</span>
+          </div>
+          <div class="flow-box">
+            <strong>STEP 2: Baca Katalis & Matriks</strong>
+            <span>Pilih berita segar (&lt;12 jam), lalu cocokan kondisi di Matriks Pair BUY/SELL.</span>
+          </div>
+          <div class="flow-box">
+            <strong>STEP 3: Konfirmasi Suku Bunga</strong>
+            <span>Cek selisih spread Carry Trade agar posisi searah kebijakan Bank Sentral.</span>
+          </div>
+          <div class="flow-box">
+            <strong>STEP 4: Hitung Lot & Kunci Rule</strong>
+            <span>Hitung lot maksimal (1%–2% risiko) & centang 4/4 Checklist sebelum entry.</span>
+          </div>
+        </div>
+        <div class="rule-banner">
+          RULE MUTLAK: Dilarang entry pada berita basi (&gt;24 jam) dan dilarang entry jika skor Checklist di bawah 4/4.
+        </div>
       </div>
     </section>
 
@@ -132,8 +153,29 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>1. Multi-Source Live Feed (Real Macro & Geopolitik)</h2>
-        <span class="badge-tag">Auto-Translate • Status Rilis • Durasi</span>
+        <h2><span class="step-badge">STEP 1</span>Kalender Rilis Data Ekonomi Utama (Tanggal Otomatis)</h2>
+        <span id="cal-week-label" class="badge-blue">Jadwal Pekan Ini</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hari & Tanggal</th>
+              <th>Jam WIB</th>
+              <th>Pair</th>
+              <th>Event Makro</th>
+              <th>Status & Aturan</th>
+            </tr>
+          </thead>
+          <tbody id="econ-calendar-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2><span class="step-badge">STEP 2</span>Multi-Source Live Feed & Matriks Aksi</h2>
+        <span class="badge-tag">Auto-Translate • Status Rilis</span>
       </div>
 
       <div id="category-filters" class="chip-group">
@@ -193,55 +235,37 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>2. Jadwal Rilis Data Ekonomi Utama (WIB)</h2>
-        <span class="badge-blue">Pantauan Volatilitas</span>
+        <h2>Panduan Cepat Matriks Aksi (Cara Baca Kondisi Berita)</h2>
+        <span class="badge-blue">Peta BUY / SELL</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Jam (WIB)</th>
-              <th>Mata Uang</th>
-              <th>Event Makro</th>
-              <th>Impact</th>
-              <th>Aturan</th>
+              <th>Jika Berita Menunjukkan...</th>
+              <th>Aset Menguat (Cari BUY)</th>
+              <th>Aset Melemah (Cari SELL)</th>
+              <th>Contoh Pair</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>20:30 WIB</td>
-              <td><strong>USD</strong></td>
-              <td>US Core CPI / NFP / GDP</td>
-              <td><span class="pill-impact-high">HIGH</span></td>
-              <td>Tunggu 15 menit pasca rilis</td>
+              <td><strong>Konflik / Perang / Sanksi</strong> (Risk-Off)</td>
+              <td class="action-buy">XAU, USD, CHF, JPY</td>
+              <td class="action-sell">EUR, GBP, AUD, NZD</td>
+              <td>BUY XAU/USD, SELL AUD/USD</td>
             </tr>
             <tr>
-              <td>02:00 WIB</td>
-              <td><strong>USD</strong></td>
-              <td>FOMC Rate Decision & Powell</td>
-              <td><span class="pill-impact-high">HIGH</span></td>
-              <td>Hindari open posisi sebelum rilis</td>
+              <td><strong>Bank Sentral Hawkish</strong> (Bunga Naik/Tahan)</td>
+              <td class="action-buy">Mata Uang Negara Tsb</td>
+              <td class="action-sell">XAU (jika USD naik) & JPY</td>
+              <td>BUY USD/JPY, SELL XAU/USD</td>
             </tr>
             <tr>
-              <td>20:15 WIB</td>
-              <td><strong>EUR</strong></td>
-              <td>ECB Interest Rate & Lagarde</td>
-              <td><span class="pill-impact-high">HIGH</span></td>
-              <td>Fokus selisih yield EUR/USD</td>
-            </tr>
-            <tr>
-              <td>19:00 WIB</td>
-              <td><strong>GBP</strong></td>
-              <td>BoE Monetary Policy Summary</td>
-              <td><span class="pill-impact-high">HIGH</span></td>
-              <td>Waspada spike GBP/JPY</td>
-            </tr>
-            <tr>
-              <td>10:00 WIB</td>
-              <td><strong>JPY</strong></td>
-              <td>BoJ Policy Rate & Outlook</td>
-              <td><span class="pill-impact-high">HIGH</span></td>
-              <td>Konfirmasi arah USD/JPY</td>
+              <td><strong>Bank Sentral Dovish / Inflasi Turun</strong></td>
+              <td class="action-buy">XAU & Mata Uang Lawan</td>
+              <td class="action-sell">Mata Uang Negara Tsb</td>
+              <td>SELL USD/JPY, BUY XAU/USD</td>
             </tr>
           </tbody>
         </table>
@@ -250,7 +274,7 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>3. Kalkulator Selisih Suku Bunga (Live Auto-Update)</h2>
+        <h2><span class="step-badge">STEP 3</span>Kalkulator Selisih Suku Bunga (Live Auto-Update)</h2>
         <span id="rates-updated" class="badge-tag">Live Bank Sentral</span>
       </div>
       <div class="preset-group">
@@ -287,8 +311,8 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>4. Kalkulator Lot & Manajemen Risiko (1%–2% Rule)</h2>
-        <span class="badge-tag">Proteksi Modal</span>
+        <h2><span class="step-badge">STEP 4</span>Kalkulator Lot Risiko & Pre-Trade Checklist</h2>
+        <button id="btn-reset-check" type="button" class="btn-secondary">Reset</button>
       </div>
       <div class="lot-grid">
         <div>
@@ -311,61 +335,22 @@
           </select>
         </div>
       </div>
-      <div id="lot-result" class="rate-result">
+      <div id="lot-result" class="rate-result" style="margin-bottom: 12px;">
         <strong>Rekomendasi Lot Maksimal: 0.03 Lot</strong>
         <p>Batas Kerugian Maksimal: $10.00 (1.0% dari $1,000)</p>
       </div>
-    </section>
-
-    <section class="card">
-      <h2>5. Matriks Korelasi Cepat (Risk-On vs Risk-Off)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Kondisi Berita</th>
-              <th>Aset Menguat</th>
-              <th>Aset Melemah</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Konflik / Perang / Sanksi</td>
-              <td>XAU, USD, CHF, JPY</td>
-              <td>EUR, GBP, AUD, NZD</td>
-            </tr>
-            <tr>
-              <td>Bank Sentral Hawkish</td>
-              <td>Mata Uang Terkait</td>
-              <td>XAU (Jika USD Naik)</td>
-            </tr>
-            <tr>
-              <td>Defisit / Krisis Politik</td>
-              <td>USD, CHF, XAU</td>
-              <td>Mata Uang Negara Tsb</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <h2>6. Pre-Trade Risk Checklist</h2>
-        <button id="btn-reset-check" type="button" class="btn-secondary">Reset</button>
-      </div>
       <div class="checklist">
-        <label><input type="checkbox" class="risk-check" /> Berita bukan berita basi & sudah melewati 15 menit rilis High Impact</label>
-        <label><input type="checkbox" class="risk-check" /> Arah fundamental searah dengan tren teknikal H4/D1</label>
-        <label><input type="checkbox" class="risk-check" /> Ukuran lot sudah dihitung sesuai batas risiko 1% - 2%</label>
-        <label><input type="checkbox" class="risk-check" /> Stop Loss dipasang di luar area volatilitas berita</label>
+        <label><input type="checkbox" class="risk-check" /> STEP 1: Tidak ada rilis High Impact dalam 15 menit ke depan</label>
+        <label><input type="checkbox" class="risk-check" /> STEP 2: Katalis berita segar (&lt;24 jam) & searah tren grafik H4/D1</label>
+        <label><input type="checkbox" class="risk-check" /> STEP 3: Arah trade didukung selisih suku bunga atau sentimen Risk-Off</label>
+        <label><input type="checkbox" class="risk-check" /> STEP 4: Lot sesuai kalkulator (1%–2% risiko) & Stop Loss sudah dipasang</label>
       </div>
       <p id="checklist-status" class="status-warn">Kesiapan Eksekusi: 0 / 4 Terpenuhi (DILARANG ENTRY)</p>
     </section>
   </main>
 
   <footer class="footer">
-    Forex Fundamental & Geopolitical Terminal • v7.2 Real Fundamental Overpower
+    Forex Fundamental & Geopolitical Terminal • v8.0 Structured Fundamental Engine
   </footer>
 
   <script>
@@ -386,13 +371,72 @@
       }).catch(function() {});
     }
 
+    function makeEl(tag, className, textContent) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (textContent) el.textContent = textContent;
+      return el;
+    }
+
+    function renderDynamicEconomicCalendar() {
+      var tbody = document.getElementById("econ-calendar-body");
+      if (!tbody) return;
+      tbody.textContent = "";
+
+      var now = new Date();
+      var dayOfWeek = now.getDay(); // 0=Min, 1=Sen, ..., 6=Sab
+      var diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+
+      var scheduleTemplates = [
+        { dayOffset: 1, hour: 20, min: 30, curr: "USD", event: "US Core Retail Sales / Industrial Prod.", rule: "Tunggu 15 mnt pasca rilis" },
+        { dayOffset: 2, hour: 20, min: 30, curr: "USD", event: "US Core CPI / GDP / PCE Inflation", rule: "Hindari entry sebelum rilis" },
+        { dayOffset: 3, hour: 2,  min: 0,  curr: "USD", event: "FOMC Rate Decision & Powell Speech", rule: "Volatilitas ekstrem D1" },
+        { dayOffset: 3, hour: 19, min: 0,  curr: "GBP", event: "BoE Interest Rate & Policy Summary", rule: "Waspada spike GBP/JPY" },
+        { dayOffset: 3, hour: 20, min: 15, curr: "EUR", event: "ECB Interest Rate & Lagarde Press", rule: "Fokus selisih yield EUR/USD" },
+        { dayOffset: 4, hour: 10, min: 0,  curr: "JPY", event: "BoJ Policy Rate & Outlook Report", rule: "Konfirmasi tren USD/JPY" },
+        { dayOffset: 4, hour: 20, min: 30, curr: "USD", event: "US Non-Farm Payrolls (NFP) & Unemployment", rule: "Tunggu candle H1 selesai" }
+      ];
+
+      var weekEnd = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 4);
+      var lbl = document.getElementById("cal-week-label");
+      if (lbl) {
+        var mStr = monday.toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+        var fStr = weekEnd.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        lbl.textContent = mStr + " - " + fStr;
+      }
+
+      for (var i = 0; i < scheduleTemplates.length; i++) {
+        var item = scheduleTemplates[i];
+        var evDate = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + item.dayOffset, item.hour, item.min, 0);
+        var dateLabel = evDate.toLocaleDateString("id-ID", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+        var timeLabel = String(item.hour).padStart(2, "0") + ":" + String(item.min).padStart(2, "0") + " WIB";
+        var isPast = now.getTime() > evDate.getTime();
+
+        var tr = document.createElement("tr");
+        tr.appendChild(makeEl("td", "", dateLabel));
+        tr.appendChild(makeEl("td", "", timeLabel));
+
+        var tdCurr = document.createElement("td");
+        tdCurr.appendChild(makeEl("span", "pill-curr", item.curr));
+        tr.appendChild(tdCurr);
+
+        tr.appendChild(makeEl("td", "", item.event));
+
+        var tdStat = document.createElement("td");
+        tdStat.appendChild(makeEl("span", isPast ? "pill-released" : "pill-upcoming", isPast ? "LEWAT JADWAL" : "AKAN DATANG"));
+        tdStat.appendChild(makeEl("div", "", item.rule));
+        tr.appendChild(tdStat);
+
+        tbody.appendChild(tr);
+      }
+    }
+
     function hasWholeWord(text, words) {
       var lowerText = " " + String(text || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ") + " ";
       for (var i = 0; i < words.length; i++) {
         var cleanWord = " " + String(words[i]).toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim() + " ";
-        if (lowerText.indexOf(cleanWord) !== -1) {
-          return true;
-        }
+        if (lowerText.indexOf(cleanWord) !== -1) return true;
       }
       return false;
     }
@@ -446,13 +490,13 @@
       var hoursAgo = Math.floor(diffMs / 3600000);
       if (hoursAgo < 1) {
         var minsAgo = Math.max(1, Math.floor(diffMs / 60000));
-        return { text: formatted, status: "SUDAH RILIS (" + minsAgo + " mnt lalu)", isUpcoming: false };
+        return { text: formatted, status: "SEGAR (" + minsAgo + " mnt lalu)", isUpcoming: false };
       }
-      if (hoursAgo < 48) {
+      if (hoursAgo <= 24) {
         return { text: formatted, status: "SUDAH RILIS (" + hoursAgo + " jam lalu)", isUpcoming: false };
       }
       var daysAgo = Math.floor(hoursAgo / 24);
-      return { text: formatted, status: "SUDAH RILIS (" + daysAgo + " hari lalu)", isUpcoming: false };
+      return { text: formatted, status: "BASI (" + daysAgo + " hari lalu)", isUpcoming: false };
     }
 
     function updateMarketSession() {
@@ -557,13 +601,6 @@
         sentEl.style.color = "#b45309";
         hintEl.textContent = "Pasar seimbang -> Fokus rilis data bank sentral spesifik";
       }
-    }
-
-    function makeEl(tag, className, textContent) {
-      var el = document.createElement(tag);
-      if (className) el.className = className;
-      if (textContent) el.textContent = textContent;
-      return el;
     }
 
     async function renderFeed() {
@@ -746,6 +783,7 @@
 
     function initApp() {
       updateMarketSession();
+      renderDynamicEconomicCalendar();
       renderRatesBoard();
       calculateLotRisk();
       loadLiveRates();
@@ -761,7 +799,7 @@
       document.getElementById("btn-toggle-sop").addEventListener("click", function(e) {
         var body = document.getElementById("sop-content");
         body.classList.toggle("hidden");
-        e.target.textContent = body.classList.contains("hidden") ? "Tampilkan Panduan & SOP" : "Sembunyikan Panduan";
+        e.target.textContent = body.classList.contains("hidden") ? "Tampilkan Alur" : "Sembunyikan Alur";
       });
 
       document.querySelectorAll("#category-filters .chip").forEach(function(btn) {
