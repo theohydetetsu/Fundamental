@@ -1,48 +1,50 @@
 {
-  "updated_at": "23 Dec 2026 03:16 WIB",
   "month_key": "2026-12",
   "month_label": "December 2026",
-  "filter_mode": "HIGH IMPACT ONLY (BULANAN)",
   "events": [
     {
-      "datetime_wib": "2026-12-23T20:30:00+07:00",
-      "display_time": "Wed, 23 Dec • 20:30 WIB",
+      "id": "CAD_GDP m/m_202612232030",
       "currency": "CAD",
-      "event": "GDP m/m",
-      "impact": "HIGH",
-      "prev": "-0.3%",
+      "title": "GDP m/m",
+      "iso_time": "2026-12-23T20:30:00+07:00",
+      "wib_label": "Wed, 23 Dec • 20:30 WIB",
+      "previous": "-0.3%",
       "forecast": "0.2%",
-      "actual": "Menunggu"
+      "actual": "Menunggu",
+      "surprise": "PENDING"
     },
     {
-      "datetime_wib": "2026-12-23T20:30:00+07:00",
-      "display_time": "Wed, 23 Dec • 20:30 WIB",
+      "id": "USD_Core PCE Price Index m/m_202612232030",
       "currency": "USD",
-      "event": "Core PCE Price Index m/m",
-      "impact": "HIGH",
-      "prev": "0.3%",
+      "title": "Core PCE Price Index m/m",
+      "iso_time": "2026-12-23T20:30:00+07:00",
+      "wib_label": "Wed, 23 Dec • 20:30 WIB",
+      "previous": "0.3%",
       "forecast": "0.2%",
-      "actual": "Menunggu"
+      "actual": "Menunggu",
+      "surprise": "PENDING"
     },
     {
-      "datetime_wib": "2026-12-23T20:30:00+07:00",
-      "display_time": "Wed, 23 Dec • 20:30 WIB",
+      "id": "USD_Final GDP q/q_202612232030",
       "currency": "USD",
-      "event": "Final GDP q/q",
-      "impact": "HIGH",
-      "prev": "4.3%",
+      "title": "Final GDP q/q",
+      "iso_time": "2026-12-23T20:30:00+07:00",
+      "wib_label": "Wed, 23 Dec • 20:30 WIB",
+      "previous": "4.3%",
       "forecast": "4.3%",
-      "actual": "Menunggu"
+      "actual": "Menunggu",
+      "surprise": "PENDING"
     },
     {
-      "datetime_wib": "2026-12-24T08:05:00+07:00",
-      "display_time": "Thu, 24 Dec • 08:05 WIB",
+      "id": "JPY_BOJ Gov Ueda Speaks_202612240805",
       "currency": "JPY",
-      "event": "BOJ Gov Ueda Speaks",
-      "impact": "HIGH",
-      "prev": "-",
+      "title": "BOJ Gov Ueda Speaks",
+      "iso_time": "2026-12-24T08:05:00+07:00",
+      "wib_label": "Thu, 24 Dec • 08:05 WIB",
+      "previous": "",
       "forecast": "-",
-      "actual": "Menunggu"
+      "actual": "Menunggu",
+      "surprise": "PENDING"
     }
   ]
 }
