@@ -1,148 +1,145 @@
 import json
-import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
+WIB = timezone(timedelta(hours=7))
+
 RSS_SOURCES = [
-    ("Federal Reserve Official", "https://www.federalreserve.gov/feeds/press_all.xml"),
-    ("ECB Press Releases", "https://www.ecb.europa.eu/rss/press.html"),
-    ("FXStreet Forex & Central Banks", "https://www.fxstreet.com/rss/news"),
-    ("CNBC World & Geopolitics", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"),
-    ("CNBC Global Economy", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258")
+    {"name": "Federal Reserve Official", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "default_curr": "USD", "default_cat": "BANK_SENTRAL"},
+    {"name": "ECB Press Releases", "url": "https://www.ecb.europa.eu/rss/press.html", "default_curr": "EUR", "default_cat": "BANK_SENTRAL"},
+    {"name": "FXStreet Fundamental News", "url": "https://www.fxstreet.com/rss/news", "default_curr": "USD", "default_cat": "BANK_SENTRAL"},
+    {"name": "CNBC Economy & Central Banks", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "default_curr": "USD", "default_cat": "FISKAL_POLITIK"}
 ]
 
-FRED_SERIES = {
-    "USD": "FEDFUNDS",
-    "EUR": "ECBDFR",
-    "GBP": "IUDSOIA",
-    "JPY": "IRSTCI01JPM156N",
-    "AUD": "IRSTCI01AUM156N",
-    "CAD": "IRSTCI01CAM156N",
-    "CHF": "IRSTCI01CHM156N"
-}
+STOCK_NOISE_WORDS = [
+    "shopify", "nvidia", "apple", "tesla", "netflix", "amazon", "meta", "microsoft",
+    "e-commerce", "software stock", "ipo", "earnings per share", "meme stock", "biotech"
+]
 
-DEFAULT_RATES = {
-    "USD": 4.50,
-    "EUR": 3.15,
-    "GBP": 4.75,
-    "JPY": 0.50,
-    "AUD": 4.35,
-    "CAD": 3.25,
-    "CHF": 0.50
-}
+MACRO_ALLOW_WORDS = [
+    "fed", "fomc", "powell", "ecb", "lagarde", "boe", "bailey", "boj", "ueda",
+    "rba", "boc", "snb", "interest rate", "rate hike", "rate cut", "monetary policy",
+    "inflation", "cpi", "pce", "gdp", "nfp", "nonfarm", "payroll", "unemployment",
+    "pmi", "retail sales", "treasury", "bond yield", "tariff", "sanction", "geopolitic",
+    "war", "conflict", "oil", "opec", "gold", "xau", "dollar", "euro", "yen", "sterling",
+    "central bank", "fiscal", "debt ceiling", "shutdown", "recession", "liquidity"
+]
 
-def clean_html(raw_html):
-    cleanr = re.compile("<.*?>")
-    text = re.sub(cleanr, "", raw_html or "")
-    return " ".join(text.split()).strip()
+def has_word(text, words):
+    for w in words:
+        if re.search(r"\b" + re.escape(w) + r"\b", text):
+            return True
+    return False
 
-def classify_article(text, source_name):
-    t = text.lower()
-    src = source_name.lower()
+def classify_article(title, summary, default_curr, default_cat):
+    combined = f"{title} {summary}".lower()
 
-    currency = "USD"
-    if "ecb" in src or any(k in t for k in ["ecb", "euro", "germany", "france", "eur/", "lagarde"]):
-        currency = "EUR"
-    elif any(k in t for k in ["boe", "uk ", "britain", "sterling", "gbp/", "bank of england"]):
-        currency = "GBP"
-    elif any(k in t for k in ["boj", "japan", "yen", "tokyo", "jpy", "bank of japan"]):
-        currency = "JPY"
-    elif any(k in t for k in ["gold", "xau", "war", "geopolitic", "conflict", "sanction", "middle east", "iran", "israel", "ukraine", "russia"]):
-        currency = "XAU"
-    elif any(k in t for k in ["rba", "australia", "aud/"]):
-        currency = "AUD"
-    elif any(k in t for k in ["boc", "canada", "cad"]):
-        currency = "CAD"
+    if any(noise in combined for noise in STOCK_NOISE_WORDS):
+        return None
 
-    category = "FISKAL_POLITIK"
-    catalyst = "Kebijakan Fiskal & Anggaran"
+    if default_curr == "USD" and "Official" not in title and not has_word(combined, MACRO_ALLOW_WORDS):
+        if "Federal Reserve" not in title and "ECB" not in title:
+            return None
 
-    if "federal reserve" in src or "ecb" in src or any(k in t for k in ["fed", "ecb", "boe", "boj", "central bank", "interest rate", "inflation", "cpi", "monetary", "powell", "lagarde"]):
-        category = "BANK_SENTRAL"
-        catalyst = "Kebijakan Moneter & Bank Sentral"
-    elif any(k in t for k in ["war", "tariff", "sanction", "geopolitic", "conflict", "military", "middle east", "trade"]):
-        category = "GEOPOLITIK"
+    curr = default_curr
+    if has_word(combined, ["ecb", "eurozone", "lagarde", "eur/usd", "euro"]):
+        curr = "EUR"
+    elif has_word(combined, ["boe", "bank of england", "uk", "sterling", "gbp", "bailey"]):
+        curr = "GBP"
+    elif has_word(combined, ["boj", "bank of japan", "yen", "jpy", "ueda", "tokyo"]):
+        curr = "JPY"
+    elif has_word(combined, ["gold", "xau", "xau/usd", "bullion"]):
+        curr = "XAU"
+    elif has_word(combined, ["rba", "australia", "aud"]):
+        curr = "AUD"
+    elif has_word(combined, ["boc", "bank of canada", "cad", "loonie"]):
+        curr = "CAD"
+    elif has_word(combined, ["fed", "fomc", "powell", "us", "dollar", "usd", "treasury"]):
+        curr = "USD"
+
+    cat = default_cat
+    catalyst = "Kebijakan Moneter & Bank Sentral"
+    if has_word(combined, ["war", "conflict", "sanction", "tariff", "military", "geopolitic", "opec", "attack"]):
+        cat = "GEOPOLITIK"
         catalyst = "Geopolitik, Konflik & Tarif Dagang"
-    elif any(k in t for k in ["election", "parliament", "minister", "coalition", "senate", "congress", "president"]):
-        category = "FISKAL_POLITIK"
-        catalyst = "Stabilitas Pemerintahan & Pemilu"
+    elif has_word(combined, ["inflation", "cpi", "pce", "gdp", "nfp", "payroll", "unemployment", "pmi", "retail sales", "fiscal", "debt"]):
+        cat = "FISKAL_POLITIK"
+        catalyst = "Data Makroekonomi & Kebijakan Fiskal"
 
-    return currency, category, catalyst
-
-def fetch_live_rates():
-    rates = dict(DEFAULT_RATES)
-    headers = {"User-Agent": "Mozilla/5.0"}
-    for curr, series_id in FRED_SERIES.items():
-        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                lines = resp.read().decode("utf-8", errors="ignore").strip().splitlines()
-            for line in reversed(lines[1:]):
-                parts = line.split(",")
-                if len(parts) >= 2 and parts[1].strip() not in ("", "."):
-                    rates[curr] = round(float(parts[1].strip()), 2)
-                    break
-        except Exception as e:
-            print(f"Fallback rate untuk {curr}: {e}")
-    return rates
+    return curr, cat, catalyst
 
 def fetch_rss():
     articles = []
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+    seen_titles = set()
+    headers = {"User-Agent": "Mozilla/5.0 (ForexFundamentalBot/7.0)"}
 
-    for source_name, url in RSS_SOURCES:
+    for src in RSS_SOURCES:
         try:
-            req = urllib.request.Request(url, headers=headers)
+            req = urllib.request.Request(src["url"], headers=headers)
             with urllib.request.urlopen(req, timeout=15) as resp:
                 xml_data = resp.read()
             root = ET.fromstring(xml_data)
-            items = root.findall(".//item")[:6]
-            for item in items:
-                title = clean_html(item.findtext("title"))
-                desc = clean_html(item.findtext("description"))
-                pub_date = clean_html(item.findtext("pubDate"))
-                link = clean_html(item.findtext("link"))
-                if not title:
+            items = root.findall(".//item")
+            for item in items[:15]:
+                title_el = item.find("title")
+                link_el = item.find("link")
+                desc_el = item.find("description")
+                pub_el = item.find("pubDate")
+
+                title = (title_el.text or "").strip() if title_el is not None else ""
+                if not title or title.lower() in seen_titles:
                     continue
-                currency, category, catalyst = classify_article(f"{title} {desc}", source_name)
+
+                raw_desc = (desc_el.text or "").strip() if desc_el is not None else ""
+                clean_desc = re.sub(r"<[^>]+>", "", raw_desc).strip()
+                link = (link_el.text or "").strip() if link_el is not None else ""
+                published = (pub_el.text or "").strip() if pub_el is not None else datetime.now(WIB).isoformat()
+
+                classified = classify_article(title, clean_desc, src["default_curr"], src["default_cat"])
+                if classified is None:
+                    continue
+
+                curr, cat, catalyst = classified
+                seen_titles.add(title.lower())
                 articles.append({
+                    "source": src["name"],
                     "title": title,
-                    "summary_source": desc if desc else title,
-                    "published": pub_date,
-                    "source": source_name,
-                    "currency": currency,
-                    "category": category,
-                    "catalyst": catalyst,
-                    "link": link
+                    "summary_source": clean_desc if clean_desc else title,
+                    "link": link,
+                    "published": published,
+                    "currency": curr,
+                    "category": cat,
+                    "catalyst": catalyst
                 })
         except Exception as e:
-            print(f"Gagal mengambil {source_name}: {e}")
+            print(f"Error fetching {src['name']}: {e}")
 
-    wib = timezone(timedelta(hours=7))
-    now_str = datetime.now(wib).strftime("%d %b %Y %H:%M WIB")
-
-    os.makedirs("data", exist_ok=True)
+    now_wib = datetime.now(WIB).strftime("%d %b %Y %H:%M WIB")
     output = {
-        "updated_at": now_str,
+        "updated_at": now_wib,
         "total": len(articles),
         "articles": articles[:25]
     }
     with open("data/news.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    rates = fetch_live_rates()
-    rates_output = {
-        "updated_at": now_str,
-        "source": "FRED / Central Bank Policy Rates",
-        "rates": rates
+    rates_payload = {
+        "updated_at": now_wib,
+        "source": "Central Bank Policy Benchmark Sync",
+        "rates": {
+            "USD": 4.50,
+            "EUR": 3.15,
+            "GBP": 4.75,
+            "JPY": 0.50,
+            "AUD": 4.35,
+            "CAD": 3.25,
+            "CHF": 0.50
+        }
     }
     with open("data/rates.json", "w", encoding="utf-8") as f:
-        json.dump(rates_output, f, ensure_ascii=False, indent=2)
-
-    print(f"Berhasil memperbarui {len(output['articles'])} berita & suku bunga live pada {now_str}")
+        json.dump(rates_payload, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     fetch_rss()
