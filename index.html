@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Forex Fundamental Terminal v10.0</title>
+  <title>Forex Fundamental Terminal v11.0</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --border: #e2e8f0; --green: #15803d; --red: #b91c1c; --amber: #b45309; }
@@ -16,11 +16,13 @@
     .subtitle { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
     .status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
     .badge-live { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 4px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+    .badge-auto { background: #064e3b; color: #6ee7b7; border: 1px solid #047857; padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; }
     .btn-sync { background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     h2 { font-size: 1.02rem; font-weight: 800; color: #0f172a; }
     .badge-tag { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+    .badge-high-tag { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; }
     .rule-banner { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; color: #7f1d1d; margin-top: 10px; }
     .sop-list { padding-left: 18px; font-size: 0.83rem; color: #334155; display: grid; gap: 6px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
@@ -54,15 +56,15 @@
     .feed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.72rem; margin-bottom: 6px; }
     .pill-curr { background: #0f172a; color: #fff; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
     .pill-cat { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 5px; font-weight: 700; }
-    .pill-high { background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+    .pill-high { background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-weight: 800; font-size: 0.68rem; }
     .pill-fresh { background: #dcfce7; color: #15803d; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
     .pill-stale { background: #f1f5f9; color: #64748b; padding: 2px 7px; border-radius: 5px; font-weight: 700; }
     .feed-title { font-weight: 800; font-size: 0.92rem; margin-bottom: 6px; color: #0f172a; }
     .intel-strip { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 10px; border-radius: 6px; font-size: 0.78rem; display: grid; gap: 4px; }
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
-    th { background: #f8fafc; font-weight: 700; color: #475569; }
+    th { background: #f8fafc; font-weight: 700; color: #475569; position: sticky; top: 0; }
     .st-upcoming { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 0.71rem; }
     .st-done { background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 0.71rem; }
     .st-beat { background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 800; font-size: 0.71rem; }
@@ -88,10 +90,11 @@
 <body>
   <header class="top-bar">
     <div class="container">
-      <h1>Forex Fundamental Terminal v10.0</h1>
-      <p class="subtitle">Institutional Real-Market Sync • Intermarket Pulse • Actual vs Forecast • XAU Weighted</p>
+      <h1>Forex Fundamental Terminal v11.0</h1>
+      <p class="subtitle">Monthly High-Impact Calendar • Intermarket Pulse • Auto-Rates &amp; XAU Weighted</p>
       <div class="status-row">
         <span id="live-status" class="badge-live">Memuat sinkronisasi...</span>
+        <span class="badge-auto">100% FULL AUTO-SYNC</span>
         <button id="btn-sync" class="btn-sync">Sync Real-Time</button>
       </div>
     </div>
@@ -105,10 +108,10 @@
       </div>
       <div id="sop-body">
         <ol class="sop-list">
-          <li><strong>Step 1 (Intermarket & Kalender Actual vs Forecast):</strong> Cek arah DXY & US10Y Yield, lalu pantau kejutan data (BEAT vs MISS).</li>
-          <li><strong>Step 2 (Currency Strength + Bobot XAU & Berita Segar):</strong> Pasangkan aset terkuat vs terlemah dari berita &lt;24 Jam.</li>
+          <li><strong>Step 1 (Kalender Bulanan High Impact &amp; Intermarket):</strong> Pantau jadwal High Impact bulan berjalan (BEAT vs MISS) dan arah DXY/US10Y.</li>
+          <li><strong>Step 2 (Currency Strength + Bobot XAU &amp; Berita Segar):</strong> Pasangkan aset terkuat vs terlemah dari berita &lt;24 Jam.</li>
           <li><strong>Step 3 (Suku Bunga Carry Trade):</strong> Pastikan arah posisi searah selisih suku bunga bank sentral.</li>
-          <li><strong>Step 4 (Kunci Lot & Jurnal):</strong> Wajib 4/4 Checklist hijau sebelum simpan ke Jurnal Eksekusi.</li>
+          <li><strong>Step 4 (Kunci Lot &amp; Jurnal):</strong> Wajib 4/4 Checklist hijau sebelum simpan ke Jurnal Eksekusi.</li>
         </ol>
         <div class="rule-banner"><strong>RULE MUTLAK:</strong> Dilarang entry 15 menit sebelum rilis High Impact atau memakai berita BASI (&gt;24 jam).</div>
       </div>
@@ -157,13 +160,21 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>Step 1: Kalender Ekonomi (Previous | Forecast | Actual)</h2>
-        <span id="cal-updated" class="badge-tag">WIB</span>
+        <h2>Step 1: Kalender Ekonomi Bulanan (High Impact Only)</h2>
+        <div>
+          <span id="cal-month-badge" class="badge-high-tag">HIGH IMPACT • BULANAN</span>
+          <span id="cal-updated" class="badge-tag">WIB</span>
+        </div>
+      </div>
+      <div id="cal-filters" class="chip-group">
+        <button class="chip active" data-cal="ALL">Semua Bulan Ini</button>
+        <button class="chip" data-cal="UPCOMING">Akan Rilis</button>
+        <button class="chip" data-cal="DONE">Sudah Rilis</button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Waktu WIB</th><th>Mata Uang</th><th>Rilis Data</th><th>Prev / Fcst / Act</th><th>Status / Kejutan</th></tr>
+            <tr><th>Waktu WIB</th><th>Pair</th><th>Rilis Data (High Impact)</th><th>Prev / Fcst / Act</th><th>Status / Kejutan</th></tr>
           </thead>
           <tbody id="calendar-body"></tbody>
         </table>
@@ -213,7 +224,7 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>Step 3: Kalkulator Selisih Suku Bunga (Live)</h2>
+        <h2>Step 3: Kalkulator Selisih Suku Bunga (Auto-Sync)</h2>
         <span id="rates-date" class="badge-tag">Live Rates</span>
       </div>
       <div class="chip-group">
@@ -235,7 +246,7 @@
 
     <section class="card">
       <div class="section-head">
-        <h2>Step 4: Kalkulator Lot, Checklist & Jurnal Eksekusi</h2>
+        <h2>Step 4: Kalkulator Lot, Checklist &amp; Jurnal Eksekusi</h2>
         <button id="btn-reset-check" class="btn-secondary">Reset</button>
       </div>
       <div class="grid-2">
@@ -280,7 +291,7 @@
     </section>
   </main>
 
-  <footer class="footer">Forex Fundamental Terminal v10.0 • Institutional Real-Market Sync</footer>
+  <footer class="footer">Forex Fundamental Terminal v11.0 • Monthly High-Impact &amp; 100% Auto-Sync</footer>
 
   <script>
     let allArticles = [];
@@ -295,6 +306,7 @@
       }
     };
     let calendarEvents = [];
+    let filterCal = "ALL";
     let filterFresh = "FRESH";
     let filterCurr = "ALL";
     const transCache = {};
@@ -422,9 +434,22 @@
       const tbody = document.getElementById("calendar-body");
       tbody.textContent = "";
       const nowMs = Date.now();
-      const list = calendarEvents.length ? calendarEvents : [];
+      const highOnly = calendarEvents.filter(ev => !ev.impact || String(ev.impact).toUpperCase() === "HIGH");
 
-      list.forEach(ev => {
+      const filtered = highOnly.filter(ev => {
+        const evTime = new Date(ev.datetime_wib).getTime();
+        const isUp = !isNaN(evTime) && evTime > nowMs && (!ev.actual || ev.actual === "Menunggu");
+        if (filterCal === "UPCOMING") return isUp;
+        if (filterCal === "DONE") return !isUp;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#64748b;padding:12px;">Belum ada jadwal High Impact pada filter ini. Jalankan Sync / GitHub Actions untuk menarik jadwal terbaru.</td></tr>';
+        return;
+      }
+
+      filtered.forEach(ev => {
         const evTime = new Date(ev.datetime_wib).getTime();
         const actStr = ev.actual || "Menunggu";
         let statusHtml = "";
@@ -441,9 +466,11 @@
           }
         } else if (!isNaN(evTime) && evTime > nowMs) {
           const diffMs = evTime - nowMs;
-          const hrs = Math.floor(diffMs / 3600000);
+          const days = Math.floor(diffMs / 86400000);
+          const hrs = Math.floor((diffMs % 86400000) / 3600000);
           const mins = Math.floor((diffMs % 3600000) / 60000);
-          statusHtml = '<span class="st-upcoming">Rilis ' + hrs + 'j ' + mins + 'm lagi</span>';
+          const timeLeft = days > 0 ? (days + "h " + hrs + "j lagi") : (hrs + "j " + mins + "m lagi");
+          statusHtml = '<span class="st-upcoming">Rilis ' + timeLeft + '</span>';
         } else {
           statusHtml = '<span class="st-done">LEWAT JADWAL</span>';
         }
@@ -453,7 +480,7 @@
         tr.innerHTML =
           "<td>" + (ev.display_time || "-") + "</td>" +
           "<td><strong>" + ev.currency + "</strong></td>" +
-          "<td>" + ev.event + "</td>" +
+          '<td><span class="pill-high">HIGH</span> ' + ev.event + "</td>" +
           "<td>" + pfa + "</td>" +
           "<td>" + statusHtml + "</td>";
         tbody.appendChild(tr);
@@ -647,6 +674,9 @@
         if (resCal && resCal.ok) {
           const cData = await resCal.json();
           calendarEvents = cData.events || [];
+          if (cData.month_label) {
+            document.getElementById("cal-month-badge").textContent = "HIGH IMPACT • " + cData.month_label.toUpperCase();
+          }
           document.getElementById("cal-updated").textContent = cData.updated_at || "WIB";
         }
       } catch (e) {
@@ -688,6 +718,15 @@
         const b = document.getElementById("sop-body");
         b.classList.toggle("hidden");
         e.target.textContent = b.classList.contains("hidden") ? "Tampilkan" : "Sembunyikan";
+      });
+
+      document.querySelectorAll("#cal-filters .chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#cal-filters .chip").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          filterCal = btn.dataset.cal;
+          renderCalendar();
+        });
       });
 
       document.querySelectorAll("#freshness-filters .chip").forEach(btn => {
@@ -777,7 +816,7 @@
         const blob = new Blob([csv], { type: "text/csv" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "jurnal-forex-v10.csv";
+        a.download = "jurnal-forex-v11.csv";
         a.click();
       });
 
@@ -787,7 +826,7 @@
       });
 
       document.getElementById("btn-copy-sum").addEventListener("click", () => {
-        const txt = "[ANALISA FUNDAMENTAL v10.0]\n" +
+        const txt = "[ANALISA FUNDAMENTAL v11.0]\n" +
           "Judul: " + document.getElementById("sum-title").textContent + "\n" +
           "Pair: " + document.getElementById("sum-pairs").textContent + "\n" +
           "Bias: " + document.getElementById("sum-bias").textContent + "\n" +
