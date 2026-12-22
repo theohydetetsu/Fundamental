@@ -1,17 +1,24 @@
 {
   "name": "Forex Fundamental & Geopolitical Terminal",
   "short_name": "Forex Terminal",
-  "description": "Terminal Analisis Fundamental, Berita Bank Sentral, & Geopolitik Real-Time Bahasa Indonesia",
-  "start_url": "./index.html",
+  "description": "Terminal Analisis Fundamental, Berita Bank Sentral, & Geopolitik Real-Time",
+  "start_url": "/Fundamental/index.html",
+  "scope": "/Fundamental/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "https://ui-avatars.com",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://ui-avatars.com",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
