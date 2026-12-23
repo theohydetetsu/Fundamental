@@ -1,6 +1,16 @@
 {
-  "updated_wib": "24 Dec 2026 01:24 WIB",
+  "updated_wib": "24 Dec 2026 04:26 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Dow closes above 50,000 as year-end rally gains steam, U.S.-China trade truce extended: Live updates",
+      "link": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "currency": "USD",
+      "bias": "BULLISH",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 04.25 WIB",
+      "timestamp": 1798061154000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
@@ -10,16 +20,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 00.54 WIB",
       "timestamp": 1798048477000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Investors who lost faith in the bull this year paid the price",
-      "link": "https://www.cnbc.com/2026/12/23/-investors-who-lost-faith-in-the-bull-this-year-paid-the-price.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 23.44 WIB",
-      "timestamp": 1798044267000
     },
     {
       "source": "CNBC World Macro",
