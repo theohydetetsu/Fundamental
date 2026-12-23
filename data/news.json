@@ -1,355 +1,405 @@
 {
-  "updated_wib": "24 Dec 2026 00:49 WIB",
+  "updated_wib": "24 Dec 2026 01:24 WIB",
   "items": [
     {
-      "source": "MarketWatch Macro",
-      "title": "How AI helped us plan our 55th anniversary trip to Italy",
-      "title_id": "Bagaimana AI membantu kami merencanakan perjalanan peringatan 55 tahun kami ke Italia",
-      "link": "https://www.marketwatch.com/story/how-ai-helped-us-plan-a-trip-to-italy-on-our-social-security-budget-and-save-hundreds-of-dollars-e9d73e0d?mod=mw_rss_topstories",
-      "timestamp": 1798047840,
-      "published_wib": "24 Des, 00.44 WIB",
+      "source": "CNBC World Macro",
+      "title": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+      "link": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
       "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 00.54 WIB",
+      "timestamp": 1798048477000
     },
     {
-      "source": "MarketWatch Macro",
-      "title": "Why history gives the stock market a 74.1% chance of rising again in 2027",
-      "title_id": "Mengapa sejarah memberi peluang pasar saham sebesar 74,1% untuk bangkit kembali pada tahun 2027",
-      "link": "https://www.marketwatch.com/story/why-history-gives-the-stock-market-a-74-1-chance-of-rising-again-in-2027-85f05ac2?mod=mw_rss_topstories",
-      "timestamp": 1798047360,
-      "published_wib": "24 Des, 00.36 WIB",
+      "source": "CNBC World Macro",
+      "title": "Investors who lost faith in the bull this year paid the price",
+      "link": "https://www.cnbc.com/2026/12/23/-investors-who-lost-faith-in-the-bull-this-year-paid-the-price.html",
       "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 23.44 WIB",
+      "timestamp": 1798044267000
     },
     {
-      "source": "MarketWatch Macro",
-      "title": "\u2018Jarring\u2019 new forecast shows Social Security\u2019s insolvency arriving even earlier in 2032, with deeper cuts",
-      "title_id": "Perkiraan baru yang \u2018mengejutkan\u2019 menunjukkan bahwa kebangkrutan Jaminan Sosial terjadi lebih awal pada tahun 2032, dengan pemotongan yang lebih dalam",
-      "link": "https://www.marketwatch.com/story/social-security-could-run-out-of-money-sooner-than-expected-heres-how-much-your-monthly-check-could-get-cut-75aefee5?mod=mw_rss_topstories",
-      "timestamp": 1798046220,
-      "published_wib": "24 Des, 00.17 WIB",
+      "source": "CNBC World Macro",
+      "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+      "link": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
       "currency": "USD",
-      "bias": "BEARISH"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 23.04 WIB",
+      "timestamp": 1798041856000
     },
     {
-      "source": "MarketWatch Macro",
-      "title": "AI is hungry for energy and debt \u2014 and individual investors could help feed it in 2027",
-      "title_id": "AI haus akan energi dan utang \u2013 dan investor individu dapat membantu memenuhi kebutuhan tersebut pada tahun 2027",
-      "link": "https://www.marketwatch.com/story/ai-is-hungry-for-energy-and-debt-and-individual-investors-could-help-feed-it-in-2027-fb6291e3?mod=mw_rss_topstories",
-      "timestamp": 1798044900,
-      "published_wib": "23 Des, 23.55 WIB",
+      "source": "CNBC Economy",
+      "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
       "currency": "USD",
-      "bias": "NETRAL"
-    },
-    {
-      "source": "MarketWatch Macro",
-      "title": "Ready to retire? Answer these 5 questions to make sure your life after work is a happy one.",
-      "title_id": "Siap untuk pensiun? Jawablah 5 pertanyaan ini untuk memastikan kehidupan Anda setelah bekerja bahagia.",
-      "link": "https://www.marketwatch.com/story/ready-to-retire-answer-these-5-questions-to-make-sure-your-life-after-work-is-a-happy-one-ad372f87?mod=mw_rss_topstories",
-      "timestamp": 1798044180,
-      "published_wib": "23 Des, 23.43 WIB",
-      "currency": "USD",
-      "bias": "NETRAL"
-    },
-    {
-      "source": "MarketWatch Macro",
-      "title": "The AI investment boom drove the economy in 2026. Is it running out of steam?",
-      "title_id": "Lonjakan investasi AI mendorong perekonomian pada tahun 2026. Apakah perekonomian sudah kehabisan tenaga?",
-      "link": "https://www.marketwatch.com/story/the-ai-investment-boom-drove-the-economy-in-2026-is-it-running-out-of-steam-c8f7725c?mod=mw_rss_topstories",
-      "timestamp": 1798043700,
-      "published_wib": "23 Des, 23.35 WIB",
-      "currency": "USD",
-      "bias": "NETRAL"
-    },
-    {
-      "source": "MarketWatch Macro",
-      "title": "\u2018Should I retire to become a babysitting grandma?\u2019 was our most popular retirement question this year",
-      "title_id": "'Haruskah saya pensiun untuk menjadi nenek yang mengasuh anak?' adalah pertanyaan pensiun paling populer kami tahun ini",
-      "link": "https://www.marketwatch.com/story/should-i-retire-to-become-a-babysitting-grandma-was-our-most-popular-retirement-question-this-year-40f5587e?mod=mw_rss_topstories",
-      "timestamp": 1798042980,
-      "published_wib": "23 Des, 23.23 WIB",
-      "currency": "USD",
-      "bias": "NETRAL"
-    },
-    {
-      "source": "MarketWatch Macro",
-      "title": "Home buyers may be stuck with 7% mortgage rates next year. Blame the AI borrowing spree.",
-      "title_id": "Pembeli rumah mungkin terjebak dengan suku bunga hipotek 7% tahun depan. Salahkan peminjaman AI.",
-      "link": "https://www.marketwatch.com/story/home-buyers-may-be-stuck-with-7-mortgage-rates-next-year-blame-the-ai-borrowing-spree-affb14c2?mod=mw_rss_topstories",
-      "timestamp": 1798041600,
-      "published_wib": "23 Des, 23.00 WIB",
-      "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "23 Des, 22.16 WIB",
+      "timestamp": 1798038966000
     },
     {
       "source": "Bank of England",
       "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
-      "title_id": "Risalah Rapat Direksi dilaksanakan pada tanggal 22 Oktober 2026",
       "link": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
-      "timestamp": 1798034400,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "23 Des, 21.00 WIB",
-      "currency": "GBP",
-      "bias": "NETRAL"
+      "timestamp": 1798034400000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
+      "link": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 20.51 WIB",
+      "timestamp": 1798033898000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "America's relationships and global order will be tested in 2027's electoral supercycle",
+      "link": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 14.17 WIB",
+      "timestamp": 1798010250000
     },
     {
       "source": "CNBC Economy",
-      "title": "Japan\u2019s megabanks are betting billions on India\u2019s credit boom",
-      "title_id": "Bank-bank besar di Jepang mempertaruhkan miliaran dolar untuk pertumbuhan kredit India",
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
       "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
-      "timestamp": 1798002459,
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "23 Des, 12.07 WIB",
-      "currency": "USD",
-      "bias": "NETRAL"
+      "timestamp": 1798002459000
     },
     {
       "source": "Bank of Japan",
       "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
-      "title_id": "Risalah Rapat Kebijakan Moneter tanggal 29 dan 30 Oktober 2026",
       "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
-      "timestamp": 1797983400,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "23 Des, 06.50 WIB",
-      "currency": "JPY",
-      "bias": "NETRAL"
+      "timestamp": 1797983400000
     },
     {
       "source": "Bank of Japan",
       "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
-      "title_id": "Hasil Statistik Perbankan Lokasi Internasional BIS dan Statistik Perbankan Konsolidasi Internasional di Jepang",
       "link": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
-      "timestamp": 1797983400,
-      "published_wib": "23 Des, 06.50 WIB",
       "currency": "JPY",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 06.50 WIB",
+      "timestamp": 1797983400000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
+      "link": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 00.22 WIB",
+      "timestamp": 1797960139000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Abu Dhabi wants to build a fintech hub. Can it find the talent?",
+      "link": "https://www.cnbc.com/video/2026/12/22/abu-dhabi-wants-to-build-a-fintech-hub-can-it-find-the-talent.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "22 Des, 19.00 WIB",
+      "timestamp": 1797940801000
     },
     {
       "source": "Bank of England",
       "title": "Bank of England statement: Persia International Bank Plc",
-      "title_id": "Pernyataan Bank of England: Persia International Bank Plc",
       "link": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
-      "timestamp": 1797930600,
-      "published_wib": "22 Des, 16.10 WIB",
       "currency": "GBP",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "22 Des, 16.10 WIB",
+      "timestamp": 1797930600000
     },
     {
       "source": "Bank of Japan",
       "title": "Japanese Government Bonds Held by the Bank of Japan",
-      "title_id": "Obligasi Pemerintah Jepang Dipegang oleh Bank of Japan",
       "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
-      "timestamp": 1797926400,
-      "published_wib": "22 Des, 15.00 WIB",
       "currency": "JPY",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "22 Des, 15.00 WIB",
+      "timestamp": 1797926400000
     },
     {
       "source": "Bank of Japan",
       "title": "Indicators for Core CPI",
-      "title_id": "Indikator untuk CPI Inti",
       "link": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
-      "timestamp": 1797915600,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
       "published_wib": "22 Des, 12.00 WIB",
-      "currency": "JPY",
-      "bias": "NETRAL"
+      "timestamp": 1797915600000
     },
     {
       "source": "CNBC Economy",
       "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-      "title_id": "Imbal hasil obligasi Tiongkok yang mencapai rekor terendah memicu kekhawatiran stagnasi seperti yang terjadi di Jepang",
       "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
-      "timestamp": 1797907712,
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "22 Des, 09.48 WIB",
-      "currency": "USD",
-      "bias": "NETRAL"
+      "timestamp": 1797907712000
     },
     {
       "source": "Bank of Japan",
       "title": "Bank of Japan Accounts (December 20)",
-      "title_id": "Rekening Bank Jepang (20 Desember)",
       "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
-      "timestamp": 1797901200,
-      "published_wib": "22 Des, 08.00 WIB",
       "currency": "JPY",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "22 Des, 08.00 WIB",
+      "timestamp": 1797901200000
     },
     {
       "source": "Federal Reserve",
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-      "title_id": "Dewan Federal Reserve mengumumkan bahwa persyaratan modal tambahan untuk bank-bank terbesar dan paling kompleks akan dipertahankan pada tingkat tahun 2026 hingga 31 Desember 2027, hingga peraturan akhir yang merevisi persyaratan tersebut berlaku efektif.",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-      "timestamp": 1797886800,
-      "published_wib": "22 Des, 04.00 WIB",
       "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "22 Des, 04.00 WIB",
+      "timestamp": 1797886800000
     },
     {
       "source": "Bank of England",
-      "title": "Minutes of the Money Market Committee meeting \u2013 December 2026",
-      "title_id": "Risalah rapat Komite Pasar Uang \u2013 Desember 2026",
+      "title": "Minutes of the Money Market Committee meeting – December 2026",
       "link": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
-      "timestamp": 1797856719,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "21 Des, 19.38 WIB",
-      "currency": "GBP",
-      "bias": "NETRAL"
+      "timestamp": 1797856719000
     },
     {
-      "source": "ECB Central Bank",
+      "source": "ECB Press",
       "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
-      "title_id": "ECB memperbarui strategi kebijakan makroprudensial untuk sektor perbankan dengan fokus pada peningkatan penyangga modal yang dapat dilepaskan",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
-      "timestamp": 1797850800,
-      "published_wib": "21 Des, 18.00 WIB",
       "currency": "EUR",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "21 Des, 18.00 WIB",
+      "timestamp": 1797850800000
     },
     {
-      "source": "ECB Central Bank",
+      "source": "ECB Press",
       "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
-      "title_id": "Makalah posisi Eurosystem menguraikan proposal konkrit terkait reformasi kerangka kehati-hatian UE yang akan datang",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
-      "timestamp": 1797850800,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "21 Des, 18.00 WIB",
-      "currency": "EUR",
-      "bias": "NETRAL"
+      "timestamp": 1797850800000
     },
     {
       "source": "Bank of Japan",
       "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
-      "title_id": "(Makalah Penelitian) IMES DPS: Hubungan Moneter-Fiskal dan Ekuilibria yang Tidak Diinginkan",
       "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
-      "timestamp": 1797818400,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "21 Des, 09.00 WIB",
-      "currency": "JPY",
-      "bias": "NETRAL"
+      "timestamp": 1797818400000
     },
     {
-      "source": "ECB Central Bank",
+      "source": "Bank of Japan",
+      "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
+      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "21 Des, 09.00 WIB",
+      "timestamp": 1797818400000
+    },
+    {
+      "source": "ECB Press",
       "title": "Philip R. Lane: The December 2026 monetary policy decision",
-      "title_id": "Philip R. Lane: Keputusan kebijakan moneter bulan Desember 2026",
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
-      "timestamp": 1797811200,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "21 Des, 07.00 WIB",
-      "currency": "EUR",
-      "bias": "NETRAL"
+      "timestamp": 1797811200000
     },
     {
       "source": "Bank of Japan",
       "title": "Statistics on Securities Financing Transactions in Japan",
-      "title_id": "Statistik Transaksi Pembiayaan Sekuritas di Jepang",
       "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
-      "timestamp": 1797810600,
-      "published_wib": "21 Des, 06.50 WIB",
       "currency": "JPY",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "21 Des, 06.50 WIB",
+      "timestamp": 1797810600000
     },
     {
-      "source": "ECB Central Bank",
+      "source": "ECB Press",
       "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "title_id": "Keputusan yang diambil oleh Dewan Pengurus ECB (selain keputusan penetapan suku bunga)",
       "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "timestamp": 1797602400,
-      "published_wib": "18 Des, 21.00 WIB",
       "currency": "EUR",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "18 Des, 21.00 WIB",
+      "timestamp": 1797602400000
     },
     {
       "source": "Bank of England",
-      "title": "PRA, FCA and Lloyd\u2019s implement coordinated approach to appointments for the Lloyd\u2019s market",
-      "title_id": "PRA, FCA, dan Lloyd\u2019s menerapkan pendekatan terkoordinasi terhadap penunjukan pasar Lloyd\u2019s",
+      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
       "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
-      "timestamp": 1797588000,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "18 Des, 17.00 WIB",
-      "currency": "GBP",
-      "bias": "NETRAL"
+      "timestamp": 1797588000000
     },
     {
-      "source": "ECB Central Bank",
+      "source": "ECB Press",
       "title": "ECB wage tracker at 2.7% in 2027",
-      "title_id": "Pelacak upah ECB sebesar 2,7% pada tahun 2027",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-      "timestamp": 1797584400,
-      "published_wib": "18 Des, 16.00 WIB",
       "currency": "EUR",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "18 Des, 16.00 WIB",
+      "timestamp": 1797584400000
+    },
+    {
+      "source": "CNBC Economy",
+      "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+      "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "18 Des, 10.58 WIB",
+      "timestamp": 1797566283000
     },
     {
       "source": "Bank of Japan",
       "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
-      "title_id": "(Referensi) Perubahan Pedoman Operasi Pasar Uang (MPM Desember 2026)",
       "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
-      "timestamp": 1797562380,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "18 Des, 09.53 WIB",
-      "currency": "JPY",
-      "bias": "NETRAL"
+      "timestamp": 1797562380000
     },
     {
       "source": "Federal Reserve",
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "title_id": "Dewan Federal Reserve mengundang komentar mengenai proposal untuk memperbarui lebih dari 20 ambang batas dolar tetap di seluruh peraturan perbankannya untuk mencerminkan perubahan dalam perekonomian",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-      "timestamp": 1797539400,
-      "published_wib": "18 Des, 03.30 WIB",
       "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "18 Des, 03.30 WIB",
+      "timestamp": 1797539400000
     },
     {
       "source": "Federal Reserve",
       "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "title_id": "Dewan Federal Reserve mengeluarkan tindakan penegakan hukum dengan mantan karyawan Heritage State Bank",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-      "timestamp": 1797523200,
-      "published_wib": "17 Des, 23.00 WIB",
       "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "17 Des, 23.00 WIB",
+      "timestamp": 1797523200000
     },
     {
       "source": "Federal Reserve",
       "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "title_id": "Dewan Federal Reserve mengumumkan penghentian tindakan penegakan hukum dengan Peoples-Marion Bancorp, Inc. dan The Peoples Bank",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-      "timestamp": 1797523200,
-      "published_wib": "17 Des, 23.00 WIB",
       "currency": "USD",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "17 Des, 23.00 WIB",
+      "timestamp": 1797523200000
     },
     {
       "source": "CNBC Economy",
       "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
-      "title_id": "Bank Sentral Eropa mengikuti kenaikan suku bunga Fed setelah kejutan yang ditahan Inggris",
       "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-      "timestamp": 1797520191,
+      "currency": "GBP",
+      "bias": "BULLISH",
+      "impact": "HIGH",
       "published_wib": "17 Des, 22.09 WIB",
-      "currency": "USD",
-      "bias": "BULLISH"
+      "timestamp": 1797520191000
     },
     {
       "source": "Bank of England",
       "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
-      "title_id": "Transkrip wawancara siaran gabungan Gubernur yang diberikan pada 17 Desember 2026",
       "link": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
-      "timestamp": 1797519600,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "17 Des, 22.00 WIB",
-      "currency": "GBP",
-      "bias": "NETRAL"
+      "timestamp": 1797519600000
     },
     {
-      "source": "ECB Central Bank",
-      "title": "Christine Lagarde, Boris Vuj\u010di\u0107: Monetary policy statement (with Q&A)",
-      "title_id": "Christine Lagarde, Boris Vuj\u010di\u0107: Pernyataan kebijakan moneter (dengan Tanya Jawab)",
+      "source": "ECB Press",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
-      "timestamp": 1797516000,
-      "published_wib": "17 Des, 21.00 WIB",
       "currency": "EUR",
-      "bias": "NETRAL"
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "17 Des, 21.00 WIB",
+      "timestamp": 1797516000000
     },
     {
-      "source": "ECB Central Bank",
+      "source": "ECB Press",
       "title": "Monetary policy decisions",
-      "title_id": "Keputusan kebijakan moneter",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-      "timestamp": 1797513300,
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
       "published_wib": "17 Des, 20.15 WIB",
-      "currency": "EUR",
-      "bias": "NETRAL"
+      "timestamp": 1797513300000
+    },
+    {
+      "source": "Bank of England",
+      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+      "link": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "17 Des, 19.00 WIB",
+      "timestamp": 1797508800000
+    },
+    {
+      "source": "Bank of England",
+      "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
+      "link": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "17 Des, 19.00 WIB",
+      "timestamp": 1797508800000
+    },
+    {
+      "source": "Bank of England",
+      "title": "Monetary Policy Committee dates for 2028",
+      "link": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "17 Des, 19.00 WIB",
+      "timestamp": 1797508800000
     }
   ]
 }

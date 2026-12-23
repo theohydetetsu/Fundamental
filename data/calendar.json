@@ -1,56 +1,7 @@
 {
   "month_key": "2026-12",
-  "month_label": "DES 2026",
-  "updated_wib": "24 Dec 2026 00:49 WIB",
+  "updated_wib": "24 Dec 2026 01:24 WIB",
   "events": [
-    {
-      "id": "202612232030_CAD_GDPmm",
-      "timestamp": 1798032600,
-      "date_wib": "Rab, 23 Des",
-      "time_wib": "20:30 WIB",
-      "country": "CAD",
-      "impact": "High",
-      "title": "GDP m/m",
-      "previous": "-0.3%",
-      "forecast": "0.2%",
-      "actual": ""
-    },
-    {
-      "id": "202612232030_USD_CorePCEPriceIndexmm",
-      "timestamp": 1798032600,
-      "date_wib": "Rab, 23 Des",
-      "time_wib": "20:30 WIB",
-      "country": "USD",
-      "impact": "High",
-      "title": "Core PCE Price Index m/m",
-      "previous": "0.3%",
-      "forecast": "0.2%",
-      "actual": ""
-    },
-    {
-      "id": "202612232030_USD_FinalGDPqq",
-      "timestamp": 1798032600,
-      "date_wib": "Rab, 23 Des",
-      "time_wib": "20:30 WIB",
-      "country": "USD",
-      "impact": "High",
-      "title": "Final GDP q/q",
-      "previous": "4.3%",
-      "forecast": "4.3%",
-      "actual": ""
-    },
-    {
-      "id": "202612240805_JPY_BOJGovUedaSpeaks",
-      "timestamp": 1798074300,
-      "date_wib": "Kam, 24 Des",
-      "time_wib": "08:05 WIB",
-      "country": "JPY",
-      "impact": "High",
-      "title": "BOJ Gov Ueda Speaks",
-      "previous": "-",
-      "forecast": "-",
-      "actual": ""
-    },
     {
       "id": "20261223_CAD_GDPmm",
       "currency": "CAD",
@@ -58,7 +9,7 @@
       "impact": "High",
       "date_wib": "Rab, 23 Des",
       "time_only_wib": "20:30 WIB",
-      "time_wib": "Rab, 23 Des \u2022 20:30 WIB",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
       "timestamp": 1798032600000,
       "previous": "-0.3%",
       "forecast": "0.2%",
@@ -72,7 +23,7 @@
       "impact": "High",
       "date_wib": "Rab, 23 Des",
       "time_only_wib": "20:30 WIB",
-      "time_wib": "Rab, 23 Des \u2022 20:30 WIB",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
       "timestamp": 1798032600000,
       "previous": "0.3%",
       "forecast": "0.2%",
@@ -86,12 +37,45 @@
       "impact": "High",
       "date_wib": "Rab, 23 Des",
       "time_only_wib": "20:30 WIB",
-      "time_wib": "Rab, 23 Des \u2022 20:30 WIB",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
       "timestamp": 1798032600000,
       "previous": "4.3%",
       "forecast": "4.3%",
       "actual": "",
       "source": "TradingEconomics / Global Feed"
+    },
+    {
+      "currency": "CAD",
+      "title": "GDP m/m",
+      "impact": "High",
+      "previous": "-0.3%",
+      "forecast": "0.2%",
+      "actual": "",
+      "date_key": "2026-12-23",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
+      "timestamp": 1798032600000
+    },
+    {
+      "currency": "USD",
+      "title": "Core PCE Price Index m/m",
+      "impact": "High",
+      "previous": "0.3%",
+      "forecast": "0.2%",
+      "actual": "",
+      "date_key": "2026-12-23",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
+      "timestamp": 1798032600000
+    },
+    {
+      "currency": "USD",
+      "title": "Final GDP q/q",
+      "impact": "High",
+      "previous": "4.3%",
+      "forecast": "4.3%",
+      "actual": "",
+      "date_key": "2026-12-23",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
+      "timestamp": 1798032600000
     },
     {
       "id": "20261224_JPY_BOJGovUedaSpeaks",
@@ -100,12 +84,23 @@
       "impact": "High",
       "date_wib": "Kam, 24 Des",
       "time_only_wib": "08:05 WIB",
-      "time_wib": "Kam, 24 Des \u2022 08:05 WIB",
+      "time_wib": "Kam, 24 Des • 08:05 WIB",
       "timestamp": 1798074300000,
       "previous": "-",
       "forecast": "-",
       "actual": "",
       "source": "TradingEconomics / Global Feed"
+    },
+    {
+      "currency": "JPY",
+      "title": "BOJ Gov Ueda Speaks",
+      "impact": "High",
+      "previous": "-",
+      "forecast": "-",
+      "actual": "",
+      "date_key": "2026-12-24",
+      "time_wib": "Kam, 24 Des • 08:05 WIB",
+      "timestamp": 1798074300000
     }
   ]
 }

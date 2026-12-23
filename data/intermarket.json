@@ -1,15 +1,19 @@
 {
-  "updated_wib": "24 Dec 2026 00:49 WIB",
-  "dxy": {
-    "price": 106.339,
-    "change_pct": 0.22
+  "updated_wib": "24 Dec 2026 01:24 WIB",
+  "DXY": {
+    "price": 106.336,
+    "change_pct": 0.21
   },
-  "us10y": {
-    "price": 5.024,
-    "change_pct": 0.26
+  "US10Y": {
+    "price": 5.032,
+    "change_pct": 0.42
   },
-  "vix": {
-    "price": 16.25,
-    "change_pct": -6.34
+  "XAU": {
+    "price": 3605.89,
+    "change_pct": 0.15
+  },
+  "VIX": {
+    "price": 16.15,
+    "change_pct": -6.92
   }
 }
