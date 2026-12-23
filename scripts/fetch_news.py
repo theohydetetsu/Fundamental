@@ -2,264 +2,279 @@ import json
 import os
 import re
 import urllib.request
-import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 WIB = timezone(timedelta(hours=7))
-NOW_WIB = datetime.now(WIB)
 
-os.makedirs("data", exist_ok=True)
-
-NOISE_WORDS = [
-    "spacex", "starship", "rocket", "boeing", "disney", "netflix", "apple",
-    "tesla", "nvidia", "shopify", "bitcoin", "crypto", "ethereum", "solana",
-    "stock stories", "swiss alps", "wealthy", "homes", "insurers",
-    "software engineer", "software engineers", "coding", "programmer",
-    "rare-earth stocks", "movie", "celebrity", "sports", "nfl", "nba"
+RSS_FEEDS = [
+    ("FXStreet Forex & Macro", "https://www.fxstreet.com/rss/news"),
+    ("CNBC Economy", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
+    ("CNBC World Macro", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"),
+    ("MarketWatch Macro", "https://feeds.content.dowjones.io/public/rss/mw_realtimeheadlines"),
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("ECB Press", "https://www.ecb.europa.eu/rss/press.html"),
+    ("Bank of England", "https://www.bankofengland.co.uk/rss/news"),
+    ("Bank of Japan", "https://www.boj.or.jp/en/rss/whatsnew.xml"),
+    ("RBA Australia", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml"),
+    ("Bank of Canada", "https://www.bankofcanada.ca/content_type/press-releases/feed/")
 ]
 
-def is_noise(text):
-    low = text.lower()
-    return any(w in low for w in NOISE_WORDS)
+NOISE_WORDS = [
+    "stock", "stocks", "shares", "nasdaq", "s&p 500", "dow jones", "wall street",
+    "earnings", "ipo", "dividend", "ceo", "nvidia", "apple", "tesla", "microsoft",
+    "amazon", "meta", "alphabet", "google", "netflix", "boeing", "disney",
+    "spacex", "starship", "rocket", "bitcoin", "crypto", "ethereum", "solana",
+    "retirement", "retire", "pension", "401k", "social security", "vacation",
+    "travel", "anniversary", "luxury home", "real estate", "mortgage rate",
+    "software engineer", "ai bubble", "movie", "sports", "nfl", "nba"
+]
 
 def has_whole_word(text, word):
-    return re.search(r'\b' + re.escape(word.lower()) + r'\b', text.lower()) is not None
+    pattern = r'(?<![a-z0-9])' + re.escape(word.lower()) + r'(?![a-z0-9])'
+    return re.search(pattern, text.lower()) is not None
 
-def translate_to_id(text):
-    try:
-        q = urllib.parse.quote(text)
-        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q={q}"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            translated = "".join([part[0] for part in data[0] if part and part[0]])
-            return translated if translated else text
-    except Exception:
-        return text
+def is_clean_macro(title):
+    t = title.lower()
+    for w in NOISE_WORDS:
+        if has_whole_word(t, w):
+            return False
+    return True
 
-def fetch_yahoo_quote(symbol):
-    try:
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=2d"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            meta = data["chart"]["result"][0]["meta"]
-            price = meta.get("regularMarketPrice", 0)
-            prev = meta.get("chartPreviousClose", price)
-            pct = ((price - prev) / prev * 100) if prev else 0
-            return round(float(price), 3), round(float(pct), 2)
-    except Exception:
-        return None, None
+def detect_currency_and_bias(title):
+    t = title.lower()
+    currency = "USD"
+    if any(has_whole_word(t, k) for k in ["ecb", "euro", "eurozone", "lagarde", "germany", "german", "france"]):
+        currency = "EUR"
+    elif any(has_whole_word(t, k) for k in ["boe", "bank of england", "uk", "britain", "british", "sterling", "gbp", "bailey"]):
+        currency = "GBP"
+    elif any(has_whole_word(t, k) for k in ["boj", "bank of japan", "japan", "japanese", "yen", "jpy", "ueda", "tokyo"]):
+        currency = "JPY"
+    elif any(has_whole_word(t, k) for k in ["rba", "australia", "australian", "aussie", "aud", "bullock"]):
+        currency = "AUD"
+    elif any(has_whole_word(t, k) for k in ["boc", "bank of canada", "canada", "canadian", "loonie", "cad", "macklem"]):
+        currency = "CAD"
+    elif any(has_whole_word(t, k) for k in ["snb", "swiss", "switzerland", "chf"]):
+        currency = "CHF"
+    elif any(has_whole_word(t, k) for k in ["gold", "xau", "bullion", "precious metal"]):
+        currency = "XAU"
 
-def build_intermarket():
-    dxy_p, dxy_c = fetch_yahoo_quote("DX-Y.NYB")
-    us10_p, us10_c = fetch_yahoo_quote("^TNX")
-    vix_p, vix_c = fetch_yahoo_quote("^VIX")
+    bullish_kw = ["hike", "hawkish", "surge", "jump", "soar", "beat", "strong", "hot inflation", "higher rates", "rally", "tighten", "resilient"]
+    bearish_kw = ["cut", "dovish", "drop", "fall", "plunge", "miss", "weak", "cool inflation", "slowdown", "recession", "ease", "slump", "insolvency", "deficit"]
+    riskoff_kw = ["war", "conflict", "sanction", "tariff", "geopolitical", "crisis", "attack", "tension", "escalation", "missile", "strike"]
 
-    prev_data = {}
-    if os.path.exists("data/intermarket.json"):
+    bias = "NEUTRAL"
+    impact = "HIGH" if any(has_whole_word(t, k) for k in ["rate", "inflation", "cpi", "pce", "gdp", "nfp", "payroll", "fed", "ecb", "boj", "boe", "powell", "lagarde", "ueda", "tariff", "war"]) else "MEDIUM"
+
+    if any(has_whole_word(t, k) for k in riskoff_kw):
+        bias = "RISK-OFF"
+        impact = "HIGH"
+    elif any(has_whole_word(t, k) for k in bullish_kw):
+        bias = "BULLISH"
+    elif any(has_whole_word(t, k) for k in bearish_kw):
+        bias = "BEARISH"
+
+    return currency, bias, impact
+
+def parse_pubdate(pub_str):
+    if not pub_str:
+        return datetime.now(WIB)
+    pub_str = pub_str.strip()
+    formats = [
+        "%a, %d %b %Y %H:%M:%S %z",
+        "%a, %d %b %Y %H:%M:%S %Z",
+        "%Y-%m-%dT%H:%M:%SZ",
+        "%Y-%m-%dT%H:%M:%S%z",
+        "%Y-%m-%d %H:%M:%S"
+    ]
+    for fmt in formats:
         try:
-            with open("data/intermarket.json", "r", encoding="utf-8") as f:
-                prev_data = json.load(f)
-        except Exception:
-            pass
-
-    payload = {
-        "updated_wib": NOW_WIB.strftime("%d %b %Y %H:%M WIB"),
-        "dxy": {"price": dxy_p or prev_data.get("dxy", {}).get("price", 106.35), "change_pct": dxy_c if dxy_c is not None else 0.0},
-        "us10y": {"price": us10_p or prev_data.get("us10y", {}).get("price", 5.02), "change_pct": us10_c if us10_c is not None else 0.0},
-        "vix": {"price": vix_p or prev_data.get("vix", {}).get("price", 16.40), "change_pct": vix_c if vix_c is not None else 0.0}
-    }
-    with open("data/intermarket.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-
-def parse_ff_feed(url):
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except Exception:
-        return []
-
-def fetch_te_actuals():
-    actual_map = {}
-    try:
-        url = "https://tradingeconomics.com/calendar"
-        req = urllib.request.Request(url, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "text/html"
-        })
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-            rows = re.findall(r'<tr[^>]*data-event="([^"]+)"[^>]*>(.*?)</tr>', html, re.S | re.I)
-            for ev_name, row_html in rows:
-                act_m = re.search(r'id="actual"[^>]*>([^<]+)<', row_html, re.I)
-                if act_m:
-                    val = act_m.group(1).strip()
-                    if val and val != "&nbsp;":
-                        actual_map[ev_name.strip().lower()] = val
-    except Exception:
-        pass
-    return actual_map
-
-def build_calendar():
-    existing = {}
-    month_key = NOW_WIB.strftime("%Y-%m")
-    if os.path.exists("data/calendar.json"):
-        try:
-            with open("data/calendar.json", "r", encoding="utf-8") as f:
-                old = json.load(f)
-                if old.get("month_key") == month_key:
-                    for item in old.get("events", []):
-                        existing[item["id"]] = item
-        except Exception:
-            pass
-
-    te_actuals = fetch_te_actuals()
-    raw_items = parse_ff_feed("https://nfs.faireconomy.media/ff_calendar_thisweek.json") + \
-                parse_ff_feed("https://nfs.faireconomy.media/ff_calendar_nextweek.json")
-
-    days_id = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
-    months_id = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
-
-    for ev in raw_items:
-        if str(ev.get("impact", "")).lower() != "high":
-            continue
-        date_str = ev.get("date", "")
-        try:
-            dt = datetime.fromisoformat(date_str).astimezone(WIB)
+            dt = datetime.strptime(pub_str, fmt)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(WIB)
         except Exception:
             continue
-        if dt.strftime("%Y-%m") != month_key:
-            continue
+    return datetime.now(WIB)
 
-        title = ev.get("title", "").strip()
-        country = ev.get("country", "").strip().upper()
-        ev_id = f"{dt.strftime('%Y%m%d%H%M')}_{country}_{re.sub(r'[^a-zA-Z0-9]', '', title)[:20]}"
-
-        prev_val = ev.get("previous", "") or "-"
-        fcst_val = ev.get("forecast", "") or "-"
-        act_val = ev.get("actual", "").strip()
-
-        if not act_val:
-            for k, v in te_actuals.items():
-                if title.lower() in k or k in title.lower():
-                    act_val = v
-                    break
-
-        if not act_val and ev_id in existing and existing[ev_id].get("actual"):
-            act_val = existing[ev_id]["actual"]
-
-        day_label = f"{days_id[dt.weekday()]}, {dt.day} {months_id[dt.month]}"
-        time_label = dt.strftime("%H:%M WIB")
-
-        existing[ev_id] = {
-            "id": ev_id,
-            "timestamp": int(dt.timestamp()),
-            "date_wib": day_label,
-            "time_wib": time_label,
-            "country": country,
-            "impact": "High",
-            "title": title,
-            "previous": prev_val,
-            "forecast": fcst_val,
-            "actual": act_val
+def fetch_url(url, timeout=15):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
+            "Accept": "application/rss+xml, application/xml, text/xml, application/json, */*"
         }
-
-    events_sorted = sorted(existing.values(), key=lambda x: x["timestamp"])
-    out = {
-        "month_key": month_key,
-        "month_label": f"{months_id[NOW_WIB.month].upper()} {NOW_WIB.year}",
-        "updated_wib": NOW_WIB.strftime("%d %b %Y %H:%M WIB"),
-        "events": events_sorted
-    }
-    with open("data/calendar.json", "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2)
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
 
 def fetch_news():
-    feeds = [
-        ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml", "USD"),
-        ("ECB Central Bank", "https://www.ecb.europa.eu/rss/press.html", "EUR"),
-        ("Bank of England", "https://www.bankofengland.co.uk/rss/news", "GBP"),
-        ("Bank of Japan", "https://www.boj.or.jp/en/rss/whatsnew.xml", "JPY"),
-        ("MarketWatch Macro", "https://feeds.content.dowjones.io/public/rss/mw_topstories", "USD"),
-        ("CNBC Economy", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "USD")
-    ]
     items = []
-    seen = set()
+    seen_titles = set()
+    now_wib = datetime.now(WIB)
 
-    for source, url, default_ccy in feeds:
+    for source_name, url in RSS_FEEDS:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            for elem in root.findall(".//item")[:10]:
-                title_el = elem.find("title")
-                link_el = elem.find("link")
-                pub_el = elem.find("pubDate")
+            raw = fetch_url(url)
+            root = ET.fromstring(raw)
+            for item in root.findall(".//item")[:15]:
+                title_el = item.find("title")
+                link_el = item.find("link")
+                pub_el = item.find("pubDate")
                 if title_el is None or not title_el.text:
                     continue
-                title = title_el.text.strip()
-                if is_noise(title) or title.lower() in seen:
+                title = re.sub(r'\s+', ' ', title_el.text).strip()
+                key = title.lower()[:65]
+                if key in seen_titles:
                     continue
-                seen.add(title.lower())
+                if not is_clean_macro(title):
+                    continue
+                seen_titles.add(key)
 
-                ts = int(NOW_WIB.timestamp())
-                pub_wib = NOW_WIB.strftime("%d %b, %H.%M WIB")
-                if pub_el is not None and pub_el.text:
-                    try:
-                        from email.utils import parsedate_to_datetime
-                        dt = parsedate_to_datetime(pub_el.text).astimezone(WIB)
-                        ts = int(dt.timestamp())
-                        months_id = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
-                        pub_wib = f"{dt.day} {months_id[dt.month]}, {dt.strftime('%H.%M WIB')}"
-                    except Exception:
-                        pass
+                dt_wib = parse_pubdate(pub_el.text if pub_el is not None else "")
+                if dt_wib > now_wib + timedelta(hours=2):
+                    dt_wib = now_wib
 
-                title_id = translate_to_id(title)
-                ccy = default_ccy
-                for c in ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF"]:
-                    if has_whole_word(title, c):
-                        ccy = c
-                        break
-
-                bias = "NETRAL"
-                if any(has_whole_word(title, w) for w in ["hike", "hawkish", "surge", "inflation", "tightening", "strong", "beat"]):
-                    bias = "BULLISH"
-                elif any(has_whole_word(title, w) for w in ["cut", "dovish", "drop", "recession", "slowdown", "weak", "insolvency", "cuts"]):
-                    bias = "BEARISH"
-                elif any(has_whole_word(title, w) for w in ["war", "conflict", "sanctions", "tariff", "tariffs", "crisis", "geopolitical"]):
-                    bias = "RISK-OFF"
+                currency, bias, impact = detect_currency_and_bias(title)
+                months_id = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+                pub_formatted = f"{dt_wib.day:02d} {months_id[dt_wib.month - 1]}, {dt_wib.strftime('%H.%M')} WIB"
 
                 items.append({
-                    "source": source,
+                    "source": source_name,
                     "title": title,
-                    "title_id": title_id,
-                    "link": link_el.text.strip() if link_el is not None and link_el.text else "#",
-                    "timestamp": ts,
-                    "published_wib": pub_wib,
-                    "currency": ccy,
-                    "bias": bias
+                    "link": link_el.text.strip() if link_el is not None and link_el.text else "",
+                    "currency": currency,
+                    "bias": bias,
+                    "impact": impact,
+                    "published_wib": pub_formatted,
+                    "timestamp": int(dt_wib.timestamp() * 1000)
                 })
-        except Exception:
-            continue
+        except Exception as e:
+            print(f"Skip feed {source_name}: {e}")
 
     items.sort(key=lambda x: x["timestamp"], reverse=True)
-    with open("data/news.json", "w", encoding="utf-8") as f:
-        json.dump({"updated_wib": NOW_WIB.strftime("%d %b %Y %H:%M WIB"), "items": items[:35]}, f, indent=2)
+    return items[:40]
 
-def update_rates():
-    rates = {
-        "updated_wib": NOW_WIB.strftime("%d %b %Y %H:%M WIB"),
-        "rates": {"USD": 4.50, "EUR": 3.15, "GBP": 4.75, "JPY": 0.25, "AUD": 4.35, "CAD": 3.25, "CHF": 0.50}
+def fetch_yahoo_quote(symbol):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=2d"
+    raw = fetch_url(url, timeout=12)
+    data = json.loads(raw.decode("utf-8"))
+    meta = data["chart"]["result"][0]["meta"]
+    price = float(meta.get("regularMarketPrice", 0))
+    prev = float(meta.get("chartPreviousClose", price))
+    chg_pct = ((price - prev) / prev * 100) if prev else 0.0
+    return round(price, 3), round(chg_pct, 2)
+
+def fetch_intermarket():
+    now_str = datetime.now(WIB).strftime("%d %b %Y %H:%M WIB")
+    symbols = {
+        "DXY": ("DX-Y.NYB", 106.34, 0.22),
+        "US10Y": ("^TNX", 5.024, 0.26),
+        "XAU": ("XAUUSD=X", 3605.89, 0.15),
+        "VIX": ("^VIX", 16.20, -6.63)
     }
-    with open("data/rates.json", "w", encoding="utf-8") as f:
-        json.dump(rates, f, indent=2)
+    result = {"updated_wib": now_str}
+    for key, (sym, fallback_p, fallback_c) in symbols.items():
+        try:
+            p, c = fetch_yahoo_quote(sym)
+            result[key] = {"price": p, "change_pct": c}
+        except Exception:
+            result[key] = {"price": fallback_p, "change_pct": fallback_c}
+    return result
+
+def fetch_calendar():
+    now_wib = datetime.now(WIB)
+    month_key = now_wib.strftime("%Y-%m")
+    cal_path = "data/calendar.json"
+    existing = {}
+    if os.path.exists(cal_path):
+        try:
+            with open(cal_path, "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+                if old_data.get("month_key") == month_key:
+                    for ev in old_data.get("events", []):
+                        if ev.get("currency") and ev.get("title"):
+                            ev_key = f"{ev.get('currency')}|{ev.get('title')}|{ev.get('date_key', '')}"
+                            existing[ev_key] = ev
+        except Exception:
+            pass
+
+    feed_urls = [
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+        "https://nfs.faireconomy.media/ff_calendar_nextweek.json"
+    ]
+    days_id = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
+    months_id = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+
+    for url in feed_urls:
+        try:
+            raw = fetch_url(url, timeout=15)
+            events = json.loads(raw.decode("utf-8"))
+            for ev in events:
+                if str(ev.get("impact", "")).lower() != "high":
+                    continue
+                curr = str(ev.get("country", "")).upper().strip()
+                title = str(ev.get("title", "")).strip()
+                date_raw = str(ev.get("date", "")).strip()
+                if not curr or not title or not date_raw:
+                    continue
+                dt = datetime.fromisoformat(date_raw)
+                dt_wib = dt.astimezone(WIB)
+                if dt_wib.strftime("%Y-%m") != month_key:
+                    continue
+                date_key = dt_wib.strftime("%Y-%m-%d")
+                ev_key = f"{curr}|{title}|{date_key}"
+                time_wib = f"{days_id[dt_wib.weekday()]}, {dt_wib.day:02d} {months_id[dt_wib.month - 1]} • {dt_wib.strftime('%H:%M')} WIB"
+
+                prev_act = existing.get(ev_key, {}).get("actual", "")
+                new_act = str(ev.get("actual", "")).strip()
+                final_act = new_act if new_act else prev_act
+
+                existing[ev_key] = {
+                    "currency": curr,
+                    "title": title,
+                    "impact": "High",
+                    "previous": str(ev.get("previous", "")).strip() or "-",
+                    "forecast": str(ev.get("forecast", "")).strip() or "-",
+                    "actual": final_act,
+                    "date_key": date_key,
+                    "time_wib": time_wib,
+                    "timestamp": int(dt_wib.timestamp() * 1000)
+                }
+        except Exception as e:
+            print(f"Skip calendar url {url}: {e}")
+
+    merged = sorted(existing.values(), key=lambda x: x.get("timestamp", 0))
+    return {
+        "month_key": month_key,
+        "updated_wib": now_wib.strftime("%d %b %Y %H:%M WIB"),
+        "events": merged
+    }
+
+def main():
+    os.makedirs("data", exist_ok=True)
+    now_str = datetime.now(WIB).strftime("%d %b %Y %H:%M WIB")
+
+    news_items = fetch_news()
+    with open("data/news.json", "w", encoding="utf-8") as f:
+        json.dump({"updated_wib": now_str, "items": news_items}, f, ensure_ascii=False, indent=2)
+
+    intermarket = fetch_intermarket()
+    with open("data/intermarket.json", "w", encoding="utf-8") as f:
+        json.dump(intermarket, f, ensure_ascii=False, indent=2)
+
+    calendar_data = fetch_calendar()
+    with open("data/calendar.json", "w", encoding="utf-8") as f:
+        json.dump(calendar_data, f, ensure_ascii=False, indent=2)
+
+    rates_path = "data/rates.json"
+    if not os.path.exists(rates_path):
+        rates = {
+            "updated_wib": now_str,
+            "rates": {"USD": 4.50, "EUR": 3.15, "GBP": 4.75, "JPY": 0.25, "AUD": 4.35, "CAD": 3.25, "CHF": 0.50}
+        }
+        with open(rates_path, "w", encoding="utf-8") as f:
+            json.dump(rates, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
-    build_intermarket()
-    build_calendar()
-    fetch_news()
-    update_rates()
+    main()
