@@ -1,50 +1,56 @@
 {
+  "updated_at": "23 Dec 2026 07:54 WIB",
   "month_key": "2026-12",
   "month_label": "December 2026",
+  "filter": "High Impact Only",
   "events": [
     {
-      "id": "CAD_GDP m/m_202612232030",
+      "id": "20261223_2030_CAD_GDPmm",
+      "datetime": "2026-12-23T20:30:00+07:00",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
+      "time": "Rab, 23 Des • 20:30 WIB",
       "currency": "CAD",
-      "title": "GDP m/m",
-      "iso_time": "2026-12-23T20:30:00+07:00",
-      "wib_label": "Wed, 23 Dec • 20:30 WIB",
+      "impact": "High",
+      "event": "GDP m/m",
       "previous": "-0.3%",
       "forecast": "0.2%",
-      "actual": "Menunggu",
-      "surprise": "PENDING"
+      "actual": ""
     },
     {
-      "id": "USD_Core PCE Price Index m/m_202612232030",
+      "id": "20261223_2030_USD_CorePCEPriceIndexmm",
+      "datetime": "2026-12-23T20:30:00+07:00",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
+      "time": "Rab, 23 Des • 20:30 WIB",
       "currency": "USD",
-      "title": "Core PCE Price Index m/m",
-      "iso_time": "2026-12-23T20:30:00+07:00",
-      "wib_label": "Wed, 23 Dec • 20:30 WIB",
+      "impact": "High",
+      "event": "Core PCE Price Index m/m",
       "previous": "0.3%",
       "forecast": "0.2%",
-      "actual": "Menunggu",
-      "surprise": "PENDING"
+      "actual": ""
     },
     {
-      "id": "USD_Final GDP q/q_202612232030",
+      "id": "20261223_2030_USD_FinalGDPqq",
+      "datetime": "2026-12-23T20:30:00+07:00",
+      "time_wib": "Rab, 23 Des • 20:30 WIB",
+      "time": "Rab, 23 Des • 20:30 WIB",
       "currency": "USD",
-      "title": "Final GDP q/q",
-      "iso_time": "2026-12-23T20:30:00+07:00",
-      "wib_label": "Wed, 23 Dec • 20:30 WIB",
+      "impact": "High",
+      "event": "Final GDP q/q",
       "previous": "4.3%",
       "forecast": "4.3%",
-      "actual": "Menunggu",
-      "surprise": "PENDING"
+      "actual": ""
     },
     {
-      "id": "JPY_BOJ Gov Ueda Speaks_202612240805",
+      "id": "20261224_0805_JPY_BOJGovUedaSpeaks",
+      "datetime": "2026-12-24T08:05:00+07:00",
+      "time_wib": "Kam, 24 Des • 08:05 WIB",
+      "time": "Kam, 24 Des • 08:05 WIB",
       "currency": "JPY",
-      "title": "BOJ Gov Ueda Speaks",
-      "iso_time": "2026-12-24T08:05:00+07:00",
-      "wib_label": "Thu, 24 Dec • 08:05 WIB",
-      "previous": "",
+      "impact": "High",
+      "event": "BOJ Gov Ueda Speaks",
+      "previous": "-",
       "forecast": "-",
-      "actual": "Menunggu",
-      "surprise": "PENDING"
+      "actual": ""
     }
   ]
 }
