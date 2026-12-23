@@ -1,456 +1,285 @@
 {
-  "updated_at": "23 Dec 2026 22:41 WIB",
-  "total": 45,
+  "updated_wib": "24 Dec 2026 00:34 WIB",
   "articles": [
     {
-      "source": "CNBC World Economy",
-      "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
-      "summary_source": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+      "title": "‘Jarring’ new forecast shows Social Security’s insolvency arriving even earlier in 2032, with deeper cuts",
+      "source": "MarketWatch Macro",
       "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T22:16:06+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
+      "link": "https://www.marketwatch.com/story/social-security-could-run-out-of-money-sooner-than-expected-heres-how-much-your-monthly-check-could-get-cut-75aefee5?mod=mw_rss_topstories",
+      "published_wib": "Kam, 24 Des • 00:17 WIB",
+      "timestamp": 1798046220000
     },
     {
-      "source": "CNBC World Economy",
-      "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
-      "summary_source": "A UAE sheikh has exited his position in the Trump family's World Liberty Financial crypto venture before Democrats take over Congress.",
+      "title": "Software engineers are having an identity crisis: ‘No one here is writing code anymore’",
+      "source": "MarketWatch Macro",
       "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T21:53:32+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html"
+      "link": "https://www.marketwatch.com/story/software-engineers-are-having-an-identity-crisis-no-one-here-is-writing-code-anymore-023ed473?mod=mw_rss_topstories",
+      "published_wib": "Kam, 24 Des • 00:12 WIB",
+      "timestamp": 1798045920000
     },
     {
-      "source": "Bank of England",
+      "title": "Rare-earth stocks surge as China weighs banning critical-mineral exports, threatening new U.S. trade war",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/rare-earth-stocks-surge-as-china-weighs-banning-critical-mineral-exports-threatening-new-u-s-trade-war-fe6a5c3f?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 23:59 WIB",
+      "timestamp": 1798045140000
+    },
+    {
+      "title": "AI is hungry for energy and debt — and individual investors could help feed it in 2027",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/ai-is-hungry-for-energy-and-debt-and-individual-investors-could-help-feed-it-in-2027-fb6291e3?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 23:55 WIB",
+      "timestamp": 1798044900000
+    },
+    {
+      "title": "Ready to retire? Answer these 5 questions to make sure your life after work is a happy one.",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/ready-to-retire-answer-these-5-questions-to-make-sure-your-life-after-work-is-a-happy-one-ad372f87?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 23:43 WIB",
+      "timestamp": 1798044180000
+    },
+    {
+      "title": "The AI investment boom drove the economy in 2026. Is it running out of steam?",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/the-ai-investment-boom-drove-the-economy-in-2026-is-it-running-out-of-steam-c8f7725c?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 23:35 WIB",
+      "timestamp": 1798043700000
+    },
+    {
+      "title": "‘Should I retire to become a babysitting grandma?’ was our most popular retirement question this year",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/should-i-retire-to-become-a-babysitting-grandma-was-our-most-popular-retirement-question-this-year-40f5587e?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 23:23 WIB",
+      "timestamp": 1798042980000
+    },
+    {
+      "title": "Home buyers may be stuck with 7% mortgage rates next year. Blame the AI borrowing spree.",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/home-buyers-may-be-stuck-with-7-mortgage-rates-next-year-blame-the-ai-borrowing-spree-affb14c2?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 23:00 WIB",
+      "timestamp": 1798041600000
+    },
+    {
+      "title": "You could have over $400 in unused perks hiding in your subscriptions",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/you-could-have-over-400-in-unused-perks-hiding-in-your-subscriptions-0ad86fa0?mod=mw_rss_topstories",
+      "published_wib": "Rab, 23 Des • 22:46 WIB",
+      "timestamp": 1798040760000
+    },
+    {
       "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
-      "summary_source": "The Bank's Court of Directors acts as a unitary board, setting the organisation's strategy and budget and taking key decisions on resourcing and appointments. Required to meet a minimum seven times per year, it has five executive members from the Bank and up t",
+      "source": "Bank of England",
       "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T21:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026"
+      "link": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
+      "published_wib": "Rab, 23 Des • 21:00 WIB",
+      "timestamp": 1798034400000
     },
     {
-      "source": "CNBC World Economy",
-      "title": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "summary_source": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
+      "source": "CNBC Economy",
       "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T20:51:38+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html"
+      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "published_wib": "Rab, 23 Des • 12:07 WIB",
+      "timestamp": 1798002459000
     },
     {
-      "source": "CNBC World Economy",
-      "title": "AI chip curbs await Trump’s call as China reportedly weighs retaliation",
-      "summary_source": "Investors are anticipating Trump's final decision on a chip export bill, as a report emerges of possible retaliation measures from China.",
-      "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Geopolitik & Perdagangan",
-      "published": "2026-12-23T18:12:49+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/briefing-room-nvidia-credit-trump-chip-bill.html"
-    },
-    {
-      "source": "CNBC World Economy",
-      "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
-      "summary_source": "U.S. President Donald Trump has reportedly warned new legislation restricting the export of advanced AI chips to China could cause a \"large-scale trade war.\"",
-      "currency": "XAU",
-      "category": "GEOPOLITIK",
-      "catalyst": "Geopolitik & Safe Haven",
-      "published": "2026-12-23T18:06:44+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html"
-    },
-    {
-      "source": "CNBC World Economy",
-      "title": "America's relationships and global order will be tested in 2027's electoral supercycle",
-      "summary_source": "From the U.S. midterms to the ousting of Spain's longstanding government, 2026 was a pivotal year in global politics.",
-      "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T14:17:30+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html"
-    },
-    {
-      "source": "Bank of Japan",
       "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
-      "summary_source": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
+      "source": "Bank of Japan",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T06:50:00+07:00",
-      "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf"
+      "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+      "published_wib": "Rab, 23 Des • 06:50 WIB",
+      "timestamp": 1797983400000
     },
     {
-      "source": "Bank of Japan",
       "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
-      "summary_source": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
+      "source": "Bank of Japan",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T06:50:00+07:00",
-      "link": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm"
+      "link": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
+      "published_wib": "Rab, 23 Des • 06:50 WIB",
+      "timestamp": 1797983400000
     },
     {
-      "source": "CNBC World Economy",
-      "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
-      "summary_source": "Switzerland’s stability, low borrowing costs and the appeal of the Swiss franc are drawing wealthy Asian buyers to Andermatt.",
-      "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T06:45:21+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html"
-    },
-    {
-      "source": "CNBC World Economy",
-      "title": "Trump leaves open whether he’ll sign AI chip export control bill",
-      "summary_source": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
-      "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Geopolitik & Perdagangan",
-      "published": "2026-12-23T05:38:03+07:00",
-      "link": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
-    },
-    {
-      "source": "Bank of England",
       "title": "Bank of England statement: Persia International Bank Plc",
-      "summary_source": "Statement from the Bank of England",
+      "source": "Bank of England",
       "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan BoE",
-      "published": "2026-12-22T16:10:00+07:00",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc"
+      "link": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
+      "published_wib": "Sel, 22 Des • 16:10 WIB",
+      "timestamp": 1797930600000
     },
     {
-      "source": "Bank of Japan",
       "title": "Japanese Government Bonds Held by the Bank of Japan",
-      "summary_source": "Japanese Government Bonds Held by the Bank of Japan",
+      "source": "Bank of Japan",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan BoJ",
-      "published": "2026-12-22T15:00:00+07:00",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx"
+      "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
+      "published_wib": "Sel, 22 Des • 15:00 WIB",
+      "timestamp": 1797926400000
     },
     {
-      "source": "Bank of Japan",
       "title": "Indicators for Core CPI",
-      "summary_source": "Indicators for Core CPI",
+      "source": "Bank of Japan",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-22T12:00:00+07:00",
-      "link": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm"
+      "link": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+      "published_wib": "Sel, 22 Des • 12:00 WIB",
+      "timestamp": 1797915600000
     },
     {
-      "source": "Bank of Japan",
+      "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+      "source": "CNBC Economy",
+      "currency": "USD",
+      "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+      "published_wib": "Sel, 22 Des • 09:48 WIB",
+      "timestamp": 1797907712000
+    },
+    {
       "title": "Bank of Japan Accounts (December 20)",
-      "summary_source": "Bank of Japan Accounts (December 20)",
+      "source": "Bank of Japan",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan BoJ",
-      "published": "2026-12-22T08:00:00+07:00",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm"
+      "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
+      "published_wib": "Sel, 22 Des • 08:00 WIB",
+      "timestamp": 1797901200000
     },
     {
-      "source": "Bank of England",
       "title": "Minutes of the Money Market Committee meeting – December 2026",
-      "summary_source": "The Money Markets Committee is a forum for market participants and authorities to discuss the UK unsecured deposits and funding market and securities lending and repo markets.",
+      "source": "Bank of England",
       "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-21T19:38:39+07:00",
-      "link": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026"
+      "link": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
+      "published_wib": "Sen, 21 Des • 19:38 WIB",
+      "timestamp": 1797856719000
     },
     {
-      "source": "European Central Bank",
       "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
-      "summary_source": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+      "source": "ECB",
       "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan ECB",
-      "published": "2026-12-21T18:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html"
+      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+      "published_wib": "Sen, 21 Des • 18:00 WIB",
+      "timestamp": 1797850800000
     },
     {
-      "source": "European Central Bank",
       "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
-      "summary_source": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+      "source": "ECB",
       "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-21T18:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html"
+      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+      "published_wib": "Sen, 21 Des • 18:00 WIB",
+      "timestamp": 1797850800000
     },
     {
-      "source": "Bank of Japan",
       "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
-      "summary_source": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
-      "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-21T09:00:00+07:00",
-      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm"
-    },
-    {
       "source": "Bank of Japan",
-      "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
-      "summary_source": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-21T09:00:00+07:00",
-      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm"
+      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+      "published_wib": "Sen, 21 Des • 09:00 WIB",
+      "timestamp": 1797818400000
     },
     {
-      "source": "European Central Bank",
       "title": "Philip R. Lane: The December 2026 monetary policy decision",
-      "summary_source": "Philip R. Lane: The December 2026 monetary policy decision",
+      "source": "ECB",
       "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-21T07:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf"
+      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+      "published_wib": "Sen, 21 Des • 07:00 WIB",
+      "timestamp": 1797811200000
     },
     {
-      "source": "Bank of Japan",
       "title": "Statistics on Securities Financing Transactions in Japan",
-      "summary_source": "Statistics on Securities Financing Transactions in Japan",
+      "source": "Bank of Japan",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-21T06:50:00+07:00",
-      "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm"
+      "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
+      "published_wib": "Sen, 21 Des • 06:50 WIB",
+      "timestamp": 1797810600000
     },
     {
-      "source": "European Central Bank",
       "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "summary_source": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "source": "ECB",
       "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan ECB",
-      "published": "2026-12-18T21:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
+      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "published_wib": "Jum, 18 Des • 21:00 WIB",
+      "timestamp": 1797602400000
     },
     {
-      "source": "Bank of England",
       "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
-      "summary_source": "The Prudential Regulation Authority (PRA), Financial Conduct Authority (FCA) and the Society of Lloyd’s (Lloyd’s) have agreed to take forward a new approach for senior management function appointments at Lloyd’s managing agents, following the successful comple",
+      "source": "Bank of England",
       "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-18T17:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market"
+      "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
+      "published_wib": "Jum, 18 Des • 17:00 WIB",
+      "timestamp": 1797588000000
     },
     {
-      "source": "European Central Bank",
       "title": "ECB wage tracker at 2.7% in 2027",
-      "summary_source": "ECB wage tracker at 2.7% in 2027",
+      "source": "ECB",
       "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan ECB",
-      "published": "2026-12-18T16:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html"
+      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+      "published_wib": "Jum, 18 Des • 16:00 WIB",
+      "timestamp": 1797584400000
     },
     {
-      "source": "Bank of Japan",
       "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
-      "summary_source": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
-      "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-18T09:53:00+07:00",
-      "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf"
-    },
-    {
-      "source": "Bank of England",
-      "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
-      "summary_source": "Following the publication of the Monetary Policy Summary and minutes of the Monetary Policy Committee meeting",
-      "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-17T22:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026"
-    },
-    {
-      "source": "European Central Bank",
-      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "summary_source": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan ECB",
-      "published": "2026-12-17T21:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html"
-    },
-    {
-      "source": "European Central Bank",
-      "title": "Monetary policy decisions",
-      "summary_source": "Monetary policy decisions",
-      "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-17T20:15:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
-    },
-    {
-      "source": "Bank of England",
-      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
-      "summary_source": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
-      "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan BoE",
-      "published": "2026-12-17T19:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
-    },
-    {
-      "source": "Bank of England",
-      "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
-      "summary_source": "Exchange of letters between the Governor and the Chancellor",
-      "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-17T19:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026"
-    },
-    {
-      "source": "Bank of England",
-      "title": "Monetary Policy Committee dates for 2028",
-      "summary_source": "Provisional dates for Monetary Policy Committee (MPC) announcements on Bank Rate and publication of MPC meeting minutes and the quarterly Monetary Policy Report.",
-      "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-17T19:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028"
-    },
-    {
       "source": "Bank of Japan",
-      "title": "Developments in Real Exports and Real Imports",
-      "summary_source": "Developments in Real Exports and Real Imports",
       "currency": "JPY",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-17T14:00:00+07:00",
-      "link": "http://www.boj.or.jp/en/research/research_data/reri/index.htm"
+      "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+      "published_wib": "Jum, 18 Des • 09:53 WIB",
+      "timestamp": 1797562380000
     },
     {
+      "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+      "source": "CNBC Economy",
+      "currency": "USD",
+      "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+      "published_wib": "Kam, 17 Des • 22:09 WIB",
+      "timestamp": 1797520191000
+    },
+    {
+      "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
       "source": "Bank of England",
-      "title": "Index-linked Treasury Stock",
-      "summary_source": "Index-linked treasury stocks are gilts issued by the UK Government. They pay out twice a year, with the amount indexed to the Retail Prices Index.",
       "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-16T21:30:00+07:00",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026"
+      "link": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
+      "published_wib": "Kam, 17 Des • 22:00 WIB",
+      "timestamp": 1797519600000
     },
     {
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+      "source": "ECB",
+      "currency": "EUR",
+      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+      "published_wib": "Kam, 17 Des • 21:00 WIB",
+      "timestamp": 1797516000000
+    },
+    {
+      "title": "Monetary policy decisions",
+      "source": "ECB",
+      "currency": "EUR",
+      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "published_wib": "Kam, 17 Des • 20:15 WIB",
+      "timestamp": 1797513300000
+    },
+    {
+      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
       "source": "Bank of England",
-      "title": "Announcement of the publication of the Governor's interview transcript",
-      "summary_source": "Statement from the Bank of England",
       "currency": "GBP",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan BoE",
-      "published": "2026-12-16T17:00:00+07:00",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview"
+      "link": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "published_wib": "Kam, 17 Des • 19:00 WIB",
+      "timestamp": 1797508800000
     },
     {
-      "source": "European Central Bank",
-      "title": "ECB selects design for new euro banknotes",
-      "summary_source": "ECB selects design for new euro banknotes",
-      "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan ECB",
-      "published": "2026-12-14T23:40:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html"
+      "title": "Monetary Policy Committee dates for 2028",
+      "source": "Bank of England",
+      "currency": "GBP",
+      "link": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
+      "published_wib": "Kam, 17 Des • 19:00 WIB",
+      "timestamp": 1797508800000
     },
     {
-      "source": "European Central Bank",
-      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
-      "summary_source": "ECB adopts opinions on appointment of its future President and two Executive Board members",
-      "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan ECB",
-      "published": "2026-12-14T22:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html"
-    },
-    {
-      "source": "European Central Bank",
-      "title": "Frank Elderson: Interview with Milano Finanza",
-      "summary_source": "Frank Elderson: Interview with Milano Finanza",
-      "currency": "EUR",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-10T14:00:00+07:00",
-      "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve issues FOMC statement",
-      "summary_source": "Federal Reserve issues FOMC statement",
+      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+      "source": "CNBC Economy",
       "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-10T02:00:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-      "summary_source": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-10T02:00:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-      "summary_source": "Minutes of the Board&#39;s discount rate meetings on October 19 and October 28, 2026",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-11-25T02:00:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-      "summary_source": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-11-19T02:00:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "summary_source": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-11-13T00:45:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
-      "summary_source": "Minutes of the Board&#39;s discount rate meetings on August 17, September 9, and September 16, 2026",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-10-14T01:00:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm"
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
-      "summary_source": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
-      "currency": "USD",
-      "category": "BANK_SENTRAL",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-10-08T01:00:00+07:00",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm"
+      "link": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+      "published_wib": "Kam, 17 Des • 15:56 WIB",
+      "timestamp": 1797497783000
     }
   ]
 }
