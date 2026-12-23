@@ -1,25 +1,25 @@
 {
-  "updated_wib": "24 Dec 2026 04:26 WIB",
+  "updated_wib": "24 Dec 2026 05:21 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Dow closes above 50,000 as year-end rally gains steam, U.S.-China trade truce extended: Live updates",
-      "link": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-      "currency": "USD",
-      "bias": "BULLISH",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 04.25 WIB",
-      "timestamp": 1798061154000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+      "title": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
       "link": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "24 Des, 00.54 WIB",
-      "timestamp": 1798048477000
+      "published_wib": "24 Des, 05.19 WIB",
+      "timestamp": 1798064393000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+      "link": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 05.12 WIB",
+      "timestamp": 1798063969000
     },
     {
       "source": "CNBC World Macro",
@@ -50,16 +50,6 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 21.00 WIB",
       "timestamp": 1798034400000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "link": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 20.51 WIB",
-      "timestamp": 1798033898000
     },
     {
       "source": "CNBC World Macro",
@@ -400,6 +390,16 @@
       "impact": "MEDIUM",
       "published_wib": "17 Des, 19.00 WIB",
       "timestamp": 1797508800000
+    },
+    {
+      "source": "CNBC Economy",
+      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+      "link": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "17 Des, 15.56 WIB",
+      "timestamp": 1797497783000
     }
   ]
 }
