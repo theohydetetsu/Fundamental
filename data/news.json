@@ -1,6 +1,14 @@
 {
-  "updated_wib": "24 Dec 2026 00:34 WIB",
+  "updated_wib": "24 Dec 2026 00:39 WIB",
   "articles": [
+    {
+      "title": "Why history gives the stock market a 74.1% chance of rising again in 2027",
+      "source": "MarketWatch Macro",
+      "currency": "USD",
+      "link": "https://www.marketwatch.com/story/why-history-gives-the-stock-market-a-74-1-chance-of-rising-again-in-2027-85f05ac2?mod=mw_rss_topstories",
+      "published_wib": "Kam, 24 Des • 00:36 WIB",
+      "timestamp": 1798047360000
+    },
     {
       "title": "‘Jarring’ new forecast shows Social Security’s insolvency arriving even earlier in 2032, with deeper cuts",
       "source": "MarketWatch Macro",
@@ -272,14 +280,6 @@
       "link": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
       "published_wib": "Kam, 17 Des • 19:00 WIB",
       "timestamp": 1797508800000
-    },
-    {
-      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
-      "source": "CNBC Economy",
-      "currency": "USD",
-      "link": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
-      "published_wib": "Kam, 17 Des • 15:56 WIB",
-      "timestamp": 1797497783000
     }
   ]
 }
