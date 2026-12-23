@@ -1,22 +1,22 @@
 {
-  "updated_at": "23 Dec 2026 17:38 WIB",
+  "updated_at": "23 Dec 2026 20:32 WIB",
   "source": "Spot XAUUSD=X & Yahoo Intermarket",
   "quotes": {
     "DXY": {
-      "price": 106.248,
-      "change_pct": 0.13
+      "price": 106.334,
+      "change_pct": 0.21
     },
     "US10Y": {
       "price": 5.011,
-      "change_pct": 0.02
+      "change_pct": 0.0
     },
     "XAU": {
       "price": 3605.89,
       "change_pct": 0.0
     },
     "VIX": {
-      "price": 17.24,
-      "change_pct": -0.63
+      "price": 17.13,
+      "change_pct": -1.27
     }
   }
 }

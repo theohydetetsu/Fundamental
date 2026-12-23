@@ -1,16 +1,26 @@
 {
-  "updated_at": "23 Dec 2026 17:38 WIB",
+  "updated_at": "23 Dec 2026 20:32 WIB",
   "total": 45,
   "articles": [
     {
       "source": "CNBC World Economy",
-      "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
-      "summary_source": "U.S. President Donald Trump has reportedly warned new legislation restricting the export of advanced AI chips to China could cause a \"large-scale trade war.\"",
-      "currency": "XAU",
+      "title": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
+      "summary_source": "J&J's experimental drug, ramantamig, is the first trispecific to enter late-stage development in multiple myeloma.",
+      "currency": "USD",
       "category": "GEOPOLITIK",
-      "catalyst": "Geopolitik & Safe Haven",
-      "published": "2026-12-23T17:32:56+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html"
+      "catalyst": "Kebijakan & Makro",
+      "published": "2026-12-23T19:00:01+07:00",
+      "link": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html"
+    },
+    {
+      "source": "CNBC World Economy",
+      "title": "AI chip curbs await Trump’s call as China reportedly weighs retaliation",
+      "summary_source": "Investors are anticipating Trump's final decision on a chip export bill, as a report emerges of possible retaliation measures from China.",
+      "currency": "USD",
+      "category": "GEOPOLITIK",
+      "catalyst": "Geopolitik & Perdagangan",
+      "published": "2026-12-23T18:12:49+07:00",
+      "link": "https://www.cnbc.com/2026/12/23/briefing-room-nvidia-credit-trump-chip-bill.html"
     },
     {
       "source": "CNBC World Economy",
@@ -41,26 +51,6 @@
       "catalyst": "Kebijakan & Makro",
       "published": "2026-12-23T14:17:30+07:00",
       "link": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html"
-    },
-    {
-      "source": "CNBC World Economy",
-      "title": "Japan’s megabanks are betting billions on India’s credit boom",
-      "summary_source": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
-      "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T12:07:39+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html"
-    },
-    {
-      "source": "CNBC World Economy",
-      "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
-      "summary_source": "Experts say humanizing AI can shape how much people trust it and obscure who sets its limits, oversees its use and answers when things go wrong.",
-      "currency": "USD",
-      "category": "GEOPOLITIK",
-      "catalyst": "Kebijakan & Makro",
-      "published": "2026-12-23T11:45:19+07:00",
-      "link": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html"
     },
     {
       "source": "CNBC World Economy",
@@ -451,6 +441,16 @@
       "catalyst": "Kebijakan & Makro",
       "published": "2026-10-14T01:00:00+07:00",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm"
+    },
+    {
+      "source": "Federal Reserve",
+      "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+      "summary_source": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+      "currency": "USD",
+      "category": "BANK_SENTRAL",
+      "catalyst": "Kebijakan & Makro",
+      "published": "2026-10-08T01:00:00+07:00",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm"
     }
   ]
 }
