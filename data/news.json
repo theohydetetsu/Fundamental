@@ -1,6 +1,16 @@
 {
-  "updated_wib": "24 Dec 2026 22:17 WIB",
+  "updated_wib": "24 Dec 2026 23:54 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+      "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 23.34 WIB",
+      "timestamp": 1798130068000
+    },
     {
       "source": "CNBC World Macro",
       "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
@@ -70,16 +80,6 @@
       "impact": "HIGH",
       "published_wib": "24 Des, 10.47 WIB",
       "timestamp": 1798084020000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Japan to keep annual government bond sales steady at $1 trillion in next fiscal year, document shows",
-      "link": "https://www.cnbc.com/2026/12/24/japan-to-keep-annual-government-bond-sales-steady-at-1-trillion-in-next-fiscal-year-document-shows.html",
-      "currency": "JPY",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 09.18 WIB",
-      "timestamp": 1798078689000
     },
     {
       "source": "CNBC World Macro",
