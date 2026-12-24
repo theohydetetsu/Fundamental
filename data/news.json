@@ -1,6 +1,66 @@
 {
-  "updated_wib": "24 Dec 2026 09:49 WIB",
+  "updated_wib": "24 Dec 2026 16:34 WIB",
   "items": [
+    {
+      "source": "ECB Press",
+      "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+      "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 14.00 WIB",
+      "timestamp": 1798095600000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
+      "link": "https://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 14.00 WIB",
+      "timestamp": 1798095600000
+    },
+    {
+      "source": "CNBC Economy",
+      "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+      "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 13.41 WIB",
+      "timestamp": 1798094477000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+      "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+      "currency": "GBP",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "24 Des, 13.07 WIB",
+      "timestamp": 1798092463000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
+      "link": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 13.00 WIB",
+      "timestamp": 1798092002000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
+      "link": "https://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "24 Des, 10.47 WIB",
+      "timestamp": 1798084020000
+    },
     {
       "source": "CNBC World Macro",
       "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
@@ -52,16 +112,6 @@
       "timestamp": 1798063969000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "Trump leaves open whether he’ll sign AI chip export control bill",
-      "link": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 23.04 WIB",
-      "timestamp": 1798041856000
-    },
-    {
       "source": "CNBC Economy",
       "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
       "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
@@ -90,16 +140,6 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 12.07 WIB",
       "timestamp": 1798002459000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
-      "link": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 11.45 WIB",
-      "timestamp": 1798001119000
     },
     {
       "source": "Bank of Japan",
@@ -360,46 +400,6 @@
       "impact": "HIGH",
       "published_wib": "17 Des, 22.09 WIB",
       "timestamp": 1797520191000
-    },
-    {
-      "source": "Bank of England",
-      "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 22.00 WIB",
-      "timestamp": 1797519600000
-    },
-    {
-      "source": "ECB Press",
-      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
-      "currency": "EUR",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "17 Des, 21.00 WIB",
-      "timestamp": 1797516000000
-    },
-    {
-      "source": "ECB Press",
-      "title": "Monetary policy decisions",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 20.15 WIB",
-      "timestamp": 1797513300000
-    },
-    {
-      "source": "Bank of England",
-      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
-      "link": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "17 Des, 19.00 WIB",
-      "timestamp": 1797508800000
     }
   ]
 }
