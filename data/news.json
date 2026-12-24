@@ -1,15 +1,45 @@
 {
-  "updated_wib": "24 Dec 2026 05:21 WIB",
+  "updated_wib": "24 Dec 2026 09:19 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
-      "link": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
+      "title": "Japan to keep annual government bond sales steady at $1 trillion in next fiscal year, document shows",
+      "link": "https://www.cnbc.com/2026/12/24/japan-to-keep-annual-government-bond-sales-steady-at-1-trillion-in-next-fiscal-year-document-shows.html",
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 09.18 WIB",
+      "timestamp": 1798078689000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+      "link": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "24 Des, 05.19 WIB",
-      "timestamp": 1798064393000
+      "published_wib": "24 Des, 08.32 WIB",
+      "timestamp": 1798075952000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
+      "link": "https://www.cnbc.com/2026/12/24/inside-india-meta-openai-children-restriction.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 06.58 WIB",
+      "timestamp": 1798070289000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Services Producer Price Index (Nov.)",
+      "link": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 06.50 WIB",
+      "timestamp": 1798069800000
     },
     {
       "source": "CNBC World Macro",
@@ -52,16 +82,6 @@
       "timestamp": 1798034400000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "America's relationships and global order will be tested in 2027's electoral supercycle",
-      "link": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 14.17 WIB",
-      "timestamp": 1798010250000
-    },
-    {
       "source": "CNBC Economy",
       "title": "Japan’s megabanks are betting billions on India’s credit boom",
       "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
@@ -70,6 +90,16 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 12.07 WIB",
       "timestamp": 1798002459000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
+      "link": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 11.45 WIB",
+      "timestamp": 1798001119000
     },
     {
       "source": "Bank of Japan",
@@ -93,6 +123,16 @@
     },
     {
       "source": "CNBC World Macro",
+      "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
+      "link": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
+      "currency": "CHF",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 06.45 WIB",
+      "timestamp": 1797983121000
+    },
+    {
+      "source": "CNBC World Macro",
       "title": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
       "link": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html",
       "currency": "USD",
@@ -100,16 +140,6 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 00.22 WIB",
       "timestamp": 1797960139000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Abu Dhabi wants to build a fintech hub. Can it find the talent?",
-      "link": "https://www.cnbc.com/video/2026/12/22/abu-dhabi-wants-to-build-a-fintech-hub-can-it-find-the-talent.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "22 Des, 19.00 WIB",
-      "timestamp": 1797940801000
     },
     {
       "source": "Bank of England",
@@ -370,36 +400,6 @@
       "impact": "HIGH",
       "published_wib": "17 Des, 19.00 WIB",
       "timestamp": 1797508800000
-    },
-    {
-      "source": "Bank of England",
-      "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
-      "link": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "17 Des, 19.00 WIB",
-      "timestamp": 1797508800000
-    },
-    {
-      "source": "Bank of England",
-      "title": "Monetary Policy Committee dates for 2028",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 19.00 WIB",
-      "timestamp": 1797508800000
-    },
-    {
-      "source": "CNBC Economy",
-      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
-      "link": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 15.56 WIB",
-      "timestamp": 1797497783000
     }
   ]
 }
