@@ -1,6 +1,16 @@
 {
-  "updated_wib": "24 Dec 2026 09:19 WIB",
+  "updated_wib": "24 Dec 2026 09:49 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+      "link": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 09.20 WIB",
+      "timestamp": 1798078830000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Japan to keep annual government bond sales steady at $1 trillion in next fiscal year, document shows",
@@ -10,16 +20,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 09.18 WIB",
       "timestamp": 1798078689000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-      "link": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 08.32 WIB",
-      "timestamp": 1798075952000
     },
     {
       "source": "CNBC World Macro",
@@ -34,7 +34,7 @@
     {
       "source": "Bank of Japan",
       "title": "Services Producer Price Index (Nov.)",
-      "link": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+      "link": "https://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -104,7 +104,7 @@
     {
       "source": "Bank of Japan",
       "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
-      "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+      "link": "https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -114,7 +114,7 @@
     {
       "source": "Bank of Japan",
       "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
-      "link": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
+      "link": "https://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
       "currency": "JPY",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -154,7 +154,7 @@
     {
       "source": "Bank of Japan",
       "title": "Japanese Government Bonds Held by the Bank of Japan",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
+      "link": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
       "currency": "JPY",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -164,7 +164,7 @@
     {
       "source": "Bank of Japan",
       "title": "Indicators for Core CPI",
-      "link": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+      "link": "https://www.boj.or.jp/en/research/research_data/cpi/index.htm",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "HIGH",
@@ -184,7 +184,7 @@
     {
       "source": "Bank of Japan",
       "title": "Bank of Japan Accounts (December 20)",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
+      "link": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
       "currency": "JPY",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -234,7 +234,7 @@
     {
       "source": "Bank of Japan",
       "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
-      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+      "link": "https://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -244,7 +244,7 @@
     {
       "source": "Bank of Japan",
       "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
-      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
+      "link": "https://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -264,7 +264,7 @@
     {
       "source": "Bank of Japan",
       "title": "Statistics on Securities Financing Transactions in Japan",
-      "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
+      "link": "https://www.boj.or.jp/en/statistics/bis/repo/index.htm",
       "currency": "JPY",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
@@ -314,7 +314,7 @@
     {
       "source": "Bank of Japan",
       "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
-      "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+      "link": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
