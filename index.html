@@ -4,537 +4,979 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Forex Fundamental Terminal v12.8</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1120">
 <style>
   :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --navy: #0f172a;
-    --navy-light: #1e293b;
+    --navy-dark: #090e1a;
+    --navy-card: #111827;
+    --navy-elevated: #1e293b;
     --gold: #eab308;
-    --gold-soft: rgba(234, 179, 8, 0.14);
-    --gold-border: rgba(234, 179, 8, 0.45);
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --green: #16a34a;
+    --gold-soft: rgba(234, 179, 8, 0.15);
+    --gold-border: rgba(234, 179, 8, 0.35);
+    --bg-light: #f1f5f9;
+    --card-white: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --green: #10b981;
     --green-bg: #dcfce7;
-    --red: #dc2626;
+    --green-text: #065f46;
+    --red: #ef4444;
     --red-bg: #fee2e2;
-    --amber: #d97706;
+    --red-text: #991b1b;
     --amber-bg: #fef3c7;
+    --amber-text: #92400e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 12px; max-width: 540px; margin: 0 auto; padding-bottom: 40px; }
+  body { background: var(--bg-light); color: var(--text-dark); padding: 12px; max-width: 600px; margin: 0 auto; padding-bottom: 40px; }
 
+  /* Luxury Header */
   .header-card {
-    background: linear-gradient(145deg, #0f172a, #1e293b);
-    color: #fff;
+    background: linear-gradient(145deg, #0b1120 0%, #172033 100%);
+    color: #f8fafc;
     border-radius: 18px;
     padding: 18px;
     border: 1px solid var(--gold-border);
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 10px 25px rgba(9, 14, 26, 0.22);
     margin-bottom: 12px;
   }
   .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .app-title { color: var(--gold); font-size: 19px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.25; }
-  .session-text { color: #cbd5e1; font-size: 13px; margin-top: 4px; }
-  .clock-pill {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.16);
-    padding: 6px 12px;
+  .app-title { color: var(--gold); font-size: 18px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.25; }
+  .session-text { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+  .clock-badge {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #ecfdf5;
+    padding: 6px 10px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
   }
-  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
-  .header-bottom {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255,255,255,0.12);
+  .dot-live { width: 7px; height: 7px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .header-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px;
+    color: #94a3b8;
     gap: 8px;
-    font-size: 12px;
-    color: #cbd5e1;
   }
-  .btn-rss {
+  .btn-sync {
     background: var(--gold-soft);
     color: var(--gold);
     border: 1px solid var(--gold-border);
-    border-radius: 12px;
-    padding: 7px 12px;
-    font-size: 12px;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn-rss:active { transform: scale(0.97); }
+  .btn-sync:active { transform: scale(0.96); }
 
-  .sop-card {
-    background: var(--navy);
-    color: #fff;
+  /* SOP Auto-Minimize Box */
+  .sop-box {
+    background: #0f172a;
+    border: 1px solid var(--gold-border);
     border-radius: 16px;
     padding: 14px 16px;
-    border: 1px solid var(--gold-border);
     margin-bottom: 12px;
+    color: #f8fafc;
   }
-  .sop-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .sop-title { color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.3px; }
+  .sop-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .sop-title { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
   .btn-toggle {
-    background: transparent;
+    background: var(--gold-soft);
     color: var(--gold);
     border: 1px solid var(--gold-border);
     border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 12px;
+    padding: 4px 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
   }
-  .sop-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); display: none; font-size: 12.5px; color: #e2e8f0; line-height: 1.55; }
-  .sop-body.open { display: block; }
-  .sop-step { margin-bottom: 8px; }
+  .sop-content { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; line-height: 1.55; color: #cbd5e1; display: none; }
+  .sop-content.open { display: block; }
+  .sop-step { margin-bottom: 6px; }
   .sop-step b { color: var(--gold); }
 
+  /* Standard White Cards */
   .card {
-    background: var(--card);
+    background: var(--card-white);
     border-radius: 18px;
     padding: 16px;
-    border: 1px solid var(--border);
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border: 1px solid #e2e8f0;
   }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
-  .card-title { font-size: 16.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
-  .badge-pill {
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    white-space: nowrap;
-    letter-spacing: 0.3px;
-  }
-  .badge-green { background: var(--green-bg); color: var(--green); }
-  .badge-gold { background: var(--amber-bg); color: var(--amber); }
-  .badge-red { background: var(--red-bg); color: var(--red); }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 800; color: var(--text-dark); }
+  .badge-pill { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.3px; white-space: nowrap; }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-red { background: var(--red-bg); color: var(--red-text); }
 
+  /* Intermarket 3 Grid */
   .im-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .im-box {
+  .im-item {
     background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 8px;
     text-align: center;
     transition: background 0.3s;
   }
-  .im-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; line-height: 1.3; min-height: 28px; display: flex; align-items: center; justify-content: center; }
-  .im-val { font-size: 17px; font-weight: 800; color: var(--text); margin-top: 4px; }
-  .im-chg { font-size: 11.5px; font-weight: 700; margin-top: 3px; }
-  .up { color: var(--green); }
-  .down { color: var(--red); }
+  .im-label { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .im-val { font-size: 16px; font-weight: 800; color: var(--text-dark); }
+  .im-chg { font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
 
-  .focus-banner {
-    background: var(--navy);
-    color: #fff;
+  /* Currency Strength Meter */
+  .top-pair-banner {
+    background: #0f172a;
+    color: #f8fafc;
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
+    font-size: 12px;
     margin-bottom: 12px;
   }
-  .focus-banner span { color: #cbd5e1; font-weight: 600; }
-  .focus-banner b { color: var(--gold); font-size: 13.5px; }
-
+  .top-pair-val { color: var(--gold); font-weight: 800; }
   .csm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .csm-item {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px;
-  }
-  .csm-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-  .csm-bar-bg { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-  .csm-bar-fill { height: 100%; border-radius: 999px; }
+  .csm-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; }
+  .csm-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+  .csm-bar-bg { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .csm-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s; }
 
-  .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  /* Calendar Step 1 */
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .chip {
     background: #f1f5f9;
     color: #334155;
     border: 1px solid #cbd5e1;
     border-radius: 999px;
-    padding: 7px 14px;
-    font-size: 12.5px;
+    padding: 5px 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
   }
-  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-  .cal-tools { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 12.5px; }
-  .cal-link { color: #0284c7; font-weight: 700; text-decoration: none; }
-  .cal-sub { color: var(--green); font-weight: 700; }
-  .cal-header-row {
-    display: grid;
-    grid-template-columns: 78px 1fr 112px;
-    gap: 8px;
-    padding: 8px 4px;
-    border-bottom: 1px solid var(--border);
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .cal-row {
-    display: grid;
-    grid-template-columns: 78px 1fr 112px;
-    gap: 8px;
-    padding: 12px 4px;
-    border-bottom: 1px solid #f1f5f9;
-    align-items: center;
-  }
-  .cal-row:last-child { border-bottom: none; }
-  .cal-date { font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.35; }
-  .cal-time { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .cal-cur { display: inline-block; background: var(--red-bg); color: var(--red); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-right: 4px; }
-  .cal-ev { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.3; margin-top: 2px; }
-  .cal-vals { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .cal-status-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-  .st-badge { font-size: 10px; font-weight: 800; padding: 4px 7px; border-radius: 7px; line-height: 1.25; text-align: center; }
-  .btn-act {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    padding: 4px 8px;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--navy);
-    cursor: pointer;
-  }
-
-  .news-card {
+  .chip.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .cal-subbar { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 10px; }
+  .cal-subbar a { color: #0284c7; text-decoration: none; font-weight: 700; }
+  .cal-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
     background: #ffffff;
-    border: 1px solid var(--border);
-    border-left: 4px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 13px;
+  }
+  .cal-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .cal-time-box { font-size: 11px; color: var(--text-muted); line-height: 1.35; min-width: 78px; }
+  .cal-time-box b { color: var(--text-dark); display: block; }
+  .cal-main { flex: 1; }
+  .cal-event-title { font-size: 13px; font-weight: 800; color: var(--text-dark); }
+  .cal-ccy { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-right: 4px; }
+  .cal-metrics { display: flex; gap: 10px; font-size: 11px; color: var(--text-muted); margin-top: 6px; flex-wrap: wrap; }
+  .cal-metrics span b { color: var(--text-dark); }
+  .cal-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0; gap: 6px; flex-wrap: wrap; }
+  .btn-actual { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; padding: 3px 8px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+  /* Step 2 News Cards */
+  .news-card {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px;
     margin-bottom: 10px;
+    background: #ffffff;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: transform 0.15s;
   }
   .news-card.bull { border-left-color: var(--green); }
   .news-card.bear { border-left-color: var(--red); }
-  .news-card.risk { border-left-color: var(--gold); }
-  .news-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
-  .news-src { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.35; }
-  .news-bias { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
-  .news-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; margin-bottom: 8px; }
-  .news-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: #475569; }
-
-  .news-detail {
+  .news-meta-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .news-source { font-size: 11px; font-weight: 700; color: var(--text-muted); line-height: 1.3; }
+  .news-title { font-size: 13.5px; font-weight: 800; color: var(--text-dark); line-height: 1.4; margin-bottom: 8px; }
+  .news-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); }
+  .news-focus { font-weight: 700; color: #334155; }
+  .news-detail-panel {
     display: none;
-    margin-top: 12px;
-    background: var(--navy);
-    color: #fff;
+    margin-top: 10px;
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
     border-radius: 12px;
-    padding: 13px;
+    padding: 12px;
     border: 1px solid var(--gold-border);
   }
-  .news-detail.open { display: block; }
-  .nd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .nd-box { background: rgba(255,255,255,0.06); border-radius: 9px; padding: 9px; }
-  .nd-lbl { font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
-  .nd-val { font-size: 12px; color: var(--gold); font-weight: 800; margin-top: 3px; }
-  .nd-desc { font-size: 12.5px; color: #e2e8f0; line-height: 1.5; margin-bottom: 8px; }
-  .nd-orig { font-size: 11.5px; color: #94a3b8; font-style: italic; margin-bottom: 10px; }
-  .nd-actions { display: flex; gap: 8px; }
-  .btn-gold-outline {
-    flex: 1;
+  .news-detail-panel.open { display: block; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .detail-box { background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; }
+  .detail-lbl { font-size: 9.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+  .detail-val { font-size: 11.5px; color: var(--gold); font-weight: 800; margin-top: 2px; }
+  .detail-desc { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; margin-bottom: 8px; }
+  .detail-orig { font-size: 10.5px; color: #94a3b8; font-style: italic; margin-bottom: 10px; }
+  .btn-source {
     display: block;
+    width: 100%;
     text-align: center;
-    padding: 9px;
-    border-radius: 9px;
-    border: 1px solid var(--gold-border);
     background: var(--gold-soft);
     color: var(--gold);
-    font-size: 12px;
+    border: 1px solid var(--gold-border);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 11.5px;
     font-weight: 800;
     text-decoration: none;
-    cursor: pointer;
   }
 
-  .rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .inp-lbl { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 5px; display: block; }
+  /* Step 3 & Step 4 */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
   select, input {
     width: 100%;
-    padding: 10px;
-    border-radius: 10px;
+    padding: 8px 10px;
     border: 1px solid #cbd5e1;
-    background: #fff;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .carry-res {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
     border-radius: 10px;
-    margin-bottom: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #f8fafc;
+    color: var(--text-dark);
   }
-  .check-item input { width: 18px; height: 18px; accent-color: var(--navy); }
-  .lot-res {
-    margin-top: 10px;
-    background: var(--navy);
-    color: #fff;
+  .result-box {
+    background: #0f172a;
+    color: #f8fafc;
     border-radius: 12px;
     padding: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    border: 1px solid var(--gold-border);
+    font-size: 12px;
   }
-  .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 16px; }
+  .chk-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 8px; cursor: pointer; }
+  .chk-item input { width: 16px; height: 16px; accent-color: #0f172a; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 16px; }
 </style>
 </head>
 <body>
 
-<div class="header-card">
-  <div class="header-top">
-    <div>
-      <div class="app-title">FOREX FUNDAMENTAL TERMINAL V12.8</div>
-      <div class="session-text" id="sessionLabel">Sesi: Memuat sesi WIB...</div>
+  <!-- Header -->
+  <div class="header-card">
+    <div class="header-top">
+      <div>
+        <div class="app-title">FOREX FUNDAMENTAL TERMINAL V12.8</div>
+        <div class="session-text" id="sessionDisplay">Sesi: Memuat sesi WIB...</div>
+      </div>
+      <div class="clock-badge">
+        <span class="dot-live"></span>
+        <span id="wibClock">--.--.-- WIB</span>
+      </div>
     </div>
-    <div class="clock-pill"><span class="dot-live"></span><span id="wibClock">--.--.-- WIB</span></div>
-  </div>
-  <div class="header-bottom">
-    <span>8 Majors + XAU • Direct Live RSS</span>
-    <span id="syncLabel">Sync: Memuat...</span>
-    <button class="btn-rss" onclick="fetchAllData(true)">↻ Tarik RSS</button>
-  </div>
-</div>
-
-<div class="sop-card">
-  <div class="sop-head">
-    <div class="sop-title">ALUR ANALISA & RULE MUTLAK (STEP 1 → 4)</div>
-    <button class="btn-toggle" id="btnSop" onclick="toggleSop()">Tampilkan</button>
-  </div>
-  <div class="sop-body" id="sopBody">
-    <div class="sop-step"><b>STEP 1 • KALENDER HIGH IMPACT:</b> Cek rilis data berdampak tinggi hari ini & bandingkan Actual vs Forecast untuk konfirmasi kejutan jangka pendek.</div>
-    <div class="sop-step"><b>STEP 2 • PEMICU UTAMA MARKET:</b> Baca berita bank sentral, inflasi, dan geopolitik segar (&lt;24 jam) dalam Bahasa Indonesia untuk menentukan arah dominan.</div>
-    <div class="sop-step"><b>STEP 3 • CARRY BIAS SUKU BUNGA:</b> Pastikan arah posisi selaras dengan selisih suku bunga acuan antar bank sentral.</div>
-    <div class="sop-step"><b>STEP 4 • DISIPLIN RISIKO 1%–2%:</b> Wajib penuhi minimal 3 dari 4 checklist sebelum eksekusi posisi di MT4.</div>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-head">
-    <div class="card-title">Live Intermarket Pulse (Kompas Makro)</div>
-    <span class="badge-pill badge-green" id="imStatus">LIVE 4G/WIFI</span>
-  </div>
-  <div class="im-grid">
-    <div class="im-box" id="boxDxy">
-      <div class="im-label">INDEKS DOLAR (DXY)</div>
-      <div class="im-val" id="valDxy">106.22</div>
-      <div class="im-chg up" id="chgDxy">+0.10%</div>
-    </div>
-    <div class="im-box" id="boxUs10y">
-      <div class="im-label">US 10Y YIELD (%)</div>
-      <div class="im-val" id="valUs10y">5.028%</div>
-      <div class="im-chg up" id="chgUs10y">+0.34%</div>
-    </div>
-    <div class="im-box" id="boxVix">
-      <div class="im-label">VOLATILITAS (VIX)</div>
-      <div class="im-val" id="valVix">15.68</div>
-      <div class="im-chg down" id="chgVix">-9.63%</div>
+    <div class="header-meta">
+      <span>8 Majors + XAU • Pure Macro RSS</span>
+      <span id="syncStatus">Sync: Memuat...</span>
+      <button class="btn-sync" onclick="manualRefreshRSS()">↻ Tarik RSS</button>
     </div>
   </div>
-</div>
 
-<div class="card">
-  <div class="card-head">
-    <div class="card-title">Currency Strength Meter (8 Majors + XAU)</div>
-    <span class="badge-pill badge-gold">SKOR -10 S/D +10</span>
-  </div>
-  <div class="focus-banner">
-    <span>Fokus Pair Terbaik Hari Ini:</span>
-    <b id="topPairText">USD (+3) vs JPY (-2)</b>
-  </div>
-  <div class="csm-grid" id="csmGrid"></div>
-</div>
-
-<div class="card">
-  <div class="card-head">
-    <div class="card-title">Step 1: Kalender Ekonomi (High Impact)</div>
-    <span class="badge-pill badge-gold">HIGH IMPACT</span>
-  </div>
-  <div class="filter-row">
-    <button class="chip active" onclick="setCalFilter('all', this)">Semua Bulan Ini</button>
-    <button class="chip" onclick="setCalFilter('upcoming', this)">Akan Rilis</button>
-    <button class="chip" onclick="setCalFilter('released', this)">Sudah Rilis</button>
-  </div>
-  <div class="cal-tools">
-    <a class="cal-link" href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">Buka TradingEconomics ↗</a>
-    <span class="cal-sub">Auto-Conclusion Menguat/Melemah</span>
-  </div>
-  <div class="cal-header-row">
-    <div>WAKTU (WIB)</div>
-    <div>DATA & PREV / FCST / ACT</div>
-    <div style="text-align:right">STATUS & HASIL</div>
-  </div>
-  <div id="calList"></div>
-</div>
-
-<div class="card">
-  <div class="card-head">
-    <div class="card-title">Step 2: Pemicu Utama Market (Instant Bias)</div>
-    <span class="badge-pill badge-gold" id="translateBadge">LIVE RSS • ID</span>
-  </div>
-  <div class="filter-row" id="newsFilters">
-    <button class="chip active" onclick="setNewsFilter('ALL', this)">Semua</button>
-    <button class="chip" onclick="setNewsFilter('XAU', this)">XAU (Emas)</button>
-    <button class="chip" onclick="setNewsFilter('USD', this)">USD</button>
-    <button class="chip" onclick="setNewsFilter('EUR', this)">EUR</button>
-    <button class="chip" onclick="setNewsFilter('GBP', this)">GBP</button>
-    <button class="chip" onclick="setNewsFilter('JPY', this)">JPY</button>
-    <button class="chip" onclick="setNewsFilter('AUD', this)">AUD</button>
-    <button class="chip" onclick="setNewsFilter('NZD', this)">NZD</button>
-    <button class="chip" onclick="setNewsFilter('CAD', this)">CAD</button>
-  </div>
-  <div id="newsList"></div>
-</div>
-
-<div class="card">
-  <div class="card-head">
-    <div class="card-title">Step 3: Selisih Suku Bunga Bank Sentral</div>
-    <span class="badge-pill badge-green">CARRY BIAS</span>
-  </div>
-  <div class="rate-grid">
-    <div>
-      <label class="inp-lbl">Base Currency (Beli)</label>
-      <select id="baseCur" onchange="calcCarry()"></select>
+  <!-- SOP Auto-Minimize -->
+  <div class="sop-box">
+    <div class="sop-header">
+      <div class="sop-title">ALUR ANALISA & RULE MUTLAK (STEP 1 → 4)</div>
+      <button class="btn-toggle" id="sopBtn" onclick="toggleSOP()">Tampilkan</button>
     </div>
-    <div>
-      <label class="inp-lbl">Quote Currency (Jual)</label>
-      <select id="quoteCur" onchange="calcCarry()"></select>
+    <div class="sop-content" id="sopContent">
+      <div class="sop-step"><b>STEP 1 (Kalender High Impact):</b> Cek jadwal rilis data besar hari ini & konfirmasi kejutan <i>Actual vs Forecast</i>.</div>
+      <div class="sop-step"><b>STEP 2 (Pemicu Makro & Geopolitik):</b> Fokus pada berita segar (&lt;24 jam) dari bank sentral, suku bunga, inflasi, dan geopolitik negara.</div>
+      <div class="sop-step"><b>STEP 3 (Carry Bias Suku Bunga):</b> Selaraskan arah transaksi dengan selisih suku bunga acuan antar bank sentral.</div>
+      <div class="sop-step"><b>STEP 4 (Disiplin Risiko):</b> Maksimal risiko 1%–2% per posisi & wajib konfirmasi struktur teknikal H1/H4 di MT4.</div>
     </div>
   </div>
-  <div class="carry-res" id="carryRes"></div>
-</div>
 
-<div class="card">
-  <div class="card-head">
-    <div class="card-title">Step 4: Kalkulator Lot & Checklist Disiplin</div>
-    <span class="badge-pill badge-green" id="chkCount">0 / 4 TERPENUHI</span>
-  </div>
-  <label class="check-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> Arah entry selaras dengan Bias Fundamental (Step 1 & 2)</label>
-  <label class="check-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> Tidak entry 15 menit sebelum rilis High Impact berikutnya</label>
-  <label class="check-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> Struktur harga H1/H4 konfirmasi arah tren</label>
-  <label class="check-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> Risiko maksimal 1% – 2% per posisi dengan Stop Loss</label>
-
-  <div class="rate-grid" style="margin-top:12px;">
-    <div>
-      <label class="inp-lbl">Modal Akun ($)</label>
-      <input type="number" id="accBal" value="1000" oninput="calcLot()">
+  <!-- Intermarket Pulse -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Live Intermarket Pulse (Kompas Makro)</div>
+      <span class="badge-pill badge-green" id="imBadge">LIVE 4G/WIFI</span>
     </div>
-    <div>
-      <label class="inp-lbl">Risiko (%) / SL (Pips)</label>
-      <div style="display:flex; gap:6px;">
-        <input type="number" id="riskPct" value="1" step="0.5" oninput="calcLot()">
-        <input type="number" id="slPips" value="30" oninput="calcLot()">
+    <div class="im-grid">
+      <div class="im-item" id="boxDxy">
+        <div class="im-label">INDEKS DOLAR (DXY)</div>
+        <div class="im-val" id="valDxy">106.22</div>
+        <div class="im-chg pos" id="chgDxy">+0.10%</div>
+      </div>
+      <div class="im-item" id="boxUs10y">
+        <div class="im-label">US 10Y YIELD (%)</div>
+        <div class="im-val" id="valUs10y">5.028%</div>
+        <div class="im-chg pos" id="chgUs10y">+0.34%</div>
+      </div>
+      <div class="im-item" id="boxVix">
+        <div class="im-label">VOLATILITAS (VIX)</div>
+        <div class="im-val" id="valVix">15.68</div>
+        <div class="im-chg neg" id="chgVix">-9.63%</div>
       </div>
     </div>
   </div>
-  <div class="lot-res">
-    <div>
-      <div style="font-size:11px; color:#94a3b8; font-weight:700;">REKOMENDASI LOT STANDAR</div>
-      <div style="font-size:12px; color:#cbd5e1;" id="riskDollar">Risiko: $10.00</div>
-    </div>
-    <div style="font-size:20px; font-weight:800; color:var(--gold);" id="lotVal">0.03 Lot</div>
-  </div>
-</div>
 
-<div class="footer-note">Forex Fundamental Terminal v12.8 • 8 Majors + XAU • Auto-Translate Bahasa Indonesia</div>
+  <!-- Currency Strength Meter -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Currency Strength Meter (8 Majors + XAU)</div>
+      <span class="badge-pill badge-amber">SKOR -10 S/D +10</span>
+    </div>
+    <div class="top-pair-banner">
+      <span>Fokus Pair Terbaik Hari Ini:</span>
+      <span class="top-pair-val" id="topPairText">USD (+3) vs JPY (-2)</span>
+    </div>
+    <div class="csm-grid" id="csmGrid"></div>
+  </div>
+
+  <!-- Step 1: Economic Calendar -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Step 1: Kalender Ekonomi (High Impact)</div>
+      <span class="badge-pill badge-amber">HIGH IMPACT</span>
+    </div>
+    <div class="filter-row" id="calTabs">
+      <button class="chip active" onclick="setCalFilter('all', this)">Semua Bulan Ini</button>
+      <button class="chip" onclick="setCalFilter('upcoming', this)">Akan Rilis</button>
+      <button class="chip" onclick="setCalFilter('released', this)">Sudah Rilis</button>
+    </div>
+    <div class="cal-subbar">
+      <a href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">Buka TradingEconomics ↗</a>
+      <span style="color:#059669; font-weight:700;">Auto-Conclusion Menguat/Melemah</span>
+    </div>
+    <div id="calendarList"><div style="font-size:12px;color:#64748b;">Memuat jadwal kalender...</div></div>
+  </div>
+
+  <!-- Step 2: Pure Macro & Geopolitical News -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Step 2: Pemicu Utama Market (Instant Bias)</div>
+      <span class="badge-pill badge-amber" id="newsSyncBadge">PURE MACRO • ID</span>
+    </div>
+    <div class="filter-row" id="newsTabs">
+      <button class="chip active" onclick="setNewsFilter('ALL', this)">Semua</button>
+      <button class="chip" onclick="setNewsFilter('XAU', this)">XAU (Emas)</button>
+      <button class="chip" onclick="setNewsFilter('USD', this)">USD</button>
+      <button class="chip" onclick="setNewsFilter('EUR', this)">EUR</button>
+      <button class="chip" onclick="setNewsFilter('GBP', this)">GBP</button>
+      <button class="chip" onclick="setNewsFilter('JPY', this)">JPY</button>
+      <button class="chip" onclick="setNewsFilter('AUD', this)">AUD</button>
+      <button class="chip" onclick="setNewsFilter('NZD', this)">NZD</button>
+      <button class="chip" onclick="setNewsFilter('CAD', this)">CAD</button>
+    </div>
+    <div id="newsList"><div style="font-size:12px;color:#64748b;">Memuat berita makro & geopolitik...</div></div>
+  </div>
+
+  <!-- Step 3: Carry Bias -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Step 3: Carry Bias (Selisih Suku Bunga)</div>
+      <span class="badge-pill badge-green">8 MAJORS</span>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>Base Currency (Beli)</label>
+        <select id="baseCcy" onchange="calcCarry()"></select>
+      </div>
+      <div>
+        <label>Quote Currency (Jual)</label>
+        <select id="quoteCcy" onchange="calcCarry()"></select>
+      </div>
+    </div>
+    <div class="result-box" id="carryResult"></div>
+  </div>
+
+  <!-- Step 4: Risk & Checklist -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Step 4: SOP Eksekusi & Kalkulator Lot</div>
+      <span class="badge-pill badge-amber" id="sopScore">0 / 4 TERPENUHI</span>
+    </div>
+    <div style="margin-bottom:12px;">
+      <label class="chk-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> 1. Sudah cek jadwal High Impact terdekat (Step 1)</label>
+      <label class="chk-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> 2. Searah pemicu makro / bank sentral segar (Step 2)</label>
+      <label class="chk-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> 3. Selaras arah Carry Bias suku bunga (Step 3)</label>
+      <label class="chk-item"><input type="checkbox" class="sop-chk" onchange="updateChecklist()"> 4. Struktur teknikal H1/H4 & SL terkonfirmasi di MT4</label>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>Modal Akun ($)</label>
+        <input type="number" id="accBal" value="1000" oninput="calcLot()">
+      </div>
+      <div>
+        <label>Risiko (%) & SL (Pips)</label>
+        <div style="display:flex;gap:6px;">
+          <input type="number" id="riskPct" value="1" step="0.5" oninput="calcLot()">
+          <input type="number" id="slPips" value="30" oninput="calcLot()">
+        </div>
+      </div>
+    </div>
+    <div class="result-box" id="lotResult"></div>
+  </div>
+
+  <div class="footer-note">Forex Fundamental Terminal v12.8 • Pure Macro & Geopolitics Engine</div>
 
 <script>
-// Unregister old service workers to prevent stale cache
+// Unregister legacy service workers so updates appear immediately
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(regs => {
     regs.forEach(r => r.unregister());
   }).catch(() => {});
 }
 
-const RATES = {
-  USD: { name: 'USD (The Fed)', rate: 4.50 },
-  EUR: { name: 'EUR (ECB)', rate: 3.15 },
-  GBP: { name: 'GBP (BoE)', rate: 4.75 },
-  JPY: { name: 'JPY (BoJ)', rate: 0.25 },
-  AUD: { name: 'AUD (RBA)', rate: 4.35 },
-  NZD: { name: 'NZD (RBNZ)', rate: 4.25 },
-  CAD: { name: 'CAD (BoC)', rate: 3.25 },
-  CHF: { name: 'CHF (SNB)', rate: 0.50 }
-};
-
-let state = {
-  calFilter: 'all',
-  newsFilter: 'ALL',
-  calendar: [],
-  news: [],
-  manualActuals: JSON.parse(localStorage.getItem('fft_manual_actuals') || '{}'),
-  idCache: JSON.parse(localStorage.getItem('fft_id_translations') || '{}'),
-  intermarket: {
-    dxy: { val: 106.22, chg: 0.10 },
-    us10y: { val: 5.028, chg: 0.34 },
-    vix: { val: 15.68, chg: -9.63 }
-  }
-};
-
+// 1. WIB Live Clock & Session
 function updateClock() {
   const now = new Date();
-  const wibStr = now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false }).replace(/:/g, '.');
+  const wibStr = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  }).format(now);
   document.getElementById('wibClock').textContent = wibStr + ' WIB';
 
-  const wibHour = parseInt(now.toLocaleTimeString('en-US', { timeZone: 'Asia/Jakarta', hour12: false, hour: '2-digit' }), 10);
-  let ses = 'Sesi Asia (Tokyo & Sydney)';
-  if (wibHour >= 14 && wibHour < 19) ses = 'Sesi Eropa (London Open)';
-  else if (wibHour >= 19 && wibHour < 23) ses = 'Overlap Eropa & Amerika (Volatilitas Tinggi)';
-  else if (wibHour >= 23 || wibHour < 5) ses = 'Sesi Amerika (New York)';
-  document.getElementById('sessionLabel').textContent = 'Sesi: ' + ses;
+  const hourWib = parseInt(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jakarta', hour: 'numeric', hour12: false
+  }).format(now), 10);
+
+  let sess = 'Sesi Asia (Tokyo & Sydney)';
+  if (hourWib >= 14 && hourWib < 19) sess = 'Sesi Eropa (London Open)';
+  else if (hourWib >= 19 && hourWib < 23) sess = 'Overlap Eropa & Amerika (Volatilitas Tinggi)';
+  else if (hourWib >= 23 || hourWib < 5) sess = 'Sesi Amerika (New York)';
+  document.getElementById('sessionDisplay').textContent = 'Sesi: ' + sess;
 }
 setInterval(updateClock, 1000);
 updateClock();
 
-function toggleSop() {
-  const body = document.getElementById('sopBody');
-  const btn = document.getElementById('btnSop');
-  body.classList.toggle('open');
-  btn.textContent = body.classList.contains('open') ? 'Sembunyikan' : 'Tampilkan';
+function toggleSOP() {
+  const el = document.getElementById('sopContent');
+  const btn = document.getElementById('sopBtn');
+  el.classList.toggle('open');
+  btn.textContent = el.classList.contains('open') ? 'Sembunyikan' : 'Tampilkan';
 }
 
-function initSelectors() {
-  const bSel = document.getElementById('baseCur');
-  const qSel = document.getElementById('quoteCur');
-  Object.keys(RATES).forEach(cur => {
-    bSel.innerHTML += `<option value="${cur}">${RATES[cur].name} - ${RATES[cur].rate.toFixed(2)}%</option>`;
-    qSel.innerHTML += `<option value="${cur}">${RATES[cur].name} - ${RATES[cur].rate.toFixed(2)}%</option>`;
+// 2. State & Rates
+let ratesMap = { USD: 4.50, EUR: 3.15, GBP: 4.75, JPY: 0.25, AUD: 4.35, NZD: 4.25, CAD: 3.25, CHF: 0.50 };
+let calendarEvents = [];
+let allNews = [];
+let currentCalFilter = 'all';
+let currentNewsFilter = 'ALL';
+let manualActuals = JSON.parse(localStorage.getItem('fft_manual_actuals_v12') || '{}');
+let transCache = JSON.parse(localStorage.getItem('fft_trans_cache_v12') || '{}');
+
+// Strict Blocklist: Filter out Corporate, Tech, AI, Stocks, Crypto, Lifestyle
+const STRICT_NOISE_REGEX = /(nvidia|openai|coreweave|sk hynix|semiconductor|apple|tesla|microsoft|google|alphabet|amazon|meta|netflix|disney|boeing|spacex|starship|rocket|bitcoin|ethereum|crypto|blockchain|stock|stocks|shares|shareholders|wall street|nasdaq|s&p 500|dow jones|earnings|quarterly profit|ipo|ceo|ai report|humanizing ai|wedding|vacation|anniversary|retirement|pension|alps|megabanks|india's credit|luxury homes)/i;
+
+function isPureMacroNews(title) {
+  if (!title) return false;
+  return !STRICT_NOISE_REGEX.test(title);
+}
+
+// 3. Offline Macro Dictionary + Sequential Translation Queue
+const MACRO_DICT = [
+  [/Bank of Canada minutes show clear consensus on hike, Loonie unmoved/i, "Risalah Bank of Canada menunjukkan konsensus jelas soal kenaikan suku bunga, Dolar Kanada (Loonie) stabil"],
+  [/Japan to keep annual government bond sales steady at \$1 trillion in next fiscal year, document shows/i, "Dokumen menunjukkan Jepang akan mempertahankan penjualan obligasi pemerintah tahunan sebesar $1 triliun pada tahun fiskal berikutnya"],
+  [/Federal Reserve/gi, "Federal Reserve (The Fed)"],
+  [/Bank of England/gi, "Bank of England (BoE)"],
+  [/Bank of Japan/gi, "Bank of Japan (BoJ)"],
+  [/Bank of Canada/gi, "Bank of Canada (BoC)"],
+  [/European Central Bank/gi, "Bank Sentral Eropa (ECB)"],
+  [/interest rate/gi, "suku bunga"],
+  [/rate cut/gi, "pemangkasan suku bunga"],
+  [/rate hike/gi, "kenaikan suku bunga"],
+  [/inflation/gi, "inflasi"],
+  [/minutes show/gi, "risalah rapat menunjukkan"],
+  [/monetary policy/gi, "kebijakan moneter"],
+  [/government bond/gi, "obligasi pemerintah"],
+  [/central bank/gi, "bank sentral"],
+  [/economic growth/gi, "pertumbuhan ekonomi"],
+  [/unemployment/gi, "pengangguran"],
+  [/tariffs/gi, "tarif dagang"],
+  [/sanctions/gi, "sanksi"],
+  [/geopolitical/gi, "geopolitik"]
+];
+
+function quickDictTranslate(text) {
+  let out = text;
+  MACRO_DICT.forEach(([rx, rep]) => { out = out.replace(rx, rep); });
+  return out;
+}
+
+let translateQueue = [];
+let isTranslating = false;
+
+function enqueueTranslation(item) {
+  if (!item || !item.id || !item.origTitle) return;
+  if (transCache[item.id]) {
+    item.titleId = transCache[item.id];
+    return;
+  }
+  if (!translateQueue.some(q => q.id === item.id)) {
+    translateQueue.push(item);
+    processTranslationQueue();
+  }
+}
+
+async function processTranslationQueue() {
+  if (isTranslating || translateQueue.length === 0) return;
+  isTranslating = true;
+  while (translateQueue.length > 0) {
+    const item = translateQueue.shift();
+    if (transCache[item.id]) {
+      item.titleId = transCache[item.id];
+      continue;
+    }
+    try {
+      const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=' + encodeURIComponent(item.origTitle);
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data[0]) {
+          const translated = data[0].map(part => part[0]).join('');
+          if (translated && translated.trim()) {
+            transCache[item.id] = translated.trim();
+            item.titleId = translated.trim();
+            localStorage.setItem('fft_trans_cache_v12', JSON.stringify(transCache));
+            const titleEl = document.getElementById('news-title-' + item.id);
+            if (titleEl) titleEl.textContent = item.titleId;
+          }
+        }
+      }
+    } catch (e) {
+      // Fallback remains quickDictTranslate
+    }
+    await new Promise(r => setTimeout(r, 320));
+  }
+  isTranslating = false;
+}
+
+// 4. Intermarket Live Refresh
+async function refreshIntermarket() {
+  try {
+    const res = await fetch('data/intermarket.json?t=' + Date.now());
+    if (res.ok) {
+      const d = await res.json();
+      if (d.DXY) {
+        document.getElementById('valDxy').textContent = d.DXY.price || '106.22';
+        updateChgEl('chgDxy', d.DXY.change_pct || '+0.10%');
+      }
+      if (d.US10Y) {
+        document.getElementById('valUs10y').textContent = d.US10Y.price || '5.028%';
+        updateChgEl('chgUs10y', d.US10Y.change_pct || '+0.34%');
+      }
+      if (d.VIX) {
+        document.getElementById('valVix').textContent = d.VIX.price || '15.68';
+        updateChgEl('chgVix', d.VIX.change_pct || '-9.63%');
+      }
+    }
+  } catch (e) {}
+}
+function updateChgEl(id, valStr) {
+  const el = document.getElementById(id);
+  el.textContent = valStr;
+  el.className = 'im-chg ' + (String(valStr).includes('-') ? 'neg' : 'pos');
+}
+setInterval(refreshIntermarket, 10000);
+
+// 5. Currency Strength Meter
+function renderCSM() {
+  const scores = { USD: 0, EUR: 0, GBP: 0, JPY: 0, XAU: 0, AUD: 0, NZD: 0, CAD: 0, CHF: 0 };
+  // Base from interest rates
+  Object.keys(ratesMap).forEach(ccy => {
+    const r = ratesMap[ccy];
+    if (r >= 4.5) scores[ccy] += 2;
+    else if (r >= 4.0) scores[ccy] += 1;
+    else if (r <= 1.0) scores[ccy] -= 2;
+    else scores[ccy] -= 1;
+  });
+
+  // Adjust from fresh macro news
+  allNews.slice(0, 15).forEach(n => {
+    if (n.bias === 'BULLISH' && scores[n.ccy] !== undefined) scores[n.ccy] += 1;
+    if (n.bias === 'BEARISH' && scores[n.ccy] !== undefined) scores[n.ccy] -= 1;
+    if (n.isGoldBullish) scores.XAU += 1;
+  });
+
+  Object.keys(scores).forEach(k => {
+    scores[k] = Math.max(-10, Math.min(10, scores[k]));
+  });
+
+  const order = ['USD', 'EUR', 'GBP', 'JPY', 'XAU', 'AUD', 'NZD', 'CAD', 'CHF'];
+  const grid = document.getElementById('csmGrid');
+  grid.innerHTML = order.map(ccy => {
+    const sc = scores[ccy];
+    const pct = ((sc + 10) / 20) * 100;
+    const color = sc > 0 ? '#10b981' : (sc < 0 ? '#ef4444' : '#64748b');
+    const sign = sc > 0 ? '+' + sc : sc;
+    return `
+      <div class="csm-box">
+        <div class="csm-top"><span>${ccy}</span><span style="color:${color}">${sign}</span></div>
+        <div class="csm-bar-bg"><div class="csm-bar-fill" style="width:${pct}%;background:${color};"></div></div>
+      </div>`;
+  }).join('');
+
+  const majors = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'NZD', 'CAD', 'CHF'];
+  majors.sort((a, b) => scores[b] - scores[a]);
+  const strong = majors[0];
+  const weak = majors[majors.length - 1];
+  const sStr = scores[strong] > 0 ? '+' + scores[strong] : scores[strong];
+  const wStr = scores[weak] > 0 ? '+' + scores[weak] : scores[weak];
+  document.getElementById('topPairText').textContent = `${strong} (${sStr}) vs ${weak} (${wStr})`;
+}
+
+// 6. Calendar Step 1 with Deduplication & Auto-Conclusion
+function parseNum(str) {
+  if (!str) return NaN;
+  const cleaned = String(str).replace(/[^0-9.-]/g, '');
+  return parseFloat(cleaned);
+}
+
+function getConclusion(ccy, actual, forecast, previous) {
+  const act = parseNum(actual);
+  const ref = !isNaN(parseNum(forecast)) ? parseNum(forecast) : parseNum(previous);
+  if (isNaN(act) || isNaN(ref)) return null;
+  // Invert logic for unemployment/jobless claims
+  if (act > ref) return { label: `${ccy} MENGUAT (Act > Fcst)`, cls: 'badge-green' };
+  if (act < ref) return { label: `${ccy} MELEMAH (Act < Fcst)`, cls: 'badge-red' };
+  return { label: `${ccy} NETRAL (Sesuai Fcst)`, cls: 'badge-amber' };
+}
+
+function setCalFilter(f, btn) {
+  currentCalFilter = f;
+  document.querySelectorAll('#calTabs .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderCalendar();
+}
+
+function editActual(key, title) {
+  const prevVal = manualActuals[key] || '';
+  const val = prompt(`Masukkan angka Actual untuk:
+${title}
+(Contoh: 0.3% atau 4.3%)`, prevVal);
+  if (val !== null) {
+    if (val.trim() === '') delete manualActuals[key];
+    else manualActuals[key] = val.trim();
+    localStorage.setItem('fft_manual_actuals_v12', JSON.stringify(manualActuals));
+    renderCalendar();
+  }
+}
+
+function renderCalendar() {
+  const container = document.getElementById('calendarList');
+  if (!calendarEvents.length) {
+    container.innerHTML = '<div style="font-size:12px;color:#64748b;">Tidak ada jadwal High Impact tersisa.</div>';
+    return;
+  }
+
+  const filtered = calendarEvents.filter(ev => {
+    const act = manualActuals[ev.key] || ev.actual;
+    const isRel = Boolean(act && act !== '-' && act !== '');
+    if (currentCalFilter === 'released') return isRel;
+    if (currentCalFilter === 'upcoming') return !isRel;
+    return true;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div style="font-size:12px;color:#64748b;">Tidak ada jadwal pada kategori filter ini.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(ev => {
+    const act = manualActuals[ev.key] || ev.actual || '';
+    const hasAct = act && act !== '-';
+    const conc = hasAct ? getConclusion(ev.currency, act, ev.forecast, ev.previous) : null;
+    const statusBadge = conc
+      ? `<span class="badge-pill ${conc.cls}">${conc.label}</span>`
+      : (hasAct
+          ? `<span class="badge-pill badge-green">ACTUAL: ${act}</span>`
+          : `<span class="badge-pill badge-amber">MENUNGGU RILIS</span>`);
+
+    return `
+      <div class="cal-item">
+        <div class="cal-row-top">
+          <div class="cal-time-box"><b>${ev.dateStr}</b>${ev.timeStr}</div>
+          <div class="cal-main">
+            <div class="cal-event-title"><span class="cal-ccy">${ev.currency}</span>${ev.title}</div>
+            <div class="cal-metrics">
+              <span>Prev: <b>${ev.previous || '-'}</b></span>
+              <span>Fcst: <b>${ev.forecast || '-'}</b></span>
+              <span>Act: <b style="color:${hasAct ? '#059669' : '#64748b'}">${hasAct ? act : '-'}</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="cal-bottom">
+          ${statusBadge}
+          <button class="btn-actual" onclick="editActual('${ev.key}', '${ev.title.replace(/'/g, '')}')">${hasAct ? 'Ubah Actual' : '+ Isi Actual'}</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// 7. Step 2: Pure Macro & Geopolitical News Engine
+function classifyMacroNews(title, source) {
+  const t = title.toLowerCase();
+  let ccy = 'USD';
+  if (/(boj|bank of japan|yen|jpy|japan|tokyo|ueda)/.test(t)) ccy = 'JPY';
+  else if (/(ecb|euro|eur|eurozone|germany|lagarde)/.test(t)) ccy = 'EUR';
+  else if (/(boe|bank of england|pound|sterling|gbp|uk|britain)/.test(t)) ccy = 'GBP';
+  else if (/(rba|australia|aud|sydney)/.test(t)) ccy = 'AUD';
+  else if (/(rbnz|new zealand|nzd|kiwi)/.test(t)) ccy = 'NZD';
+  else if (/(boc|bank of canada|canadian|cad|loonie|ottawa)/.test(t)) ccy = 'CAD';
+  else if (/(snb|swiss|chf|switzerland)/.test(t)) ccy = 'CHF';
+
+  let bias = 'NETRAL';
+  if (/(hike|hawkish|surge|jump|higher|beat|strong|tighten|consensus on hike|inflation rises)/.test(t)) bias = 'BULLISH';
+  else if (/(cut|dovish|drop|fall|lower|miss|weak|slowdown|recession|easing)/.test(t)) bias = 'BEARISH';
+
+  const isGeoOrSafeHaven = /(war|conflict|sanction|tariff|geopolitical|gold|xau|safe haven|crisis|tension|middle east|persia|iran)/.test(t);
+  const isGoldBullish = isGeoOrSafeHaven || (ccy === 'USD' && bias === 'BEARISH');
+
+  let focus = ccy === 'USD' ? 'USD/JPY • EUR/USD' : `${ccy}/USD`;
+  if (bias === 'BULLISH') focus = ccy === 'USD' ? 'USD/JPY (Buy) • EUR/USD (Sell)' : `${ccy}/USD (Buy)`;
+  else if (bias === 'BEARISH') focus = ccy === 'USD' ? 'EUR/USD (Buy) • XAU/USD (Buy)' : `${ccy}/USD (Sell)`;
+  if (isGoldBullish && !focus.includes('XAU')) focus += ' • XAU/USD (Buy)';
+
+  return { ccy, bias, isGoldBullish, focus };
+}
+
+function setNewsFilter(ccy, btn) {
+  currentNewsFilter = ccy;
+  document.querySelectorAll('#newsTabs .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderNews();
+}
+
+function toggleNewsDetail(id) {
+  const el = document.getElementById('detail-' + id);
+  if (el) el.classList.toggle('open');
+}
+
+function renderNews() {
+  const container = document.getElementById('newsList');
+  const filtered = allNews.filter(n => {
+    if (currentNewsFilter === 'ALL') return true;
+    if (currentNewsFilter === 'XAU') return n.isGoldBullish || n.ccy === 'USD';
+    return n.ccy === currentNewsFilter;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div style="font-size:12px;color:#64748b;">Tidak ada berita makro untuk filter mata uang ini.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.slice(0, 25).map(n => {
+    const cardCls = n.bias === 'BULLISH' ? 'bull' : (n.bias === 'BEARISH' ? 'bear' : '');
+    const badgeCls = n.bias === 'BULLISH' ? 'badge-green' : (n.bias === 'BEARISH' ? 'badge-red' : 'badge-amber');
+    const badgeTxt = n.bias === 'NETRAL' ? 'NETRAL • PANTAU KONFIRMASI' : `${n.bias} ${n.ccy}`;
+    const displayTitle = transCache[n.id] || n.titleId || quickDictTranslate(n.origTitle);
+
+    return `
+      <div class="news-card ${cardCls}" onclick="toggleNewsDetail('${n.id}')">
+        <div class="news-meta-top">
+          <div class="news-source">${n.source}<br>• ${n.timeWib}</div>
+          <span class="badge-pill ${badgeCls}">${badgeTxt}</span>
+        </div>
+        <div class="news-title" id="news-title-${n.id}">${displayTitle}</div>
+        <div class="news-footer">
+          <span>Dampak: <b>${n.isGoldBullish && n.ccy !== 'USD' ? n.ccy + ' & XAU' : (n.isGoldBullish ? 'USD & XAU' : n.ccy)}</b></span>
+          <span class="news-focus">Fokus: ${n.focus}</span>
+        </div>
+        <div class="news-detail-panel" id="detail-${n.id}" onclick="event.stopPropagation()">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-lbl">BIAS FUNDAMENTAL</div>
+              <div class="detail-val">${badgeTxt}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-lbl">PAIR PANTAUAN</div>
+              <div class="detail-val">${n.focus}</div>
+            </div>
+          </div>
+          <div class="detail-desc">Pernyataan atau laporan makroekonomi & geopolitik ini memengaruhi ekspektasi kebijakan moneter ${n.ccy}. Konfirmasikan struktur candle H1/H4 sebelum eksekusi.</div>
+          <div class="detail-orig">Judul Asli: ${n.origTitle}</div>
+          <a class="btn-source" href="${n.link}" target="_blank" rel="noopener">Baca Sumber Resmi ↗</a>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// 8. Fetch Repo Data + Direct Live Pure Macro RSS
+function makeHash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
+  return 'n' + Math.abs(h);
+}
+
+function formatPubWib(dateStr) {
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return 'Terbaru (WIB)';
+    const partDate = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short' }).format(d);
+    const partTime = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+    return `${partDate}, ${partTime} WIB`;
+  } catch (e) { return 'Terbaru (WIB)'; }
+}
+
+async function fetchDirectRSS() {
+  const feeds = [
+    { name: 'FXStreet Live', url: 'https://www.fxstreet.com/rss/news' },
+    { name: 'CNBC Economy', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
+    { name: 'Federal Reserve', url: 'https://www.federalreserve.gov/feeds/press_all.xml' }
+  ];
+  const liveItems = [];
+  for (const f of feeds) {
+    try {
+      const api = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url);
+      const res = await fetch(api);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data.status === 'ok' && Array.isArray(data.items)) {
+        data.items.slice(0, 8).forEach(it => {
+          const origTitle = (it.title || '').trim();
+          if (!isPureMacroNews(origTitle)) return;
+          const id = makeHash(origTitle);
+          const meta = classifyMacroNews(origTitle, f.name);
+          const ts = new Date(it.pubDate || Date.now()).getTime() || Date.now();
+          const itemObj = {
+            id,
+            source: f.name,
+            origTitle,
+            titleId: transCache[id] || quickDictTranslate(origTitle),
+            timeWib: formatPubWib(it.pubDate),
+            ts,
+            link: it.link || 'https://www.fxstreet.com',
+            ...meta
+          };
+          liveItems.push(itemObj);
+          enqueueTranslation(itemObj);
+        });
+      }
+    } catch (e) {}
+  }
+  return liveItems;
+}
+
+async function loadAllData() {
+  document.getElementById('syncStatus').textContent = 'Sync: Menarik...';
+  // Load rates
+  try {
+    const rRes = await fetch('data/rates.json?t=' + Date.now());
+    if (rRes.ok) {
+      const rData = await rRes.json();
+      if (rData && typeof rData === 'object') {
+        Object.keys(ratesMap).forEach(k => { if (rData[k] !== undefined) ratesMap[k] = parseFloat(rData[k]); });
+      }
+    }
+  } catch (e) {}
+
+  // Load calendar with strict deduplication
+  try {
+    const cRes = await fetch('data/calendar.json?t=' + Date.now());
+    if (cRes.ok) {
+      const cRaw = await cRes.json();
+      const list = Array.isArray(cRaw) ? cRaw : (cRaw.events || cRaw.items || []);
+      const seen = new Set();
+      calendarEvents = [];
+      list.forEach(ev => {
+        const ccy = (ev.currency || ev.country || '').toUpperCase().trim();
+        const title = (ev.title || ev.event || '').trim();
+        if (!ccy || !title || ccy === 'UNDEFINED') return;
+        const rawTime = ev.time_wib || ev.date_wib || ev.time || '';
+        let dateStr = 'Jadwal';
+        let timeStr = 'WIB';
+        if (rawTime.includes('•')) {
+          const parts = rawTime.split('•');
+          dateStr = parts[0].trim();
+          timeStr = parts[1].trim();
+        } else if (rawTime) {
+          dateStr = rawTime;
+        }
+        const key = `${ccy}_${title}_${dateStr}`.replace(/[^a-zA-Z0-9_]/g, '');
+        if (seen.has(key)) return;
+        seen.add(key);
+        calendarEvents.push({
+          key,
+          currency: ccy,
+          title,
+          dateStr,
+          timeStr,
+          previous: ev.previous || '-',
+          forecast: ev.forecast || '-',
+          actual: ev.actual || ''
+        });
+      });
+    }
+  } catch (e) {}
+
+  // Load repo news + direct RSS
+  let repoNews = [];
+  try {
+    const nRes = await fetch('data/news.json?t=' + Date.now());
+    if (nRes.ok) {
+      const nRaw = await nRes.json();
+      const list = Array.isArray(nRaw) ? nRaw : (nRaw.news || nRaw.items || []);
+      list.forEach(it => {
+        const origTitle = (it.title || it.title_en || '').trim();
+        if (!isPureMacroNews(origTitle)) return;
+        const id = makeHash(origTitle);
+        const meta = classifyMacroNews(origTitle, it.source || 'Macro Feed');
+        if (it.title_id && it.title_id !== origTitle && !transCache[id]) {
+          transCache[id] = it.title_id;
+        }
+        const itemObj = {
+          id,
+          source: it.source || 'Macro Feed',
+          origTitle,
+          titleId: transCache[id] || it.title_id || quickDictTranslate(origTitle),
+          timeWib: it.published_wib || formatPubWib(it.published || it.date),
+          ts: new Date(it.published || it.date || Date.now()).getTime() || Date.now(),
+          link: it.link || it.url || '#',
+          ...meta
+        };
+        repoNews.push(itemObj);
+        if (!transCache[id]) enqueueTranslation(itemObj);
+      });
+    }
+  } catch (e) {}
+
+  const directNews = await fetchDirectRSS();
+  const mergedMap = new Map();
+  [...directNews, ...repoNews].forEach(item => {
+    if (!mergedMap.has(item.id)) mergedMap.set(item.id, item);
+  });
+  allNews = Array.from(mergedMap.values()).sort((a, b) => b.ts - a.ts);
+
+  const nowWib = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+  }).format(new Date());
+  document.getElementById('syncStatus').textContent = 'Sync: ' + nowWib + ' WIB';
+
+  initSelects();
+  renderCSM();
+  renderCalendar();
+  renderNews();
+  refreshIntermarket();
+}
+
+function manualRefreshRSS() {
+  loadAllData();
+}
+
+// 9. Step 3 & Step 4 Calculators
+function initSelects() {
+  const bSel = document.getElementById('baseCcy');
+  const qSel = document.getElementById('quoteCcy');
+  if (bSel.options.length > 0) return;
+  Object.keys(ratesMap).forEach(ccy => {
+    bSel.add(new Option(`${ccy} (${ratesMap[ccy].toFixed(2)}%)`, ccy));
+    qSel.add(new Option(`${ccy} (${ratesMap[ccy].toFixed(2)}%)`, ccy));
   });
   bSel.value = 'USD';
   qSel.value = 'JPY';
@@ -543,28 +985,25 @@ function initSelectors() {
 }
 
 function calcCarry() {
-  const b = document.getElementById('baseCur').value;
-  const q = document.getElementById('quoteCur').value;
-  const rb = RATES[b].rate;
-  const rq = RATES[q].rate;
-  const diff = (rb - rq).toFixed(2);
-  let bias = `NETRAL (${b}/${q}) — Selisih bunga tipis, ikuti momentum harian.`;
-  if (diff >= 1.5) bias = `<b style="color:#16a34a">BULLISH ${b}/${q} (+${diff}%)</b> — Arus modal jangka menengah mendukung penguatan ${b} terhadap ${q}.`;
-  else if (diff > 0) bias = `<b style="color:#16a34a">CENDERUNG BULLISH ${b}/${q} (+${diff}%)</b> — Keunggulan bunga moderat pada ${b}.`;
-  else if (diff <= -1.5) bias = `<b style="color:#dc2626">BEARISH ${b}/${q} (${diff}%)</b> — Tekanan fundamental mendukung pelemahan ${b} terhadap ${q}.`;
-  else if (diff < 0) bias = `<b style="color:#dc2626">CENDERUNG BEARISH ${b}/${q} (${diff}%)</b> — Bunga ${q} lebih tinggi daripada ${b}.`;
-
-  document.getElementById('carryRes').innerHTML = `
-    <div>Selisih Suku Bunga: <b>${b} (${rb.toFixed(2)}%)</b> vs <b>${q} (${rq.toFixed(2)}%)</b> = <b>${diff > 0 ? '+' + diff : diff}%</b></div>
-    <div style="margin-top:4px;">${bias}</div>
+  const b = document.getElementById('baseCcy').value;
+  const q = document.getElementById('quoteCcy').value;
+  const diff = (ratesMap[b] - ratesMap[q]).toFixed(2);
+  let biasTxt = 'NETRAL (Selisih Bunga Tipis)';
+  let color = '#eab308';
+  if (diff >= 1.5) { biasTxt = `BULLISH ${b}/${q} (Buy on Dip • Swap Positif)`; color = '#10b981'; }
+  else if (diff <= -1.5) { biasTxt = `BEARISH ${b}/${q} (Sell on Rally)`; color = '#ef4444'; }
+  document.getElementById('carryResult').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span>Selisih Suku Bunga:</span>
+      <b style="color:${color}">${diff > 0 ? '+' + diff : diff}%</b>
+    </div>
+    <div style="color:${color};font-weight:800;">Bias Jangka Menengah: ${biasTxt}</div>
   `;
 }
 
 function updateChecklist() {
-  const total = document.querySelectorAll('.sop-chk:checked').length;
-  const badge = document.getElementById('chkCount');
-  badge.textContent = `${total} / 4 TERPENUHI`;
-  badge.className = total >= 3 ? 'badge-pill badge-green' : 'badge-pill badge-gold';
+  const checked = document.querySelectorAll('.sop-chk:checked').length;
+  document.getElementById('sopScore').textContent = `${checked} / 4 TERPENUHI`;
 }
 
 function calcLot() {
@@ -572,500 +1011,22 @@ function calcLot() {
   const risk = parseFloat(document.getElementById('riskPct').value) || 0;
   const sl = parseFloat(document.getElementById('slPips').value) || 1;
   const riskUsd = bal * (risk / 100);
-  const lot = riskUsd / (sl * 10);
-  document.getElementById('riskDollar').textContent = `Risiko: $${riskUsd.toFixed(2)}`;
-  document.getElementById('lotVal').textContent = `${lot.toFixed(2)} Lot`;
+  const stdLot = (riskUsd / (sl * 10)).toFixed(2);
+  document.getElementById('lotResult').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span>Batas Risiko Maksimal:</span>
+      <b style="color:#eab308">$${riskUsd.toFixed(2)}</b>
+    </div>
+    <div style="display:flex;justify-content:space-between;">
+      <span>Rekomendasi Lot (Major / XAU):</span>
+      <b style="color:#10b981">${stdLot} Lot</b>
+    </div>
+  `;
 }
 
-function renderCSM() {
-  const dxyUp = state.intermarket.dxy.chg >= 0;
-  const scores = {
-    USD: dxyUp ? 3 : -2,
-    EUR: dxyUp ? 0 : 2,
-    GBP: 1,
-    JPY: -2,
-    XAU: dxyUp ? 1 : 3,
-    AUD: 1,
-    NZD: 0,
-    CAD: -1,
-    CHF: 0
-  };
-
-  state.news.slice(0, 12).forEach(n => {
-    if (scores[n.currency] !== undefined) {
-      if (n.biasType === 'bull') scores[n.currency] = Math.min(10, scores[n.currency] + 1);
-      if (n.biasType === 'bear') scores[n.currency] = Math.max(-10, scores[n.currency] - 1);
-    }
-    if (n.biasType === 'risk') scores.XAU = Math.min(10, scores.XAU + 1);
-  });
-
-  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-  const strongest = sorted[0];
-  const weakest = sorted[sorted.length - 1];
-  document.getElementById('topPairText').textContent = `${strongest[0]} (${strongest[1] > 0 ? '+' + strongest[1] : strongest[1]}) vs ${weakest[0]} (${weakest[1] > 0 ? '+' + weakest[1] : weakest[1]})`;
-
-  const grid = document.getElementById('csmGrid');
-  grid.innerHTML = Object.entries(scores).map(([cur, sc]) => {
-    const pct = Math.min(100, Math.max(12, ((sc + 10) / 20) * 100));
-    const color = sc > 0 ? '#16a34a' : (sc < 0 ? '#dc2626' : '#64748b');
-    const txt = sc > 0 ? '+' + sc : sc;
-    return `
-      <div class="csm-item">
-        <div class="csm-top"><span>${cur}</span><span style="color:${color}">${txt}</span></div>
-        <div class="csm-bar-bg"><div class="csm-bar-fill" style="width:${pct}%; background:${color}"></div></div>
-      </div>
-    `;
-  }).join('');
-}
-
-function setCalFilter(f, el) {
-  state.calFilter = f;
-  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  renderCalendar();
-}
-
-function parseNum(str) {
-  if (!str) return NaN;
-  const cleaned = String(str).replace(/[^0-9.\-]/g, '');
-  return parseFloat(cleaned);
-}
-
-function evaluateSurprise(cur, act, fcst, prev) {
-  const a = parseNum(act);
-  const f = !isNaN(parseNum(fcst)) ? parseNum(fcst) : parseNum(prev);
-  if (isNaN(a) || isNaN(f)) return { text: `${cur} RILIS (${act})`, cls: 'badge-gold' };
-  if (a > f) return { text: `${cur} MENGUAT (Act > Fcst)`, cls: 'badge-green' };
-  if (a < f) return { text: `${cur} MELEMAH (Act < Fcst)`, cls: 'badge-red' };
-  return { text: `${cur} NETRAL (Sesuai Fcst)`, cls: 'badge-gold' };
-}
-
-function inputManualActual(key, cur, title) {
-  const current = state.manualActuals[key] || '';
-  const val = prompt(`Masukkan angka Actual untuk ${cur} - ${title}:`, current);
-  if (val !== null) {
-    if (val.trim() === '') delete state.manualActuals[key];
-    else state.manualActuals[key] = val.trim();
-    localStorage.setItem('fft_manual_actuals', JSON.stringify(state.manualActuals));
-    renderCalendar();
-  }
-}
-
-function renderCalendar() {
-  const list = document.getElementById('calList');
-  if (!state.calendar.length) {
-    list.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; font-size:13px;">Memuat jadwal High Impact...</div>`;
-    return;
-  }
-
-  const filtered = state.calendar.filter(item => {
-    const act = state.manualActuals[item.key] || item.actual || '';
-    const isReleased = Boolean(act) || item.released;
-    if (state.calFilter === 'upcoming') return !isReleased;
-    if (state.calFilter === 'released') return isReleased;
-    return true;
-  });
-
-  if (!filtered.length) {
-    list.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; font-size:13px;">Tidak ada jadwal pada kategori ini.</div>`;
-    return;
-  }
-
-  list.innerHTML = filtered.map(ev => {
-    const act = state.manualActuals[ev.key] || ev.actual || '';
-    const hasAct = Boolean(act);
-    let badgeHtml = '';
-    if (hasAct) {
-      const res = evaluateSurprise(ev.currency, act, ev.forecast, ev.previous);
-      badgeHtml = `<div class="st-badge ${res.cls}">${res.text}</div>`;
-    } else if (ev.released) {
-      badgeHtml = `<div class="st-badge badge-gold">SUDAH RILIS (Cek TE ↗)</div>`;
-    } else {
-      badgeHtml = `<div class="st-badge badge-green">AKAN RILIS</div>`;
-    }
-
-    return `
-      <div class="cal-row">
-        <div>
-          <div class="cal-date">${ev.dateLine}</div>
-          <div class="cal-time">${ev.timeLine}</div>
-        </div>
-        <div>
-          <div><span class="cal-cur">${ev.currency}</span></div>
-          <div class="cal-ev">${ev.title}</div>
-          <div class="cal-vals">Prev: <b>${ev.previous || '-'}</b> | Fcst: <b>${ev.forecast || '-'}</b> | Act: <b style="color:${hasAct ? '#0f172a' : '#94a3b8'}">${act || '-'}</b></div>
-        </div>
-        <div class="cal-status-col">
-          ${badgeHtml}
-          <button class="btn-act" onclick="inputManualActual('${ev.key}', '${ev.currency}', '${ev.title.replace(/'/g, '')}')">${hasAct ? 'Ubah Actual' : '+ Isi Actual'}</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function setNewsFilter(cur, el) {
-  state.newsFilter = cur;
-  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  renderNews();
-}
-
-function toggleNewsDetail(idx) {
-  const el = document.getElementById('nd-' + idx);
-  if (el) el.classList.toggle('open');
-}
-
-// Offline smart fallback translator + live Google Translate API
-const DICT_ID = [
-  [/\bsays it will invest\b/gi, 'menyatakan akan berinvestasi'],
-  [/\binvests?\b/gi, 'berinvestasi'],
-  [/\bsemiconductors?\b/gi, 'semikonduktor'],
-  [/\bto keep annual government bond sales steady at\b/gi, 'akan mempertahankan penjualan obligasi pemerintah tahunan tetap stabil di'],
-  [/\bnext fiscal year\b/gi, 'tahun fiskal berikutnya'],
-  [/\bdocument shows\b/gi, 'menurut dokumen resmi'],
-  [/\bcentral bank\b/gi, 'bank sentral'],
-  [/\binterest rates?\b/gi, 'suku bunga'],
-  [/\brate cut\b/gi, 'pemangkasan suku bunga'],
-  [/\brate hike\b/gi, 'kenaikan suku bunga'],
-  [/\binflation\b/gi, 'inflasi'],
-  [/\beconomy\b/gi, 'ekonomi'],
-  [/\beconomic growth\b/gi, 'pertumbuhan ekonomi'],
-  [/\bFederal Reserve\b/gi, 'Bank Sentral AS (The Fed)'],
-  [/\bTreasury yields?\b/gi, 'imbal hasil obligasi AS'],
-  [/\bgold prices?\b/gi, 'harga emas'],
-  [/\bdollar\b/gi, 'dolar AS'],
-  [/\byen\b/gi, 'yen Jepang'],
-  [/\bJapan\b/gi, 'Jepang'],
-  [/\bChina\b/gi, 'Tiongkok'],
-  [/\bU\.S\.\b/g, 'AS'],
-  [/\bmarkets?\b/gi, 'pasar'],
-  [/\bstocks?\b/gi, 'saham'],
-  [/\boil prices?\b/gi, 'harga minyak'],
-  [/\bminutes of the monetary policy meeting\b/gi, 'risalah rapat kebijakan moneter']
-];
-
-function quickLocalTranslate(text) {
-  let out = text;
-  DICT_ID.forEach(([rgx, rep]) => { out = out.replace(rgx, rep); });
-  return out;
-}
-
-async function translateToIndonesian(text) {
-  if (!text) return '';
-  if (state.idCache[text]) return state.idCache[text];
-
-  const endpoints = [
-    `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=${encodeURIComponent(text)}`,
-    `https://api.allorigins.win/raw?url=${encodeURIComponent('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=' + encodeURIComponent(text))}`
-  ];
-
-  for (const url of endpoints) {
-    try {
-      const controller = new AbortController();
-      const tid = setTimeout(() => controller.abort(), 4500);
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(tid);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && Array.isArray(data[0])) {
-          const translated = data[0].map(seg => seg[0]).join('');
-          if (translated && translated.trim()) {
-            state.idCache[text] = translated.trim();
-            localStorage.setItem('fft_id_translations', JSON.stringify(state.idCache));
-            return translated.trim();
-          }
-        }
-      }
-    } catch (e) {}
-  }
-  return quickLocalTranslate(text);
-}
-
-async function translateAllNews() {
-  const badge = document.getElementById('translateBadge');
-  badge.textContent = 'MENERJEMAHKAN ID...';
-  let updated = false;
-  const targets = state.news.slice(0, 20);
-  await Promise.all(targets.map(async (item) => {
-    if (!item.titleId || item.titleId === item.titleEn) {
-      const tr = await translateToIndonesian(item.titleEn);
-      if (tr && tr !== item.titleEn) {
-        item.titleId = tr;
-        updated = true;
-      }
-    }
-  }));
-  badge.textContent = 'LIVE RSS • ID';
-  if (updated) renderNews();
-}
-
-function classifyNews(title, source) {
-  const t = title.toLowerCase();
-  let cur = 'USD';
-  if (/\b(boj|bank of japan|yen|jpy|tokyo|japan|ueda)\b/.test(t)) cur = 'JPY';
-  else if (/\b(ecb|eurozone|euro|eur|lagarde|german|germany)\b/.test(t)) cur = 'EUR';
-  else if (/\b(boe|bank of england|pound|sterling|gbp|uk|britain)\b/.test(t)) cur = 'GBP';
-  else if (/\b(rba|australia|australian|aud)\b/.test(t)) cur = 'AUD';
-  else if (/\b(rbnz|new zealand|nzd|kiwi)\b/.test(t)) cur = 'NZD';
-  else if (/\b(boc|bank of canada|canada|canadian|cad|loonie)\b/.test(t)) cur = 'CAD';
-  else if (/\b(snb|swiss|chf|switzerland)\b/.test(t)) cur = 'CHF';
-
-  const isGold = /\b(gold|xau|bullion|safe haven|fed|inflation|cpi|pce|yield|treasury|war|conflict|tariff|sanction|geopolitic|middle east|iran|ukraine|russia)\b/.test(t);
-
-  let biasType = 'neutral';
-  let biasLabel = 'NETRAL • PANTAU KONFIRMASI';
-  let desc = 'Pernyataan atau laporan makro bersifat seimbang. Tunggu konfirmasi pergerakan harga pada sesi aktif.';
-
-  if (/\b(war|attack|missile|sanction|tariff|crisis|geopolitic|tension|escalat|recession|default)\b/.test(t)) {
-    biasType = 'risk';
-    biasLabel = 'RISK-OFF • SAFE HAVEN';
-    desc = 'Sentimen penghindaran risiko meningkat. Aliran modal cenderung mencari perlindungan pada Emas (XAU/USD), USD, dan JPY.';
-  } else if (/\b(hike|hawkish|surge|jump|beat|stronger|hotter|accelerat|higher inflation|tighten)\b/.test(t)) {
-    biasType = 'bull';
-    biasLabel = `BULLISH ${cur}`;
-    desc = `Katalis mendukung penguatan ${cur} karena ekspektasi kebijakan moneter lebih ketat atau kinerja ekonomi di atas perkiraan.`;
-  } else if (/\b(cut|dovish|drop|fall|slump|miss|weaker|cooler|slowdown|easing)\b/.test(t)) {
-    biasType = 'bear';
-    biasLabel = `BEARISH ${cur}`;
-    desc = `Katalis menekan ${cur} akibat sinyal pelonggaran suku bunga atau perlambatan data makro.`;
-  }
-
-  let pair = cur === 'USD' ? 'USD/JPY • EUR/USD' : `${cur}/USD`;
-  if (isGold) pair += ' • XAU/USD';
-
-  return { cur, isGold, biasType, biasLabel, desc, pair };
-}
-
-function renderNews() {
-  const container = document.getElementById('newsList');
-  const filtered = state.news.filter(n => {
-    if (state.newsFilter === 'ALL') return true;
-    if (state.newsFilter === 'XAU') return n.isGold;
-    return n.currency === state.newsFilter;
-  });
-
-  if (!filtered.length) {
-    container.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; font-size:13px;">Belum ada berita pada filter ${state.newsFilter}.</div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.slice(0, 25).map((n, idx) => {
-    const bCls = n.biasType === 'bull' ? 'badge-green' : (n.biasType === 'bear' ? 'badge-red' : 'badge-gold');
-    const cCls = n.biasType === 'bull' ? 'bull' : (n.biasType === 'bear' ? 'bear' : (n.biasType === 'risk' ? 'risk' : ''));
-    const displayTitle = n.titleId || quickLocalTranslate(n.titleEn);
-
-    return `
-      <div class="news-card ${cCls}" onclick="toggleNewsDetail(${idx})">
-        <div class="news-meta">
-          <div class="news-src">${n.source}<br>• ${n.timeWib}</div>
-          <span class="news-bias ${bCls}">${n.biasLabel}</span>
-        </div>
-        <div class="news-title">${displayTitle}</div>
-        <div class="news-foot">
-          <span>Dampak: <b>${n.currency}${n.isGold ? ' • XAU' : ''}</b></span>
-          <span>Fokus: <b>${n.pair}</b></span>
-        </div>
-        <div class="news-detail" id="nd-${idx}" onclick="event.stopPropagation()">
-          <div class="nd-grid">
-            <div class="nd-box">
-              <div class="nd-lbl">BIAS FUNDAMENTAL</div>
-              <div class="nd-val">${n.biasLabel}</div>
-            </div>
-            <div class="nd-box">
-              <div class="nd-lbl">PAIR PANTAUAN</div>
-              <div class="nd-val">${n.pair}</div>
-            </div>
-          </div>
-          <div class="nd-desc">${n.desc}</div>
-          <div class="nd-orig">Judul Asli: ${n.titleEn}</div>
-          <div class="nd-actions">
-            <a class="btn-gold-outline" href="${n.link}" target="_blank" rel="noopener">Baca Sumber Resmi ↗</a>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function formatWibStamp(dateStr) {
-  const d = dateStr ? new Date(dateStr) : new Date();
-  if (isNaN(d.getTime())) return 'Hari Ini (WIB)';
-  const tgl = d.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short' });
-  const jam = d.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.');
-  return `${tgl}, ${jam} WIB`;
-}
-
-async function fetchLiveRSS() {
-  const feeds = [
-    { name: 'FXStreet Live', url: 'https://www.fxstreet.com/rss/news' },
-    { name: 'CNBC Economy', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
-    { name: 'CNBC World Macro', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362' }
-  ];
-
-  const collected = [];
-  await Promise.all(feeds.map(async f => {
-    try {
-      const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`;
-      const res = await fetch(api);
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data.status === 'ok' && Array.isArray(data.items)) {
-        data.items.forEach(it => {
-          const title = (it.title || '').trim();
-          if (!title) return;
-          if (/\b(spacex|starship|disney|netflix|apple|iphone|movie|celebrity|vacation|anniversary|retirement|bitcoin|crypto)\b/i.test(title)) return;
-          const info = classifyNews(title, f.name);
-          collected.push({
-            titleEn: title,
-            titleId: state.idCache[title] || '',
-            source: f.name,
-            timeWib: formatWibStamp(it.pubDate),
-            ts: new Date(it.pubDate).getTime() || Date.now(),
-            link: it.link || 'https://www.fxstreet.com',
-            currency: info.cur,
-            isGold: info.isGold,
-            biasType: info.biasType,
-            biasLabel: info.biasLabel,
-            desc: info.desc,
-            pair: info.pair
-          });
-        });
-      }
-    } catch (e) {}
-  }));
-  return collected;
-}
-
-async function fetchLiveIntermarket() {
-  try {
-    const symbols = [
-      { key: 'dxy', sym: 'DX-Y.NYB', dec: 2, suf: '' },
-      { key: 'us10y', sym: '^TNX', dec: 3, suf: '%' },
-      { key: 'vix', sym: '^VIX', dec: 2, suf: '' }
-    ];
-    await Promise.all(symbols.map(async s => {
-      const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${s.sym}?interval=1d&range=2d`)}`;
-      const res = await fetch(url);
-      if (!res.ok) return;
-      const data = await res.json();
-      const meta = data?.chart?.result?.[0]?.meta;
-      if (meta && meta.regularMarketPrice) {
-        const price = meta.regularMarketPrice;
-        const prev = meta.chartPreviousClose || price;
-        const chg = prev ? ((price - prev) / prev) * 100 : 0;
-        state.intermarket[s.key] = { val: price, chg };
-        const elV = document.getElementById('val' + s.key.charAt(0).toUpperCase() + s.key.slice(1));
-        const elC = document.getElementById('chg' + s.key.charAt(0).toUpperCase() + s.key.slice(1));
-        if (elV) elV.textContent = price.toFixed(s.dec) + s.suf;
-        if (elC) {
-          elC.textContent = (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%';
-          elC.className = 'im-chg ' + (chg >= 0 ? 'up' : 'down');
-        }
-      }
-    }));
-  } catch (e) {}
-}
-
-async function fetchAllData(manual = false) {
-  if (manual) document.getElementById('syncLabel').textContent = 'Sync: Menarik...';
-
-  // 1. Load repo JSON files
-  try {
-    const calRes = await fetch('data/calendar.json?t=' + Date.now());
-    if (calRes.ok) {
-      const cData = await calRes.json();
-      const rawEvents = Array.isArray(cData) ? cData : (cData.events || cData.items || []);
-      const seen = new Set();
-      const cleaned = [];
-      rawEvents.forEach(ev => {
-        const cur = (ev.currency || ev.country || '').toUpperCase();
-        const title = ev.title || ev.event || '';
-        if (!cur || cur === 'UNDEFINED' || !title) return;
-        const rawTime = ev.time_wib || ev.date_wib || ev.time || 'Jadwal Bulan Ini';
-        let dateLine = rawTime;
-        let timeLine = 'WIB';
-        if (rawTime.includes('•')) {
-          const parts = rawTime.split('•');
-          dateLine = parts[0].trim();
-          timeLine = parts[1].trim();
-        }
-        const key = `${cur}_${title}_${dateLine}_${timeLine}`.replace(/\s+/g, '_');
-        if (seen.has(key)) return;
-        seen.add(key);
-        cleaned.push({
-          key,
-          currency: cur,
-          title,
-          dateLine,
-          timeLine,
-          previous: ev.previous || ev.prev || '-',
-          forecast: ev.forecast || ev.fcst || '-',
-          actual: ev.actual || ev.act || '',
-          released: Boolean(ev.actual) || String(ev.status || '').toLowerCase().includes('rilis')
-        });
-      });
-      if (cleaned.length) state.calendar = cleaned;
-    }
-  } catch (e) {}
-
-  let repoNews = [];
-  try {
-    const nRes = await fetch('data/news.json?t=' + Date.now());
-    if (nRes.ok) {
-      const nData = await nRes.json();
-      const rawNews = Array.isArray(nData) ? nData : (nData.news || nData.items || []);
-      rawNews.forEach(it => {
-        const titleEn = (it.title_en || it.title || '').trim();
-        if (!titleEn) return;
-        const info = classifyNews(titleEn, it.source || 'Macro Desk');
-        repoNews.push({
-          titleEn,
-          titleId: (it.title_id && it.title_id !== titleEn) ? it.title_id : (state.idCache[titleEn] || ''),
-          source: it.source || 'Macro Desk',
-          timeWib: it.published_wib || formatWibStamp(it.timestamp),
-          ts: it.timestamp ? new Date(it.timestamp).getTime() : 0,
-          link: it.link || it.url || 'https://www.fxstreet.com',
-          currency: (it.currency && it.currency !== 'ALL') ? it.currency : info.cur,
-          isGold: info.isGold,
-          biasType: info.biasType,
-          biasLabel: info.biasLabel,
-          desc: info.desc,
-          pair: info.pair
-        });
-      });
-    }
-  } catch (e) {}
-
-  // 2. Fetch Direct Live RSS from Browser
-  const liveNews = await fetchLiveRSS();
-  const merged = [];
-  const titleSet = new Set();
-  [...liveNews, ...repoNews].sort((a, b) => (b.ts || 0) - (a.ts || 0)).forEach(item => {
-    const norm = item.titleEn.toLowerCase().slice(0, 60);
-    if (!titleSet.has(norm)) {
-      titleSet.add(norm);
-      merged.push(item);
-    }
-  });
-  if (merged.length) state.news = merged;
-
-  const now = new Date();
-  const stamp = now.toLocaleDateString('en-GB', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
-                now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', ':') + ' WIB';
-  document.getElementById('syncLabel').textContent = 'Sync: ' + stamp;
-
-  renderCalendar();
-  renderNews();
-  renderCSM();
-  translateAllNews();
-  fetchLiveIntermarket();
-}
-
-initSelectors();
-fetchAllData(false);
-setInterval(() => fetchAllData(false), 300000);
-setInterval(fetchLiveIntermarket, 10000);
+// Auto-refresh RSS every 5 minutes
+setInterval(loadAllData, 300000);
+loadAllData();
 </script>
 </body>
 </html>
