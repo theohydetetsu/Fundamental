@@ -1,6 +1,16 @@
 {
-  "updated_wib": "25 Dec 2026 04:42 WIB",
+  "updated_wib": "25 Dec 2026 08:57 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Treasury yields are little changed as investors weigh the level of inflation and the state of the economy",
+      "link": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "25 Des, 01.05 WIB",
+      "timestamp": 1798135501000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
@@ -10,16 +20,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 23.34 WIB",
       "timestamp": 1798130068000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-      "link": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 17.21 WIB",
-      "timestamp": 1798107681000
     },
     {
       "source": "ECB Press",
@@ -80,16 +80,6 @@
       "impact": "HIGH",
       "published_wib": "24 Des, 10.47 WIB",
       "timestamp": 1798084020000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
-      "link": "https://www.cnbc.com/2026/12/24/inside-india-meta-openai-children-restriction.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 06.58 WIB",
-      "timestamp": 1798070289000
     },
     {
       "source": "Bank of Japan",
@@ -400,6 +390,16 @@
       "impact": "MEDIUM",
       "published_wib": "17 Des, 22.00 WIB",
       "timestamp": 1797519600000
+    },
+    {
+      "source": "ECB Press",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+      "currency": "EUR",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "17 Des, 21.00 WIB",
+      "timestamp": 1797516000000
     }
   ]
 }
