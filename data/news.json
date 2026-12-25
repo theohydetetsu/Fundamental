@@ -1,6 +1,46 @@
 {
-  "updated_wib": "25 Dec 2026 08:57 WIB",
+  "updated_wib": "25 Dec 2026 15:27 WIB",
   "items": [
+    {
+      "source": "Bank of Japan",
+      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
+      "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "25 Des, 15.00 WIB",
+      "timestamp": 1798185600000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Liquidity Indicators in the JGB Markets (November)",
+      "link": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "25 Des, 14.00 WIB",
+      "timestamp": 1798182000000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties",
+      "link": "https://www.cnbc.com/2026/12/25/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-to-reset-ties.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "25 Des, 12.49 WIB",
+      "timestamp": 1798177794000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Copper faces a $332 billion mining investment gap even as prices slide",
+      "link": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "25 Des, 09.26 WIB",
+      "timestamp": 1798165565000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Treasury yields are little changed as investors weigh the level of inflation and the state of the economy",
@@ -10,16 +50,6 @@
       "impact": "HIGH",
       "published_wib": "25 Des, 01.05 WIB",
       "timestamp": 1798135501000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-      "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 23.34 WIB",
-      "timestamp": 1798130068000
     },
     {
       "source": "ECB Press",
@@ -50,16 +80,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 13.41 WIB",
       "timestamp": 1798094477000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
-      "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-      "currency": "GBP",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "24 Des, 13.07 WIB",
-      "timestamp": 1798092463000
     },
     {
       "source": "CNBC World Macro",
@@ -120,6 +140,16 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 21.00 WIB",
       "timestamp": 1798034400000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "America's relationships and global order will be tested in 2027's electoral supercycle",
+      "link": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "23 Des, 14.17 WIB",
+      "timestamp": 1798010250000
     },
     {
       "source": "CNBC Economy",
@@ -370,36 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "17 Des, 23.00 WIB",
       "timestamp": 1797523200000
-    },
-    {
-      "source": "CNBC Economy",
-      "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
-      "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-      "currency": "GBP",
-      "bias": "BULLISH",
-      "impact": "HIGH",
-      "published_wib": "17 Des, 22.09 WIB",
-      "timestamp": 1797520191000
-    },
-    {
-      "source": "Bank of England",
-      "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 22.00 WIB",
-      "timestamp": 1797519600000
-    },
-    {
-      "source": "ECB Press",
-      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
-      "currency": "EUR",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "17 Des, 21.00 WIB",
-      "timestamp": 1797516000000
     }
   ]
 }
