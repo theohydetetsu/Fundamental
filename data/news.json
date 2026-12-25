@@ -1,6 +1,16 @@
 {
-  "updated_wib": "25 Dec 2026 22:53 WIB",
+  "updated_wib": "26 Dec 2026 03:57 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Finland says object it shot down earlier this week was likely a Russian cruise missile",
+      "link": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "25 Des, 23.38 WIB",
+      "timestamp": 1798216692000
+    },
     {
       "source": "CNBC World Macro",
       "title": "AI is accelerating cyberattacks. The playbook looks familiar",
@@ -390,16 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "17 Des, 23.00 WIB",
       "timestamp": 1797523200000
-    },
-    {
-      "source": "CNBC Economy",
-      "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
-      "link": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-      "currency": "GBP",
-      "bias": "BULLISH",
-      "impact": "HIGH",
-      "published_wib": "17 Des, 22.09 WIB",
-      "timestamp": 1797520191000
     }
   ]
 }
