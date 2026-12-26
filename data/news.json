@@ -1,6 +1,16 @@
 {
-  "updated_wib": "26 Dec 2026 13:50 WIB",
+  "updated_wib": "26 Dec 2026 20:51 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
+      "link": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "26 Des, 18.13 WIB",
+      "timestamp": 1798283609000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Ecuador landslides triggered by heavy rains kill 17",
@@ -60,16 +70,6 @@
       "impact": "MEDIUM",
       "published_wib": "25 Des, 14.00 WIB",
       "timestamp": 1798182000000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties",
-      "link": "https://www.cnbc.com/2026/12/25/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-to-reset-ties.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "25 Des, 12.49 WIB",
-      "timestamp": 1798177794000
     },
     {
       "source": "CNBC World Macro",
