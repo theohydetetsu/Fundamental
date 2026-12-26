@@ -1,16 +1,6 @@
 {
-  "updated_wib": "27 Dec 2026 01:30 WIB",
+  "updated_wib": "27 Dec 2026 05:15 WIB",
   "items": [
-    {
-      "source": "CNBC World Macro",
-      "title": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
-      "link": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 00.42 WIB",
-      "timestamp": 1798306950000
-    },
     {
       "source": "CNBC World Macro",
       "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
@@ -18,8 +8,18 @@
       "currency": "USD",
       "bias": "RISK-OFF",
       "impact": "HIGH",
-      "published_wib": "27 Des, 00.15 WIB",
-      "timestamp": 1798305353000
+      "published_wib": "27 Des, 04.04 WIB",
+      "timestamp": 1798319080000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
+      "link": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "27 Des, 03.05 WIB",
+      "timestamp": 1798315520000
     },
     {
       "source": "CNBC World Macro",
