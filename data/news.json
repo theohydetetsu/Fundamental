@@ -1,15 +1,35 @@
 {
-  "updated_wib": "26 Dec 2026 20:51 WIB",
+  "updated_wib": "27 Dec 2026 01:30 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
+      "title": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
       "link": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "26 Des, 18.13 WIB",
-      "timestamp": 1798283609000
+      "published_wib": "27 Des, 00.42 WIB",
+      "timestamp": 1798306950000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+      "link": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "27 Des, 00.15 WIB",
+      "timestamp": 1798305353000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Buffett's children remain in control at Berkshire... for now",
+      "link": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "26 Des, 20.52 WIB",
+      "timestamp": 1798293130000
     },
     {
       "source": "CNBC World Macro",
@@ -160,16 +180,6 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 21.00 WIB",
       "timestamp": 1798034400000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "America's relationships and global order will be tested in 2027's electoral supercycle",
-      "link": "https://www.cnbc.com/2026/12/23/2027-elections-france-nato-ukraine.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 14.17 WIB",
-      "timestamp": 1798010250000
     },
     {
       "source": "CNBC Economy",
@@ -390,16 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "18 Des, 09.53 WIB",
       "timestamp": 1797562380000
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "18 Des, 03.30 WIB",
-      "timestamp": 1797539400000
     }
   ]
 }
