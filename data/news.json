@@ -1,6 +1,26 @@
 {
-  "updated_wib": "26 Dec 2026 07:50 WIB",
+  "updated_wib": "26 Dec 2026 13:50 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Ecuador landslides triggered by heavy rains kill 17",
+      "link": "https://www.cnbc.com/2026/12/26/ecuador-landslides-triggered-by-heavy-rains-kill-17.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "26 Des, 13.19 WIB",
+      "timestamp": 1798265989000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+      "link": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "26 Des, 13.00 WIB",
+      "timestamp": 1798264801000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Finland says object it shot down earlier this week was likely a Russian cruise missile",
@@ -380,26 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "18 Des, 03.30 WIB",
       "timestamp": 1797539400000
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 23.00 WIB",
-      "timestamp": 1797523200000
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "17 Des, 23.00 WIB",
-      "timestamp": 1797523200000
     }
   ]
 }
