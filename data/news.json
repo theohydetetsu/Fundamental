@@ -1,5 +1,5 @@
 {
-  "updated_wib": "27 Dec 2026 05:15 WIB",
+  "updated_wib": "27 Dec 2026 08:43 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
@@ -60,16 +60,6 @@
       "impact": "HIGH",
       "published_wib": "25 Des, 23.38 WIB",
       "timestamp": 1798216692000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-      "link": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "25 Des, 19.00 WIB",
-      "timestamp": 1798200001000
     },
     {
       "source": "Bank of Japan",
@@ -400,6 +390,16 @@
       "impact": "MEDIUM",
       "published_wib": "18 Des, 09.53 WIB",
       "timestamp": 1797562380000
+    },
+    {
+      "source": "Federal Reserve",
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "18 Des, 03.30 WIB",
+      "timestamp": 1797539400000
     }
   ]
 }
