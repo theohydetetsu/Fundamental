@@ -1,6 +1,36 @@
 {
-  "updated_wib": "27 Dec 2026 14:54 WIB",
+  "updated_wib": "27 Dec 2026 21:54 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
+      "link": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "27 Des, 20.42 WIB",
+      "timestamp": 1798378926000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "China completes U.S. trade barrier probes, holds back findings",
+      "link": "https://www.cnbc.com/2026/12/27/china-completes-us-trade-barrier-probes-holds-back-findings.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "27 Des, 17.54 WIB",
+      "timestamp": 1798368850000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Israeli military kills Hezbollah commander, group says",
+      "link": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "27 Des, 14.53 WIB",
+      "timestamp": 1798357990000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Pro-Netanyahu protesters clash with Israeli police, set fires",
@@ -30,16 +60,6 @@
       "impact": "HIGH",
       "published_wib": "27 Des, 04.04 WIB",
       "timestamp": 1798319080000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Buffett's children remain in control at Berkshire... for now",
-      "link": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "26 Des, 20.52 WIB",
-      "timestamp": 1798293130000
     },
     {
       "source": "CNBC World Macro",
@@ -90,16 +110,6 @@
       "impact": "MEDIUM",
       "published_wib": "25 Des, 14.00 WIB",
       "timestamp": 1798182000000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Copper faces a $332 billion mining investment gap even as prices slide",
-      "link": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "25 Des, 09.26 WIB",
-      "timestamp": 1798165565000
     },
     {
       "source": "CNBC World Macro",
@@ -390,16 +400,6 @@
       "impact": "HIGH",
       "published_wib": "18 Des, 16.00 WIB",
       "timestamp": 1797584400000
-    },
-    {
-      "source": "CNBC Economy",
-      "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
-      "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-      "currency": "JPY",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "18 Des, 10.58 WIB",
-      "timestamp": 1797566283000
     }
   ]
 }
