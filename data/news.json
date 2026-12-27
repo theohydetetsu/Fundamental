@@ -1,6 +1,26 @@
 {
-  "updated_wib": "27 Dec 2026 08:43 WIB",
+  "updated_wib": "27 Dec 2026 14:54 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Pro-Netanyahu protesters clash with Israeli police, set fires",
+      "link": "https://www.cnbc.com/2026/12/27/pro-netanyahu-protesters-clash-with-israeli-police-set-fires.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "27 Des, 14.11 WIB",
+      "timestamp": 1798355461000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
+      "link": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "27 Des, 13.00 WIB",
+      "timestamp": 1798351201000
+    },
     {
       "source": "CNBC World Macro",
       "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
@@ -13,16 +33,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
-      "link": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 03.05 WIB",
-      "timestamp": 1798315520000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "Buffett's children remain in control at Berkshire... for now",
       "link": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
       "currency": "USD",
@@ -30,16 +40,6 @@
       "impact": "MEDIUM",
       "published_wib": "26 Des, 20.52 WIB",
       "timestamp": 1798293130000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Ecuador landslides triggered by heavy rains kill 17",
-      "link": "https://www.cnbc.com/2026/12/26/ecuador-landslides-triggered-by-heavy-rains-kill-17.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "26 Des, 13.19 WIB",
-      "timestamp": 1798265989000
     },
     {
       "source": "CNBC World Macro",
@@ -60,6 +60,16 @@
       "impact": "HIGH",
       "published_wib": "25 Des, 23.38 WIB",
       "timestamp": 1798216692000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+      "link": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "25 Des, 19.00 WIB",
+      "timestamp": 1798200001000
     },
     {
       "source": "Bank of Japan",
@@ -90,6 +100,16 @@
       "impact": "MEDIUM",
       "published_wib": "25 Des, 09.26 WIB",
       "timestamp": 1798165565000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+      "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "24 Des, 23.34 WIB",
+      "timestamp": 1798130068000
     },
     {
       "source": "ECB Press",
@@ -123,13 +143,13 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
-      "link": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 13.00 WIB",
-      "timestamp": 1798092002000
+      "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+      "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+      "currency": "GBP",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "24 Des, 13.07 WIB",
+      "timestamp": 1798092463000
     },
     {
       "source": "Bank of Japan",
@@ -380,26 +400,6 @@
       "impact": "HIGH",
       "published_wib": "18 Des, 10.58 WIB",
       "timestamp": 1797566283000
-    },
-    {
-      "source": "Bank of Japan",
-      "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
-      "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "18 Des, 09.53 WIB",
-      "timestamp": 1797562380000
-    },
-    {
-      "source": "Federal Reserve",
-      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "18 Des, 03.30 WIB",
-      "timestamp": 1797539400000
     }
   ]
 }
