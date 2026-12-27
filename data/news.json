@@ -1,6 +1,36 @@
 {
-  "updated_wib": "28 Dec 2026 02:15 WIB",
+  "updated_wib": "28 Dec 2026 06:01 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says he will let export-control bill become law without his signature",
+      "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 05.58 WIB",
+      "timestamp": 1798412311000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+      "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "28 Des, 05.45 WIB",
+      "timestamp": 1798411536000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
+      "link": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 02.33 WIB",
+      "timestamp": 1798399983000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
@@ -20,16 +50,6 @@
       "impact": "MEDIUM",
       "published_wib": "27 Des, 17.54 WIB",
       "timestamp": 1798368850000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Israeli military kills Hezbollah commander, group says",
-      "link": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 14.53 WIB",
-      "timestamp": 1798357990000
     },
     {
       "source": "CNBC World Macro",
@@ -53,16 +73,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
-      "link": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "27 Des, 04.04 WIB",
-      "timestamp": 1798319080000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
       "link": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
       "currency": "USD",
@@ -70,16 +80,6 @@
       "impact": "HIGH",
       "published_wib": "26 Des, 13.00 WIB",
       "timestamp": 1798264801000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Finland says object it shot down earlier this week was likely a Russian cruise missile",
-      "link": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "25 Des, 23.38 WIB",
-      "timestamp": 1798216692000
     },
     {
       "source": "CNBC World Macro",
