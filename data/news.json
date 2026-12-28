@@ -1,15 +1,45 @@
 {
-  "updated_wib": "28 Dec 2026 17:53 WIB",
+  "updated_wib": "29 Dec 2026 04:14 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Trump says U.S. launched a ‘precision strike’ against Cuba",
-      "link": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
+      "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
+      "link": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
       "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "28 Des, 17.52 WIB",
-      "timestamp": 1798455129000
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 02.13 WIB",
+      "timestamp": 1798485237000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 01.11 WIB",
+      "timestamp": 1798481508000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 21.33 WIB",
+      "timestamp": 1798468405000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says he will let export control bill become law without his signature",
+      "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 21.21 WIB",
+      "timestamp": 1798467673000
     },
     {
       "source": "CNBC World Macro",
@@ -40,16 +70,6 @@
       "impact": "MEDIUM",
       "published_wib": "28 Des, 10.51 WIB",
       "timestamp": 1798429914000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 09.29 WIB",
-      "timestamp": 1798424942000
     },
     {
       "source": "CNBC Economy",
@@ -83,16 +103,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Trump says he will let export-control bill become law without his signature",
-      "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 05.58 WIB",
-      "timestamp": 1798412311000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
       "link": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
       "currency": "USD",
@@ -120,16 +130,6 @@
       "impact": "HIGH",
       "published_wib": "27 Des, 04.04 WIB",
       "timestamp": 1798319080000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-      "link": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "26 Des, 13.00 WIB",
-      "timestamp": 1798264801000
     },
     {
       "source": "Bank of Japan",
