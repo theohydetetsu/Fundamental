@@ -1,6 +1,46 @@
 {
-  "updated_wib": "28 Dec 2026 06:01 WIB",
+  "updated_wib": "28 Dec 2026 09:59 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 09.29 WIB",
+      "timestamp": 1798424942000
+    },
+    {
+      "source": "CNBC Economy",
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
+      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 09.01 WIB",
+      "timestamp": 1798423314000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Asia’s year in review: Who had it best — and who had it worst — in 2026",
+      "link": "https://www.cnbc.com/2026/12/28/asias-year-in-review-who-had-it-best-and-who-had-it-worst-in-2026.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 08.54 WIB",
+      "timestamp": 1798422898000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+      "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 06.50 WIB",
+      "timestamp": 1798415400000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Trump says he will let export-control bill become law without his signature",
@@ -20,16 +60,6 @@
       "impact": "HIGH",
       "published_wib": "28 Des, 05.45 WIB",
       "timestamp": 1798411536000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
-      "link": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 02.33 WIB",
-      "timestamp": 1798399983000
     },
     {
       "source": "CNBC World Macro",
@@ -53,16 +83,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Pro-Netanyahu protesters clash with Israeli police, set fires",
-      "link": "https://www.cnbc.com/2026/12/27/pro-netanyahu-protesters-clash-with-israeli-police-set-fires.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 14.11 WIB",
-      "timestamp": 1798355461000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
       "link": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
       "currency": "USD",
@@ -70,6 +90,16 @@
       "impact": "MEDIUM",
       "published_wib": "27 Des, 13.00 WIB",
       "timestamp": 1798351201000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+      "link": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "27 Des, 04.04 WIB",
+      "timestamp": 1798319080000
     },
     {
       "source": "CNBC World Macro",
@@ -112,16 +142,6 @@
       "timestamp": 1798182000000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-      "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 23.34 WIB",
-      "timestamp": 1798130068000
-    },
-    {
       "source": "ECB Press",
       "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
@@ -150,16 +170,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 13.41 WIB",
       "timestamp": 1798094477000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
-      "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-      "currency": "GBP",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "24 Des, 13.07 WIB",
-      "timestamp": 1798092463000
     },
     {
       "source": "Bank of Japan",
@@ -200,16 +210,6 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 21.00 WIB",
       "timestamp": 1798034400000
-    },
-    {
-      "source": "CNBC Economy",
-      "title": "Japan’s megabanks are betting billions on India’s credit boom",
-      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
-      "currency": "JPY",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 12.07 WIB",
-      "timestamp": 1798002459000
     },
     {
       "source": "Bank of Japan",
