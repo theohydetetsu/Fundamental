@@ -1,6 +1,46 @@
 {
-  "updated_wib": "28 Dec 2026 09:59 WIB",
+  "updated_wib": "28 Dec 2026 17:53 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+      "link": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "28 Des, 17.52 WIB",
+      "timestamp": 1798455129000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
+      "link": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 13.00 WIB",
+      "timestamp": 1798437601000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Why AI agents aren’t always cheaper than employees",
+      "link": "https://www.cnbc.com/video/2026/12/28/why-ai-agents-arent-always-cheaper-than-employees.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 12.01 WIB",
+      "timestamp": 1798434061000
+    },
+    {
+      "source": "CNBC Economy",
+      "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+      "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 10.51 WIB",
+      "timestamp": 1798429914000
+    },
     {
       "source": "CNBC World Macro",
       "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
@@ -53,16 +93,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
-      "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "28 Des, 05.45 WIB",
-      "timestamp": 1798411536000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
       "link": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
       "currency": "USD",
@@ -70,16 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "27 Des, 20.42 WIB",
       "timestamp": 1798378926000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "China completes U.S. trade barrier probes, holds back findings",
-      "link": "https://www.cnbc.com/2026/12/27/china-completes-us-trade-barrier-probes-holds-back-findings.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 17.54 WIB",
-      "timestamp": 1798368850000
     },
     {
       "source": "CNBC World Macro",
@@ -110,16 +130,6 @@
       "impact": "HIGH",
       "published_wib": "26 Des, 13.00 WIB",
       "timestamp": 1798264801000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-      "link": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "25 Des, 19.00 WIB",
-      "timestamp": 1798200001000
     },
     {
       "source": "Bank of Japan",
@@ -160,16 +170,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 14.00 WIB",
       "timestamp": 1798095600000
-    },
-    {
-      "source": "CNBC Economy",
-      "title": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
-      "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "24 Des, 13.41 WIB",
-      "timestamp": 1798094477000
     },
     {
       "source": "Bank of Japan",
