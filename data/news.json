@@ -1,6 +1,16 @@
 {
-  "updated_wib": "29 Dec 2026 10:48 WIB",
+  "updated_wib": "29 Dec 2026 18:47 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Markets shrug off U.S. strike on Cuba",
+      "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "29 Des, 18.05 WIB",
+      "timestamp": 1798542310000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
@@ -8,18 +18,58 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "29 Des, 09.47 WIB",
-      "timestamp": 1798512457000
+      "published_wib": "29 Des, 16.55 WIB",
+      "timestamp": 1798538134000
+    },
+    {
+      "source": "Bank of England",
+      "title": "Minutes of the Standards Advisory Panel - November 2026",
+      "link": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 16.52 WIB",
+      "timestamp": 1798537946000
     },
     {
       "source": "CNBC World Macro",
-      "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-      "link": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "title": "Treasury yields rise as investors await Fed Minutes",
+      "link": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
       "currency": "USD",
-      "bias": "RISK-OFF",
+      "bias": "NEUTRAL",
       "impact": "HIGH",
-      "published_wib": "29 Des, 08.13 WIB",
-      "timestamp": 1798506805000
+      "published_wib": "29 Des, 16.23 WIB",
+      "timestamp": 1798536195000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+      "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 13.20 WIB",
+      "timestamp": 1798525247000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+      "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 12.17 WIB",
+      "timestamp": 1798521451000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+      "link": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 11.42 WIB",
+      "timestamp": 1798519362000
     },
     {
       "source": "Bank of Japan",
@@ -50,26 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "28 Des, 21.33 WIB",
       "timestamp": 1798468405000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump says he will let export control bill become law without his signature",
-      "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 21.21 WIB",
-      "timestamp": 1798467673000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
-      "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
-      "currency": "CAD",
-      "bias": "BULLISH",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 20.00 WIB",
-      "timestamp": 1798462841000
     },
     {
       "source": "CNBC World Macro",
@@ -110,16 +140,6 @@
       "impact": "MEDIUM",
       "published_wib": "28 Des, 09.01 WIB",
       "timestamp": 1798423314000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Asia’s year in review: Who had it best — and who had it worst — in 2026",
-      "link": "https://www.cnbc.com/2026/12/28/asias-year-in-review-who-had-it-best-and-who-had-it-worst-in-2026.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 08.54 WIB",
-      "timestamp": 1798422898000
     },
     {
       "source": "Bank of Japan",
@@ -380,26 +400,6 @@
       "impact": "HIGH",
       "published_wib": "18 Des, 21.00 WIB",
       "timestamp": 1797602400000
-    },
-    {
-      "source": "Bank of England",
-      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "18 Des, 17.00 WIB",
-      "timestamp": 1797588000000
-    },
-    {
-      "source": "ECB Press",
-      "title": "ECB wage tracker at 2.7% in 2027",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-      "currency": "EUR",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "18 Des, 16.00 WIB",
-      "timestamp": 1797584400000
     }
   ]
 }
