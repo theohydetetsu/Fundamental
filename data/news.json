@@ -1,16 +1,6 @@
 {
-  "updated_wib": "29 Dec 2026 04:14 WIB",
+  "updated_wib": "29 Dec 2026 10:48 WIB",
   "items": [
-    {
-      "source": "CNBC World Macro",
-      "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
-      "link": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 02.13 WIB",
-      "timestamp": 1798485237000
-    },
     {
       "source": "CNBC World Macro",
       "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
@@ -18,8 +8,38 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "29 Des, 01.11 WIB",
-      "timestamp": 1798481508000
+      "published_wib": "29 Des, 09.47 WIB",
+      "timestamp": 1798512457000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+      "link": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "29 Des, 08.13 WIB",
+      "timestamp": 1798506805000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+      "link": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 06.50 WIB",
+      "timestamp": 1798501800000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
+      "link": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 05.02 WIB",
+      "timestamp": 1798495355000
     },
     {
       "source": "CNBC World Macro",
@@ -40,6 +60,16 @@
       "impact": "MEDIUM",
       "published_wib": "28 Des, 21.21 WIB",
       "timestamp": 1798467673000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+      "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+      "currency": "CAD",
+      "bias": "BULLISH",
+      "impact": "MEDIUM",
+      "published_wib": "28 Des, 20.00 WIB",
+      "timestamp": 1798462841000
     },
     {
       "source": "CNBC World Macro",
@@ -103,16 +133,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
-      "link": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 20.42 WIB",
-      "timestamp": 1798378926000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
       "link": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
       "currency": "USD",
@@ -120,16 +140,6 @@
       "impact": "MEDIUM",
       "published_wib": "27 Des, 13.00 WIB",
       "timestamp": 1798351201000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
-      "link": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "27 Des, 04.04 WIB",
-      "timestamp": 1798319080000
     },
     {
       "source": "Bank of Japan",
@@ -230,16 +240,6 @@
       "impact": "MEDIUM",
       "published_wib": "23 Des, 06.50 WIB",
       "timestamp": 1797983400000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Why wealthy Asian buyers are spending millions on homes in the Swiss Alps",
-      "link": "https://www.cnbc.com/2026/12/23/swiss-alps-property-asian-buyers.html",
-      "currency": "CHF",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "23 Des, 06.45 WIB",
-      "timestamp": 1797983121000
     },
     {
       "source": "Bank of England",
