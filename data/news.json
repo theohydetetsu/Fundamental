@@ -1,6 +1,66 @@
 {
-  "updated_wib": "29 Dec 2026 18:47 WIB",
+  "updated_wib": "30 Dec 2026 02:16 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
+      "link": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "30 Des, 02.12 WIB",
+      "timestamp": 1798571578000
+    },
+    {
+      "source": "Federal Reserve",
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 02.00 WIB",
+      "timestamp": 1798570800000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 20.11 WIB",
+      "timestamp": 1798549910000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+      "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 20.00 WIB",
+      "timestamp": 1798549211000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
+      "link": "https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 19.53 WIB",
+      "timestamp": 1798548828000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+      "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 19.03 WIB",
+      "timestamp": 1798545813000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Markets shrug off U.S. strike on Cuba",
@@ -12,16 +72,6 @@
       "timestamp": 1798542310000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
-      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 16.55 WIB",
-      "timestamp": 1798538134000
-    },
-    {
       "source": "Bank of England",
       "title": "Minutes of the Standards Advisory Panel - November 2026",
       "link": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
@@ -30,36 +80,6 @@
       "impact": "MEDIUM",
       "published_wib": "29 Des, 16.52 WIB",
       "timestamp": 1798537946000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Treasury yields rise as investors await Fed Minutes",
-      "link": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "29 Des, 16.23 WIB",
-      "timestamp": 1798536195000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
-      "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 13.20 WIB",
-      "timestamp": 1798525247000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-      "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 12.17 WIB",
-      "timestamp": 1798521451000
     },
     {
       "source": "CNBC World Macro",
@@ -380,26 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "21 Des, 07.00 WIB",
       "timestamp": 1797811200000
-    },
-    {
-      "source": "Bank of Japan",
-      "title": "Statistics on Securities Financing Transactions in Japan",
-      "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
-      "currency": "JPY",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "21 Des, 06.50 WIB",
-      "timestamp": 1797810600000
-    },
-    {
-      "source": "ECB Press",
-      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "currency": "EUR",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "18 Des, 21.00 WIB",
-      "timestamp": 1797602400000
     }
   ]
 }
