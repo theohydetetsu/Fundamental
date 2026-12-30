@@ -1,25 +1,85 @@
 {
-  "updated_wib": "30 Dec 2026 07:52 WIB",
+  "updated_wib": "30 Dec 2026 14:26 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "What Trump’s Cuba strike could mean for China’s Taiwan plans",
-      "link": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
+      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
+      "link": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
       "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "30 Des, 04.31 WIB",
-      "timestamp": 1798579907000
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 13.44 WIB",
+      "timestamp": 1798613056000
     },
     {
       "source": "CNBC World Macro",
-      "title": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
-      "link": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+      "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+      "link": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
       "currency": "USD",
       "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "30 Des, 04.11 WIB",
-      "timestamp": 1798578677000
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 13.23 WIB",
+      "timestamp": 1798611791000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
+      "link": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 13.07 WIB",
+      "timestamp": 1798610824000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
+      "link": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 13.00 WIB",
+      "timestamp": 1798610401000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+      "link": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 11.37 WIB",
+      "timestamp": 1798605453000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Payment and Settlement Statistics (Nov.)",
+      "link": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2611.pdf",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 09.00 WIB",
+      "timestamp": 1798596000000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters",
+      "link": "https://www.cnbc.com/2026/12/29/trump-briefed-israeli-intelligence-cuba-drone-threat.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 05.58 WIB",
+      "timestamp": 1798585096000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+      "link": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 04.53 WIB",
+      "timestamp": 1798581223000
     },
     {
       "source": "Federal Reserve",
@@ -33,26 +93,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
-      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 20.11 WIB",
-      "timestamp": 1798549910000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-      "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 20.00 WIB",
-      "timestamp": 1798549211000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
       "link": "https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html",
       "currency": "USD",
@@ -60,26 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "29 Des, 19.53 WIB",
       "timestamp": 1798548828000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
-      "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 19.03 WIB",
-      "timestamp": 1798545813000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Markets shrug off U.S. strike on Cuba",
-      "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "29 Des, 18.05 WIB",
-      "timestamp": 1798542310000
     },
     {
       "source": "Bank of England",
@@ -92,6 +112,16 @@
       "timestamp": 1798537946000
     },
     {
+      "source": "CNBC World Macro",
+      "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+      "link": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "29 Des, 11.42 WIB",
+      "timestamp": 1798519362000
+    },
+    {
       "source": "Bank of Japan",
       "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
       "link": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
@@ -100,16 +130,6 @@
       "impact": "MEDIUM",
       "published_wib": "29 Des, 06.50 WIB",
       "timestamp": 1798501800000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Why AI agents aren’t always cheaper than employees",
-      "link": "https://www.cnbc.com/video/2026/12/28/why-ai-agents-arent-always-cheaper-than-employees.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 12.01 WIB",
-      "timestamp": 1798434061000
     },
     {
       "source": "CNBC Economy",
@@ -190,16 +210,6 @@
       "impact": "MEDIUM",
       "published_wib": "24 Des, 14.00 WIB",
       "timestamp": 1798095600000
-    },
-    {
-      "source": "Bank of Japan",
-      "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
-      "link": "http://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
-      "currency": "JPY",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "24 Des, 10.47 WIB",
-      "timestamp": 1798084020000
     },
     {
       "source": "Bank of Japan",
@@ -390,16 +400,6 @@
       "impact": "HIGH",
       "published_wib": "18 Des, 21.00 WIB",
       "timestamp": 1797602400000
-    },
-    {
-      "source": "Bank of England",
-      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
-      "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "18 Des, 17.00 WIB",
-      "timestamp": 1797588000000
     }
   ]
 }
