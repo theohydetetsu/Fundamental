@@ -1,6 +1,16 @@
 {
-  "updated_wib": "30 Dec 2026 02:16 WIB",
+  "updated_wib": "30 Dec 2026 07:52 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "What Trump’s Cuba strike could mean for China’s Taiwan plans",
+      "link": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "30 Des, 04.31 WIB",
+      "timestamp": 1798579907000
+    },
     {
       "source": "CNBC World Macro",
       "title": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
@@ -8,8 +18,8 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "HIGH",
-      "published_wib": "30 Des, 02.12 WIB",
-      "timestamp": 1798571578000
+      "published_wib": "30 Des, 04.11 WIB",
+      "timestamp": 1798578677000
     },
     {
       "source": "Federal Reserve",
@@ -82,16 +92,6 @@
       "timestamp": 1798537946000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
-      "link": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 11.42 WIB",
-      "timestamp": 1798519362000
-    },
-    {
       "source": "Bank of Japan",
       "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
       "link": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
@@ -100,36 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "29 Des, 06.50 WIB",
       "timestamp": 1798501800000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
-      "link": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 05.02 WIB",
-      "timestamp": 1798495355000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 21.33 WIB",
-      "timestamp": 1798468405000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
-      "link": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "28 Des, 13.00 WIB",
-      "timestamp": 1798437601000
     },
     {
       "source": "CNBC World Macro",
@@ -400,6 +370,36 @@
       "impact": "MEDIUM",
       "published_wib": "21 Des, 07.00 WIB",
       "timestamp": 1797811200000
+    },
+    {
+      "source": "Bank of Japan",
+      "title": "Statistics on Securities Financing Transactions in Japan",
+      "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
+      "currency": "JPY",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "21 Des, 06.50 WIB",
+      "timestamp": 1797810600000
+    },
+    {
+      "source": "ECB Press",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "currency": "EUR",
+      "bias": "NEUTRAL",
+      "impact": "HIGH",
+      "published_wib": "18 Des, 21.00 WIB",
+      "timestamp": 1797602400000
+    },
+    {
+      "source": "Bank of England",
+      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
+      "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "18 Des, 17.00 WIB",
+      "timestamp": 1797588000000
     }
   ]
 }
