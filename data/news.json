@@ -1,15 +1,45 @@
 {
-  "updated_wib": "30 Dec 2026 14:26 WIB",
+  "updated_wib": "30 Dec 2026 22:23 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-      "link": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+      "title": "Restaurant bankruptcies hit record high in 2026",
+      "link": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "30 Des, 13.44 WIB",
-      "timestamp": 1798613056000
+      "published_wib": "30 Des, 21.42 WIB",
+      "timestamp": 1798641776000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal",
+      "link": "https://www.cnbc.com/2026/12/30/nrg-energy-to-build-3point2-billion-texas-plant-under-15-year-ai-hyperscaler-deal.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 21.09 WIB",
+      "timestamp": 1798639788000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
+      "link": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 20.48 WIB",
+      "timestamp": 1798638533000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+      "link": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+      "currency": "USD",
+      "bias": "BULLISH",
+      "impact": "HIGH",
+      "published_wib": "30 Des, 20.48 WIB",
+      "timestamp": 1798638515000
     },
     {
       "source": "CNBC World Macro",
@@ -18,28 +48,8 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "30 Des, 13.23 WIB",
-      "timestamp": 1798611791000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
-      "link": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 13.07 WIB",
-      "timestamp": 1798610824000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
-      "link": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 13.00 WIB",
-      "timestamp": 1798610401000
+      "published_wib": "30 Des, 20.33 WIB",
+      "timestamp": 1798637611000
     },
     {
       "source": "CNBC World Macro",
@@ -48,8 +58,28 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "30 Des, 11.37 WIB",
-      "timestamp": 1798605453000
+      "published_wib": "30 Des, 17.31 WIB",
+      "timestamp": 1798626669000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "From diamonds to wine, luxury investments are in a downturn — but 'emotional dividends' are paying out",
+      "link": "https://www.cnbc.com/2026/12/30/luxury-collectibles-investment-emotional-yield.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 17.13 WIB",
+      "timestamp": 1798625620000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
+      "link": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "30 Des, 14.50 WIB",
+      "timestamp": 1798617023000
     },
     {
       "source": "Bank of Japan",
@@ -62,26 +92,6 @@
       "timestamp": 1798596000000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters",
-      "link": "https://www.cnbc.com/2026/12/29/trump-briefed-israeli-intelligence-cuba-drone-threat.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 05.58 WIB",
-      "timestamp": 1798585096000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-      "link": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 04.53 WIB",
-      "timestamp": 1798581223000
-    },
-    {
       "source": "Federal Reserve",
       "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
@@ -92,16 +102,6 @@
       "timestamp": 1798570800000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
-      "link": "https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 19.53 WIB",
-      "timestamp": 1798548828000
-    },
-    {
       "source": "Bank of England",
       "title": "Minutes of the Standards Advisory Panel - November 2026",
       "link": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
@@ -110,16 +110,6 @@
       "impact": "MEDIUM",
       "published_wib": "29 Des, 16.52 WIB",
       "timestamp": 1798537946000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
-      "link": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "29 Des, 11.42 WIB",
-      "timestamp": 1798519362000
     },
     {
       "source": "Bank of Japan",
@@ -400,6 +390,16 @@
       "impact": "HIGH",
       "published_wib": "18 Des, 21.00 WIB",
       "timestamp": 1797602400000
+    },
+    {
+      "source": "Bank of England",
+      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
+      "link": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "18 Des, 17.00 WIB",
+      "timestamp": 1797588000000
     }
   ]
 }
