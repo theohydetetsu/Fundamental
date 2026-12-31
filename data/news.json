@@ -1,25 +1,35 @@
 {
-  "updated_wib": "31 Dec 2026 04:30 WIB",
+  "updated_wib": "31 Dec 2026 08:50 WIB",
   "items": [
     {
-      "source": "CNBC World Macro",
-      "title": "Dow drops nearly 500 points as tech weakness drags market to a third losing day: Live updates",
-      "link": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+      "source": "CNBC Economy",
+      "title": "China's factory activity contracts for a third straight month",
+      "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "31 Des, 04.26 WIB",
-      "timestamp": 1798666016000
+      "published_wib": "31 Des, 08.38 WIB",
+      "timestamp": 1798681109000
     },
     {
       "source": "CNBC World Macro",
-      "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
-      "link": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+      "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+      "link": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+      "currency": "XAU",
+      "bias": "BEARISH",
+      "impact": "MEDIUM",
+      "published_wib": "31 Des, 07.24 WIB",
+      "timestamp": 1798676653000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "This tiny Asian country is set to be the first to fly tourists in air taxis",
+      "link": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "31 Des, 04.02 WIB",
-      "timestamp": 1798664560000
+      "published_wib": "31 Des, 06.13 WIB",
+      "timestamp": 1798672394000
     },
     {
       "source": "CNBC World Macro",
@@ -70,16 +80,6 @@
       "impact": "MEDIUM",
       "published_wib": "30 Des, 23.35 WIB",
       "timestamp": 1798648548000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal",
-      "link": "https://www.cnbc.com/2026/12/30/nrg-energy-to-build-3point2-billion-texas-plant-under-15-year-ai-hyperscaler-deal.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 21.09 WIB",
-      "timestamp": 1798639788000
     },
     {
       "source": "CNBC World Macro",
