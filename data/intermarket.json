@@ -1,8 +1,8 @@
 {
-  "updated_wib": "31 Dec 2026 08:50 WIB",
+  "updated_wib": "31 Dec 2026 15:42 WIB",
   "DXY": {
-    "price": 106.982,
-    "change_pct": 0.16
+    "price": 107.142,
+    "change_pct": 0.13
   },
   "US10Y": {
     "price": 5.056,
@@ -13,7 +13,7 @@
     "change_pct": 0.15
   },
   "VIX": {
-    "price": 16.82,
-    "change_pct": 8.17
+    "price": 17.6,
+    "change_pct": 4.64
   }
 }
