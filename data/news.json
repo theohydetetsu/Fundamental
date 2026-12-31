@@ -1,35 +1,65 @@
 {
-  "updated_wib": "31 Dec 2026 23:50 WIB",
+  "updated_wib": "01 Jan 2027 05:22 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
-      "link": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
+      "title": "Trump taps EPA boss Lee Zeldin for acting UN ambassador",
+      "link": "https://www.cnbc.com/2026/12/31/trump-lee-zeldin-un-ambassador.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "31 Des, 23.41 WIB",
-      "timestamp": 1798735318000
+      "published_wib": "01 Jan, 04.18 WIB",
+      "timestamp": 1798751931000
     },
     {
       "source": "CNBC World Macro",
-      "title": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+      "title": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
+      "link": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 04.18 WIB",
+      "timestamp": 1798751893000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "No Santa and a death cross: 2027 trading kicks off next week on tough footing",
+      "link": "https://www.cnbc.com/2026/12/31/stock-market-next-week-outlook-for-jan-4-8-2027.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 04.03 WIB",
+      "timestamp": 1798751029000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Kalshi held in contempt for violating Washington state gambling law injunction",
+      "link": "https://www.cnbc.com/2026/12/31/kalshi-held-in-contempt-for-violating-washington-state-gambling-law.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 03.36 WIB",
+      "timestamp": 1798749406000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
       "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
       "currency": "USD",
-      "bias": "BULLISH",
+      "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "31 Des, 22.12 WIB",
-      "timestamp": 1798729959000
+      "published_wib": "01 Jan, 03.07 WIB",
+      "timestamp": 1798747676000
     },
     {
       "source": "CNBC World Macro",
-      "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
-      "link": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+      "title": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+      "link": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "31 Des, 21.42 WIB",
-      "timestamp": 1798728149000
+      "published_wib": "01 Jan, 00.37 WIB",
+      "timestamp": 1798738664000
     },
     {
       "source": "CNBC World Macro",
@@ -38,18 +68,18 @@
       "currency": "USD",
       "bias": "RISK-OFF",
       "impact": "HIGH",
-      "published_wib": "31 Des, 21.38 WIB",
-      "timestamp": 1798727939000
+      "published_wib": "01 Jan, 00.03 WIB",
+      "timestamp": 1798736601000
     },
     {
       "source": "CNBC World Macro",
-      "title": "Copper prices surge as Trump puts 15% tariff on refined product",
-      "link": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+      "title": "Energy investing outlook for 2027: Four themes to watch",
+      "link": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
       "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "31 Des, 20.11 WIB",
-      "timestamp": 1798722675000
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 00.02 WIB",
+      "timestamp": 1798736525000
     },
     {
       "source": "CNBC World Macro",
@@ -70,26 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "31 Des, 09.42 WIB",
       "timestamp": 1798684973000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
-      "link": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
-      "currency": "XAU",
-      "bias": "BEARISH",
-      "impact": "MEDIUM",
-      "published_wib": "31 Des, 07.24 WIB",
-      "timestamp": 1798676653000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "This tiny Asian country is set to be the first to fly tourists in air taxis",
-      "link": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "31 Des, 06.13 WIB",
-      "timestamp": 1798672394000
     },
     {
       "source": "Federal Reserve",
@@ -180,16 +190,6 @@
       "impact": "MEDIUM",
       "published_wib": "28 Des, 06.50 WIB",
       "timestamp": 1798415400000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
-      "link": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "27 Des, 13.00 WIB",
-      "timestamp": 1798351201000
     },
     {
       "source": "Bank of Japan",
