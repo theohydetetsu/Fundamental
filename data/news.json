@@ -1,6 +1,36 @@
 {
-  "updated_wib": "31 Dec 2026 15:42 WIB",
+  "updated_wib": "31 Dec 2026 23:50 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
+      "link": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "31 Des, 23.41 WIB",
+      "timestamp": 1798735318000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+      "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+      "currency": "USD",
+      "bias": "BULLISH",
+      "impact": "MEDIUM",
+      "published_wib": "31 Des, 22.12 WIB",
+      "timestamp": 1798729959000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
+      "link": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "31 Des, 21.42 WIB",
+      "timestamp": 1798728149000
+    },
     {
       "source": "CNBC World Macro",
       "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
@@ -8,8 +38,18 @@
       "currency": "USD",
       "bias": "RISK-OFF",
       "impact": "HIGH",
-      "published_wib": "31 Des, 12.39 WIB",
-      "timestamp": 1798695583000
+      "published_wib": "31 Des, 21.38 WIB",
+      "timestamp": 1798727939000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Copper prices surge as Trump puts 15% tariff on refined product",
+      "link": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+      "currency": "USD",
+      "bias": "RISK-OFF",
+      "impact": "HIGH",
+      "published_wib": "31 Des, 20.11 WIB",
+      "timestamp": 1798722675000
     },
     {
       "source": "CNBC World Macro",
@@ -18,8 +58,8 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "31 Des, 12.07 WIB",
-      "timestamp": 1798693629000
+      "published_wib": "31 Des, 17.17 WIB",
+      "timestamp": 1798712247000
     },
     {
       "source": "CNBC Economy",
@@ -52,16 +92,6 @@
       "timestamp": 1798672394000
     },
     {
-      "source": "CNBC World Macro",
-      "title": "Prediction market traders are split on rate outlook for 2027",
-      "link": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "31 Des, 02.47 WIB",
-      "timestamp": 1798660069000
-    },
-    {
       "source": "Federal Reserve",
       "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
@@ -70,16 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "31 Des, 02.00 WIB",
       "timestamp": 1798657200000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
-      "link": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 23.35 WIB",
-      "timestamp": 1798648548000
     },
     {
       "source": "CNBC World Macro",
@@ -380,26 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "21 Des, 07.00 WIB",
       "timestamp": 1797811200000
-    },
-    {
-      "source": "Bank of Japan",
-      "title": "Statistics on Securities Financing Transactions in Japan",
-      "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
-      "currency": "JPY",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "21 Des, 06.50 WIB",
-      "timestamp": 1797810600000
-    },
-    {
-      "source": "ECB Press",
-      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "currency": "EUR",
-      "bias": "NEUTRAL",
-      "impact": "HIGH",
-      "published_wib": "18 Des, 21.00 WIB",
-      "timestamp": 1797602400000
     }
   ]
 }
