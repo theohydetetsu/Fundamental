@@ -1,5 +1,5 @@
 {
-  "updated_wib": "01 Jan 2027 09:56 WIB",
+  "updated_wib": "01 Jan 2027 17:29 WIB",
   "DXY": {
     "price": 107.447,
     "change_pct": 0.42
@@ -14,6 +14,6 @@
   },
   "VIX": {
     "price": 17.69,
-    "change_pct": 5.17
+    "change_pct": 0.0
   }
 }
