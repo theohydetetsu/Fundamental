@@ -1,6 +1,26 @@
 {
-  "updated_wib": "01 Jan 2027 17:29 WIB",
+  "updated_wib": "02 Jan 2027 01:25 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
+      "link": "https://www.cnbc.com/2027/01/01/cuba-nicaragua-depending-on-china-for-drone-systems-us-intelligence-says.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "02 Jan, 00.29 WIB",
+      "timestamp": 1798824559000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "China's BYD posts weakest sales growth in six years as competition intensifies",
+      "link": "https://www.cnbc.com/2027/01/01/chinas-byd-weak-sales-growth-as-competition-intensifies.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 17.53 WIB",
+      "timestamp": 1798800801000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
@@ -73,16 +93,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Kalshi held in contempt for violating Washington state gambling law injunction",
-      "link": "https://www.cnbc.com/2026/12/31/kalshi-held-in-contempt-for-violating-washington-state-gambling-law.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "01 Jan, 03.36 WIB",
-      "timestamp": 1798749406000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
       "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
       "currency": "USD",
@@ -90,16 +100,6 @@
       "impact": "MEDIUM",
       "published_wib": "01 Jan, 03.07 WIB",
       "timestamp": 1798747676000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
-      "link": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "01 Jan, 00.45 WIB",
-      "timestamp": 1798739133000
     },
     {
       "source": "CNBC World Macro",
