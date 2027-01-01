@@ -1,6 +1,26 @@
 {
-  "updated_wib": "01 Jan 2027 05:22 WIB",
+  "updated_wib": "01 Jan 2027 09:56 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Planning commission approves Trump's DC golf course project despite overwhelming public opposition",
+      "link": "https://www.cnbc.com/2026/12/31/planning-commission-approves-trumps-dc-golf-course-despite-opposition.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 06.47 WIB",
+      "timestamp": 1798760874000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump hikes Canada auto tariffs to 35%",
+      "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+      "currency": "CAD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "01 Jan, 06.22 WIB",
+      "timestamp": 1798759328000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Trump taps EPA boss Lee Zeldin for acting UN ambassador",
@@ -8,8 +28,8 @@
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "01 Jan, 04.18 WIB",
-      "timestamp": 1798751931000
+      "published_wib": "01 Jan, 05.58 WIB",
+      "timestamp": 1798757901000
     },
     {
       "source": "CNBC World Macro",
@@ -53,16 +73,6 @@
     },
     {
       "source": "CNBC World Macro",
-      "title": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
-      "link": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "01 Jan, 00.37 WIB",
-      "timestamp": 1798738664000
-    },
-    {
-      "source": "CNBC World Macro",
       "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
       "link": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
       "currency": "USD",
@@ -80,16 +90,6 @@
       "impact": "MEDIUM",
       "published_wib": "01 Jan, 00.02 WIB",
       "timestamp": 1798736525000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-      "link": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "31 Des, 17.17 WIB",
-      "timestamp": 1798712247000
     },
     {
       "source": "CNBC Economy",
