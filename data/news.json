@@ -1,6 +1,16 @@
 {
-  "updated_wib": "02 Jan 2027 01:25 WIB",
+  "updated_wib": "02 Jan 2027 06:55 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+      "link": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
+      "currency": "GBP",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "02 Jan, 04.01 WIB",
+      "timestamp": 1798837308000
+    },
     {
       "source": "CNBC World Macro",
       "title": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
@@ -70,16 +80,6 @@
       "impact": "MEDIUM",
       "published_wib": "01 Jan, 05.58 WIB",
       "timestamp": 1798757901000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
-      "link": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "01 Jan, 04.18 WIB",
-      "timestamp": 1798751893000
     },
     {
       "source": "CNBC World Macro",
