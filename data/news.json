@@ -1,15 +1,45 @@
 {
-  "updated_wib": "02 Jan 2027 10:51 WIB",
+  "updated_wib": "02 Jan 2027 17:56 WIB",
   "items": [
     {
       "source": "CNBC World Macro",
-      "title": "Trump says the U.S. has launched airstrikes against Iran",
+      "title": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
+      "link": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "02 Jan, 17.42 WIB",
+      "timestamp": 1798886520000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
       "link": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
       "currency": "USD",
       "bias": "NEUTRAL",
       "impact": "MEDIUM",
-      "published_wib": "02 Jan, 08.47 WIB",
-      "timestamp": 1798854464000
+      "published_wib": "02 Jan, 17.35 WIB",
+      "timestamp": 1798886150000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Oil prices could top $100 again, analysts say, amid fresh U.S. strikes on Iran",
+      "link": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "02 Jan, 17.28 WIB",
+      "timestamp": 1798885703000
+    },
+    {
+      "source": "CNBC World Macro",
+      "title": "Domain experts: How industry experience can help you land your dream AI job",
+      "link": "https://www.cnbc.com/2027/01/02/ai-jobs-industry-experience-domain-experts.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "02 Jan, 12.01 WIB",
+      "timestamp": 1798866061000
     },
     {
       "source": "CNBC World Macro",
@@ -50,16 +80,6 @@
       "impact": "MEDIUM",
       "published_wib": "01 Jan, 12.01 WIB",
       "timestamp": 1798779661000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Planning commission approves Trump's DC golf course project despite overwhelming public opposition",
-      "link": "https://www.cnbc.com/2026/12/31/planning-commission-approves-trumps-dc-golf-course-despite-opposition.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "01 Jan, 06.47 WIB",
-      "timestamp": 1798760874000
     },
     {
       "source": "CNBC World Macro",
@@ -130,16 +150,6 @@
       "impact": "MEDIUM",
       "published_wib": "31 Des, 02.00 WIB",
       "timestamp": 1798657200000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-      "link": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "30 Des, 14.50 WIB",
-      "timestamp": 1798617023000
     },
     {
       "source": "Bank of Japan",
@@ -390,16 +400,6 @@
       "impact": "MEDIUM",
       "published_wib": "21 Des, 18.00 WIB",
       "timestamp": 1797850800000
-    },
-    {
-      "source": "Bank of Japan",
-      "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
-      "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
-      "currency": "USD",
-      "bias": "NEUTRAL",
-      "impact": "MEDIUM",
-      "published_wib": "21 Des, 09.00 WIB",
-      "timestamp": 1797818400000
     }
   ]
 }
