@@ -1,6 +1,16 @@
 {
-  "updated_wib": "02 Jan 2027 06:55 WIB",
+  "updated_wib": "02 Jan 2027 10:51 WIB",
   "items": [
+    {
+      "source": "CNBC World Macro",
+      "title": "Trump says the U.S. has launched airstrikes against Iran",
+      "link": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+      "currency": "USD",
+      "bias": "NEUTRAL",
+      "impact": "MEDIUM",
+      "published_wib": "02 Jan, 08.47 WIB",
+      "timestamp": 1798854464000
+    },
     {
       "source": "CNBC World Macro",
       "title": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
@@ -30,16 +40,6 @@
       "impact": "MEDIUM",
       "published_wib": "01 Jan, 17.53 WIB",
       "timestamp": 1798800801000
-    },
-    {
-      "source": "CNBC World Macro",
-      "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
-      "link": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
-      "currency": "USD",
-      "bias": "RISK-OFF",
-      "impact": "HIGH",
-      "published_wib": "01 Jan, 15.05 WIB",
-      "timestamp": 1798790730000
     },
     {
       "source": "CNBC World Macro",
